@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Howie 週歲抓週派對｜2027.02.21 台北六福萬怡酒店</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Patrick Hand"', '"Chiron GoRound TC"', 'sans-serif'],
+            display: ['"Patrick Hand"', '"Chiron GoRound TC"', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              light: '#FBF8F1',
+              border: '#EAE1D0',
+              DEFAULT: '#C8A86B',
+              deep: '#B3904D',
+            },
+            morandi: {
+              blue: '#6E8195',
+              blueDark: '#55677A',
+              blueSoft: '#EEF2F6',
+              gray: '#F2F4F6',
+              grayTrack: '#E5E7EB',
+              ink: '#2E3A46',
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(46, 58, 70, 0.08)',
+            gold: '0 10px 25px -8px rgba(200, 168, 107, 0.38)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { --font-main: 'Patrick Hand', 'Chiron GoRound TC', sans-serif; }
+    * { font-family: var(--font-main); box-sizing: border-box; }
+
+    body {
+      background: radial-gradient(circle at 15% 10%, #FBF8F1 0%, #F2F4F6 52%, #EBF0F5 100%);
+      color: #2E3A46;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #stardustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.88) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(12deg); }
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200, 168, 107, 0.55), 0 12px 28px rgba(179, 144, 77, 0.45); }
+      50% { box-shadow: 0 0 0 14px rgba(200, 168, 107, 0), 0 16px 34px rgba(179, 144, 77, 0.6); }
+    }
+
+    @keyframes waxSheen {
+      0%, 60% { transform: translateX(-140%) rotate(25deg); }
+      100% { transform: translateX(180%) rotate(25deg); }
+    }
+
+    .star-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    .star-twinkle-delay { animation: twinkle 4s ease-in-out 1.4s infinite; }
+
+    .wax-seal-btn {
+      background: radial-gradient(circle at 32% 28%, #F6E2A6 0%, #DFC07D 32%, #C8A456 68%, #8C6823 100%);
+      box-shadow:
+        inset 0 2px 5px rgba(255, 250, 228, 0.85),
+        inset 0 -4px 8px rgba(92, 62, 14, 0.65),
+        0 12px 28px rgba(140, 104, 35, 0.55);
+      animation: sealPulse 2.6s infinite;
+      overflow: hidden;
+    }
+
+    .wax-seal-btn::after {
+      content: '';
+      position: absolute;
+      top: -25%;
+      left: -35%;
+      width: 45%;
+      height: 150%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,252,235,0.55) 50%, rgba(255,255,255,0) 100%);
+      animation: waxSheen 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .wax-embossed-text {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      color: #FFF8E6;
+      text-shadow: 0 1px 0 rgba(255,250,225,0.9), 0 -1px 1px rgba(105,72,18,0.7), 0 2px 5px rgba(85,56,12,0.45);
+    }
+
+    #envelopeOverlay {
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #envelopeOverlay.opened {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .item-card { transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .item-card:hover { transform: translateY(-3px); }
+    .item-card.selected {
+      background: linear-gradient(145deg, #FBF8F1 0%, #F5ECDA 100%);
+      border-color: #C8A86B;
+      box-shadow: 0 10px 24px -8px rgba(200, 168, 107, 0.42);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F2F4F6; }
+    ::-webkit-scrollbar-thumb { background: #C5CED8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6E8195; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#C8A86B]/25 selection:text-[#2E3A46]">
+
+  <canvas id="stardustCanvas"></canvas>
+
+  <!-- 開場互動信封儀式 -->
+  <div id="envelopeOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-[#3C4B5C] via-[#53667A] to-[#2B3744]">
+    <svg class="absolute top-10 left-8 w-7 h-7 text-[#E5C98B] star-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
+    <svg class="absolute top-20 right-12 w-5 h-5 text-[#FBF8F1]/80 star-twinkle-delay" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
+    <svg class="absolute bottom-16 left-14 w-6 h-6 text-[#E5C98B]/80 star-twinkle-delay" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
+    <svg class="absolute bottom-14 right-10 w-8 h-8 text-[#E5C98B] star-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
+
+    <div class="relative w-full max-w-md rounded-3xl bg-[#FBF8F1] border-2 border-[#C8A86B]/60 shadow-2xl overflow-hidden text-center">
+      <div class="relative h-36 bg-gradient-to-b from-[#6E8195] to-[#56687B] flex flex-col items-center justify-center px-6 text-white">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs tracking-wider text-[#FBF8F1] mb-2">
+          ✦ FIRST BIRTHDAY INVITATION ✦
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-wide text-white">Howie 週歲抓週派對</h2>
+        <p class="text-xs sm:text-sm tracking-widest text-[#E5ECF3] mt-1.5 font-bold">Howie 1st birthday.</p>
+        <div class="absolute -bottom-5 left-0 right-0 h-10 bg-[#FBF8F1]" style="clip-path: polygon(0 45%, 50% 100%, 100% 45%, 100% 100%, 0% 100%);"></div>
+      </div>
+
+      <div class="px-6 pt-6 pb-8 flex flex-col items-center">
+        <p class="text-sm sm:text-base text-[#55677A] leading-relaxed mb-6">
+          一歲的第一道星光，想與最珍貴的您一同見證。<br />
+          點擊下方金色火漆章，開啟專屬電子邀請函
+        </p>
+
+        <button
+          id="openEnvelopeBtn"
+          type="button"
+          onclick="openEnvelope()"
+          aria-label="開啟 Howie 週歲抓週邀請函"
+          class="wax-seal-btn group relative w-28 h-28 rounded-full border-4 border-[#F6E6C2] flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+        >
+          <span class="w-[86px] h-[86px] rounded-full border-[1.5px] border-[#FFF8DC]/60 flex flex-col items-center justify-center">
+            <span class="text-[10px] tracking-[0.2em] uppercase text-[#FFF6DC]/90 leading-none">OPEN</span>
+            <span class="wax-embossed-text font-bold leading-tight my-0.5">Howie</span>
+          </span>
+        </button>
+
+        <div class="mt-6 pt-4 border-t border-[#EAE1D0] w-full flex items-center justify-between text-xs text-[#6E8195]">
+          <span>2027.02.21 (SUN)</span>
+          <span>✦</span>
+          <span>台北六福萬怡酒店</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 左側懸浮主導覽列（桌面側欄 + 小螢幕底部懸浮列） -->
+  <aside
+    id="floatingLeftNav"
+    aria-label="左側懸浮主導覽列"
+    class="fixed z-30 bottom-4 left-3 right-20 lg:bottom-auto lg:right-auto lg:top-1/2 lg:-translate-y-1/2 lg:left-4 xl:left-6"
+  >
+    <div class="rounded-2xl lg:rounded-3xl bg-white/95 backdrop-blur-md border border-[#EAE1D0] shadow-xl p-2 lg:p-3.5 flex items-center lg:flex-col justify-between lg:justify-start gap-1.5 lg:gap-2 lg:w-auto">
+      <a
+        href="#event-info"
+        class="hidden lg:flex items-center gap-2 w-full px-2.5 py-2 rounded-2xl bg-[#FBF8F1] border border-[#EAE1D0]/80 text-[#2E3A46] font-extrabold text-sm leading-none whitespace-nowrap shrink-0"
+      >
+        <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shrink-0 shadow-sm">★</span>
+        <span class="whitespace-nowrap">Howie 1st Birthday</span>
+      </a>
+
+      <nav class="flex items-center lg:flex-col gap-1 lg:gap-1.5 w-full overflow-x-auto lg:overflow-visible">
+        <a href="#event-info" class="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition whitespace-nowrap shrink-0 lg:w-full flex items-center gap-2">
+          <span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-[#C8A86B] shrink-0"></span>
+          <span>活動資訊</span>
+        </a>
+        <a href="#traffic-guide" class="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition whitespace-nowrap shrink-0 lg:w-full flex items-center gap-2">
+          <span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-[#C8A86B] shrink-0"></span>
+          <span>交通指引</span>
+        </a>
+        <a href="#prediction-section" class="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition whitespace-nowrap shrink-0 lg:w-full flex items-center gap-2">
+          <span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-[#C8A86B] shrink-0"></span>
+          <span>抓週預測</span>
+        </a>
+        <a href="#ranking-wishes-section" class="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition whitespace-nowrap shrink-0 lg:w-full flex items-center gap-2">
+          <span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-[#C8A86B] shrink-0"></span>
+          <span>榜單祝福</span>
+        </a>
+      </nav>
+
+      <button
+        type="button"
+        onclick="replayEnvelope()"
+        class="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center justify-center gap-1.5 text-xs lg:text-sm font-bold whitespace-nowrap shrink-0 lg:w-full lg:mt-1"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3 7 9 6 9-6" /></svg>
+        <span class="hidden sm:inline">重播信封</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 右側懸浮回到頂端按鈕 -->
+  <button
+    id="scrollToTopBtn"
+    type="button"
+    onclick="scrollToTop()"
+    aria-label="回到頁面頂端"
+    title="回到頂端"
+    class="fixed z-30 bottom-4 right-4 lg:bottom-8 lg:right-6 w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] hover:from-[#B99758] hover:to-[#967434] text-white border-2 border-[#FBF8F1] shadow-xl flex items-center justify-center cursor-pointer transition-all duration-300 opacity-0 translate-y-4 pointer-events-none hover:scale-105 active:scale-95"
+  >
+    <svg class="w-5 h-5 lg:w-6 lg:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <main class="relative z-10 max-w-5xl mx-auto px-4 pt-6 pb-24 lg:pb-20 space-y-10 sm:space-y-12">
+
+    <!-- 區塊一：主視覺與活動資訊 -->
+    <section id="event-info" class="scroll-mt-6">
+      <div class="relative rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft overflow-hidden">
+        <div class="relative bg-gradient-to-r from-[#5B6E82] via-[#6E8195] to-[#5B6E82] px-6 py-10 sm:py-12 text-center text-white overflow-hidden">
+          <svg class="absolute top-5 left-6 w-6 h-6 text-[#F5DC9B] star-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
+          <svg class="absolute bottom-5 right-8 w-7 h-7 text-[#F5DC9B] star-twinkle-delay" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
+
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm tracking-widest text-[#FBF8F1] mb-4">
+            <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 週歲抓週活動</h1>
+
+          <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
+            親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
+            誠摯邀請您共襄盛舉，一起猜猜看 Howie 未來會成為什麼樣的大人物！
+          </p>
+
+          <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-5 py-2.5 rounded-2xl bg-[#2E3A46]/35 border border-white/20 text-sm sm:text-base">
+            <span class="px-3.5 py-1 rounded-full bg-[#C8A86B] text-white font-bold shadow-sm">Howie</span>
+            <span class="text-white/50">・</span>
+            <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Ray</span>
+            <span class="text-white/50">・</span>
+            <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Joyce</span>
+            <span class="text-xs sm:text-sm text-[#EEF2F6] ml-0.5">誠摯敬邀</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="rounded-2xl bg-gradient-to-r from-[#FBF8F1] via-[#F7F1E3] to-[#FBF8F1] border border-[#EAE1D0] p-4 sm:p-5 text-center">
+            <div class="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-[#9F7B38] tracking-wider mb-3">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14M5 21h14M7 3v4.5a5 5 0 0 0 2.2 4.1L12 13.5l2.8-1.9A5 5 0 0 0 17 7.5V3M7 21v-4.5a5 5 0 0 1 2.2-4.1L12 10.5l2.8 1.9a5 5 0 0 1 2.2 4.1V21" /></svg>
+              <span>距離 2027/02/21（週日）12:00 抓週儀式開始還有</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+              <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-2 shadow-sm">
+                <div id="cdDays" class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">000</div>
+                <div class="text-xs text-[#6E8195] mt-0.5">Days 天</div>
+              </div>
+              <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-2 shadow-sm">
+                <div id="cdHours" class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">00</div>
+                <div class="text-xs text-[#6E8195] mt-0.5">Hours 時</div>
+              </div>
+              <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-2 shadow-sm">
+                <div id="cdMinutes" class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">00</div>
+                <div class="text-xs text-[#6E8195] mt-0.5">Mins 分</div>
+              </div>
+              <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-2 shadow-sm">
+                <div id="cdSeconds" class="text-2xl sm:text-3xl font-extrabold text-[#C8A86B]">00</div>
+                <div class="text-xs text-[#6E8195] mt-0.5">Secs 秒</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <div class="rounded-2xl bg-[#F2F4F6]/80 border border-[#E2E7ED] p-5 flex flex-col justify-between">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-[#6E8195] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M8 2v4M16 2v4M3 10h18" /><circle cx="12" cy="15" r="1.5" fill="currentColor" /></svg>
+                </div>
+                <div>
+                  <span class="text-xs font-bold tracking-wider text-[#6E8195] uppercase">DATE & TIME</span>
+                  <h3 class="text-lg sm:text-xl font-bold text-[#2E3A46] mt-0.5">2027年02月21日（週日）</h3>
+                  <div class="mt-2 space-y-1 text-sm sm:text-base text-[#465564]">
+                    <p><span class="font-semibold">可入場時間：</span>11：30</p>
+                    <p><span class="font-semibold">抓週儀式：</span><span class="text-[#9F7B38] font-semibold">預計 12：00 準時開始</span></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3.5 border-t border-[#E2E7ED]">
+                <button
+                  type="button"
+                  onclick="downloadICS()"
+                  class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#6E8195] text-[#55677A] hover:text-white border border-[#CFD7E0] font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2.5" /><path d="M8 2v4M16 2v4M3 10h18M12 13v5M9.5 15.5h5" /></svg>
+                  <span>一鍵加入行事曆 (.ics)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#F2F4F6]/80 border border-[#E2E7ED] p-5 flex flex-col justify-between">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-[#C8A86B] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg>
+                </div>
+                <div>
+                  <span class="text-xs font-bold tracking-wider text-[#6E8195] uppercase">VENUE & LOCATION</span>
+                  <h3 class="text-lg sm:text-xl font-bold text-[#2E3A46] mt-0.5">台北六福萬怡酒店</h3>
+                  <p class="text-xs text-[#6E8195] font-medium">Courtyard by Marriott Taipei</p>
+                  <p class="mt-2 text-sm sm:text-base text-[#465564] leading-snug">11561臺北市南港區中南里忠孝東路七段359號</p>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3.5 border-t border-[#E2E7ED] grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onclick="copyAddress()"
+                  class="py-2.5 px-3 rounded-xl bg-white hover:bg-[#FBF8F1] text-[#2E3A46] border border-[#CFD7E0] font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                  <span>複製地址</span>
+                </button>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=台北六福萬怡酒店+11561臺北市南港區忠孝東路七段359號"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="py-2.5 px-3 rounded-xl bg-[#6E8195] hover:bg-[#55677A] text-white font-semibold text-sm transition flex items-center justify-center gap-1.5 shadow-sm"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" /></svg>
+                  <span>Google 地圖</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊二：交通與停車指引 -->
+    <section id="traffic-guide" class="scroll-mt-6">
+      <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8">
+        <div class="text-center mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] text-[#6E8195] text-xs font-bold tracking-wider mb-2">
+            ✦ TRANSPORTATION & PARKING GUIDE ✦
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">台北六福萬怡酒店・交通與停車指引</h2>
+          <p class="text-sm sm:text-base text-[#6E8195] mt-1">請選擇您的前往方式查看詳細步行與停車動線</p>
+        </div>
+
+        <div class="rounded-full bg-[#E5E7EB] p-1.5 grid grid-cols-3 gap-1.5 mb-6">
+          <button id="tabBtn-transit" type="button" onclick="switchTrafficTab('transit')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-full font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 cursor-pointer bg-[#6E8195] text-white shadow-sm">
+            <span>大眾運輸</span>
+          </button>
+          <button id="tabBtn-driving" type="button" onclick="switchTrafficTab('driving')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-full font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 cursor-pointer text-[#2E3A46] hover:bg-white/60">
+            <span>自行開車</span>
+          </button>
+          <button id="tabBtn-floorplan" type="button" onclick="switchTrafficTab('floorplan')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-full font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 cursor-pointer text-[#2E3A46] hover:bg-white/60">
+            <span>樓層動線圖</span>
+          </button>
+        </div>
+
+        <!-- 分頁 1：大眾運輸 -->
+        <div id="panel-transit" class="space-y-5">
+          <a
+            href="https://drive.google.com/file/d/1tAS_ZrfYy5X1EE3aCPc3cUysHKGKPC5u/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group rounded-2xl bg-[#EEF2F6] hover:bg-[#E3EAF2] border border-[#D8E1EB] p-4 sm:p-5 flex items-center justify-between gap-3 transition shadow-sm"
+          >
+            <div>
+              <div class="text-base sm:text-lg font-extrabold text-[#4E6378]">開啟大眾運輸 PDF</div>
+              <p class="text-xs sm:text-sm text-[#5C6E80] mt-1">官方圖文路線指南：三鐵共構步行至酒店迎賓廳詳細圖解</p>
+            </div>
+            <span class="text-xl font-bold text-[#4E6378] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+          </a>
+
+          <div>
+            <p class="text-sm font-bold text-[#55677A] mb-2.5">請選擇您的搭乘工具：</p>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+              <button id="subBtn-tra" type="button" onclick="switchTransitSub('tra')" class="py-2.5 sm:py-3 px-3 rounded-2xl font-bold text-sm sm:text-base transition-all cursor-pointer bg-[#C8A86B] text-white shadow-sm border border-[#C8A86B]">台鐵</button>
+              <button id="subBtn-hsr" type="button" onclick="switchTransitSub('hsr')" class="py-2.5 sm:py-3 px-3 rounded-2xl font-bold text-sm sm:text-base transition-all cursor-pointer bg-white text-[#2E3A46] border border-[#DCE2E8] hover:border-[#C8A86B]">高鐵</button>
+              <button id="subBtn-mrt" type="button" onclick="switchTransitSub('mrt')" class="py-2.5 sm:py-3 px-3 rounded-2xl font-bold text-sm sm:text-base transition-all cursor-pointer bg-white text-[#2E3A46] border border-[#DCE2E8] hover:border-[#C8A86B]">捷運</button>
+            </div>
+          </div>
+
+          <div id="transitDetailCard" class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6"></div>
+        </div>
+
+        <!-- 分頁 2：自行開車 -->
+        <div id="panel-driving" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <a href="https://drive.google.com/file/d/1ra6NSKjR_iAuE-CilL-SNUB3QA1lwtOj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-[#FBF8F1] hover:bg-[#F6EFE0] border border-[#EAE1D0] p-4 sm:p-5 flex items-center justify-between gap-3 transition shadow-sm">
+              <div>
+                <div class="text-base sm:text-lg font-extrabold text-[#9F7B38]">自行開車指引 PDF</div>
+                <p class="text-xs sm:text-sm text-[#6B5D45] mt-1">立體停車場車道入口路線圖</p>
+              </div>
+              <span class="text-xl font-bold text-[#9F7B38] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+            </a>
+            <a href="https://drive.google.com/file/d/1gh8ErHD3DTZu51MqVWlBambZzNXWK4ge/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-[#EEF2F6] hover:bg-[#E3EAF2] border border-[#D8E1EB] p-4 sm:p-5 flex items-center justify-between gap-3 transition shadow-sm">
+              <div>
+                <div class="text-base sm:text-lg font-extrabold text-[#4E6378]">特約停車場資訊 PDF</div>
+                <p class="text-xs sm:text-sm text-[#5C6E80] mt-1">周邊三大特約停車場位置圖</p>
+              </div>
+              <span class="text-xl font-bold text-[#4E6378] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+            </a>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-base sm:text-lg font-extrabold text-[#2E3A46]">1. CITYLINK 南港店專用立體停車場（P棟）</h3>
+                <span class="px-3 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold">車位最多</span>
+              </div>
+              <p class="text-sm sm:text-base text-[#465564] leading-relaxed">
+                行駛<strong>忠孝東路七段</strong>過 325 巷後前行約 50 公尺<strong>右轉進入車道</strong>。（停妥後可切換至「<button type="button" onclick="switchTrafficTab('floorplan')" class="text-[#6E8195] hover:text-[#2E3A46] underline font-bold cursor-pointer">樓層動線圖</button>」查看步行路線）
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-base sm:text-lg font-extrabold text-[#2E3A46]">2. CITYLINK B棟 6樓六福萬怡特約停車場</h3>
+                <span class="px-3 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#55677A] text-xs font-bold">直達酒店</span>
+              </div>
+              <p class="text-sm sm:text-base text-[#465564] leading-relaxed">忠孝東路七段 325 巷慢行，依指示牌<strong>右轉進入 B棟車道</strong>。</p>
+            </div>
+
+            <div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5">
+              <h3 class="text-base sm:text-lg font-extrabold text-[#2E3A46] mb-2">3. 京合發六福萬怡特約停車場</h3>
+              <p class="text-sm sm:text-base text-[#465564] leading-relaxed">沿<strong>市民大道八段</strong>直行，經瓶蓋印象公園前右側依告示牌<strong>右轉進入</strong>。</p>
+            </div>
+
+            <div class="rounded-2xl bg-[#FBF8F1] border border-[#EAE1D0] p-5">
+              <h3 class="text-base sm:text-lg font-extrabold text-[#9F7B38] mb-2">貴賓臨停接送區（長輩與推車下車推薦）</h3>
+              <p class="text-sm sm:text-base text-[#465564] leading-relaxed">從<strong>興中路</strong>右轉忠孝東路七段，右轉駛入車道入口往前行駛即達酒店 1F 迎賓門廳。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分頁 3：樓層動線圖 -->
+        <div id="panel-floorplan" class="hidden space-y-4">
+          <div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <h3 class="text-base sm:text-lg font-extrabold text-[#2E3A46]">南港車站 A / B / C / P 棟立體剖面動線圖</h3>
+              <button type="button" onclick="openFloorplanModal()" class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#6E8195] hover:bg-[#55677A] text-white font-bold text-xs sm:text-sm transition shadow-sm cursor-pointer">
+                ＋ 放大檢視
+              </button>
+            </div>
+
+            <div
+              onclick="openFloorplanModal()"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFloorplanModal();}"
+              aria-label="點擊開啟全螢幕樓層立體剖面動線圖"
+              class="rounded-2xl bg-[#11161D] overflow-hidden border border-[#2A3441] shadow-md cursor-zoom-in group"
+            >
+              <div id="inlineFloorplanSlot" class="w-full"></div>
+              <div class="bg-[#0B0F14] px-3 py-2 text-center text-xs text-[#CBD5E1] group-hover:text-white transition">
+                點擊動線圖可開啟全螢幕放大檢視（支援滾輪／雙指縮放與拖曳）
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#EFF5FC] border border-[#BFD5F0] p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h4 class="text-base sm:text-lg font-extrabold text-[#1E56A0]">★ 路線一（週日商場營業時段 11:00–21:30 推薦藍色路線）</h4>
+              <span class="px-3 py-1 rounded-full bg-white border border-[#BFD5F0] text-[#1E56A0] text-xs font-bold">11:30 入場最推薦</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#355A8A] font-medium mb-3">
+              ✦ 活動於 2027/02/21（週日）11:30 入場，商場已營業，走此路線全程室內有冷氣且推嬰兒車最順暢！
+            </p>
+            <ol class="space-y-1.5 text-sm sm:text-base text-[#2E3A46] font-medium">
+              <li>1. 停妥愛車後搭電梯至 <strong>P棟 2F</strong>。</li>
+              <li>2. 走連通天橋至 <strong>C棟 2F</strong>。</li>
+              <li>3. 進入商場往 A、B 棟方向搭乘電梯直達 <strong>7F 台北六福萬怡酒店大廳</strong>（可見「泡泡人」藝術品）。</li>
+            </ol>
+          </div>
+
+          <div class="rounded-2xl bg-[#FDF2F2] border border-[#F3C6C6] p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h4 class="text-base sm:text-lg font-extrabold text-[#C53030]">★ 路線二（全天候 24 小時紅色路線）</h4>
+              <span class="px-3 py-1 rounded-full bg-white border border-[#F3C6C6] text-[#C53030] text-xs font-bold">11:00 前提早抵達適用</span>
+            </div>
+            <ol class="space-y-1.5 text-sm sm:text-base text-[#2E3A46] font-medium">
+              <li>1. 搭電梯至 <strong>P棟 1F</strong>。</li>
+              <li>2. 穿越 <strong>C棟 1F</strong> 於忠孝東路七段 325 巷斑馬線過馬路。</li>
+              <li>3. 進入 <strong>CITYLINK B棟 1F</strong> 抵達酒店迎賓大廳，搭專用電梯上至 7F。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊三：抓週道具選取與預測表單 -->
+    <section id="prediction-section" class="scroll-mt-6">
+      <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8 space-y-7">
+        <div class="text-center">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-2">
+            ✦ PREDICTION FORM ✦
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">Howie 週歲抓週預測</h2>
+          <p class="text-sm sm:text-base text-[#6E8195] mt-1">
+            請從下方 18 項抓週道具中，選出您預測 Howie 最有可能抓起的 <strong class="text-[#9F7B38]">最多 3 項道具</strong>！
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#FBF8F1] border border-[#EAE1D0] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 text-sm">
+            <span class="font-bold text-[#9F7B38]">已選道具（<span id="selectedCount">0</span>/3）：</span>
+            <div id="selectedBadges" class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs text-[#8A7D68]">尚未選擇任何道具，請點擊下方卡片選取</span>
+            </div>
+          </div>
+          <button type="button" onclick="clearSelection()" class="text-xs font-bold text-[#6E8195] hover:text-[#2E3A46] underline cursor-pointer">
+            清除重選
+          </button>
+        </div>
+
+        <div id="itemsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+
+        <form id="predictionForm" onsubmit="handlePredictionSubmit(event)" class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+            <h3 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">送出我的預測與祝福</h3>
+            <span class="text-xs text-[#6E8195] hidden sm:inline">填寫暱稱與祝福</span>
+          </div>
+
+          <div>
+            <label for="guestName" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
+              賓客暱稱 <span class="text-[#C53030]">*</span>
+            </label>
+            <input
+              id="guestName"
+              type="text"
+              maxlength="24"
+              required
+              placeholder="例如：姑姑、阿姨、Uncle Kevin..."
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46]"
+            />
+          </div>
+
+          <div>
+            <label for="guestWish" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
+              給 Howie 的週歲祝福語 <span class="text-[#C53030]">*</span>
+            </label>
+            <textarea
+              id="guestWish"
+              rows="4"
+              maxlength="160"
+              required
+              placeholder="寫下對 Howie 滿一歲的祝福與期許..."
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46] resize-none"
+            ></textarea>
+            <p class="text-xs sm:text-sm text-[#6E8195] mt-2">
+              送出後將立即累計票數並顯示於下方區塊，也可下載專屬 PNG 預測紀念卡！
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full sm:w-auto py-3 px-6 rounded-2xl bg-gradient-to-r from-[#C8A86B] to-[#B3904D] hover:from-[#B99758] hover:to-[#9F7B38] text-white font-extrabold text-base shadow-gold transition transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>✦ 送出預測並生成紀念卡</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 區塊四：抓週預測排行榜（前10名）與親友祝福牆（同高滾輪） -->
+    <section id="ranking-wishes-section" class="scroll-mt-6">
+      <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8 space-y-6">
+        <div class="text-center">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-1.5">
+            ✦ TOP 10 LEADERBOARD & FAMILY WISHES ✦
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#2E3A46]">抓週預測排行榜 TOP 10 ＆ 親友祝福牆</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <!-- 左欄：抓週預測排行榜-->
+          <div id="leaderboardColumn" class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <h3 class="text-lg font-extrabold text-[#2E3A46]">抓週預測排行榜TOP 10</h3>
+              <span id="totalVotesBadge" class="px-3 py-1 rounded-full bg-[#EEF2F6] text-[#6E8195] text-xs font-bold">
+                總預測數：0 票
+              </span>
+            </div>
+            <div id="leaderboardContainer" class="space-y-2"></div>
+          </div>
+
+          <!-- 右欄：親友祝福牆（與左側前10排行榜同高＋內部滾輪） -->
+          <div id="wishesColumn" class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 min-w-0 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 shrink-0">
+              <h3 class="text-lg font-extrabold text-[#2E3A46]">親友祝福牆</h3>
+              <span id="wishesCountBadge" class="px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold">
+                0 則祝福
+              </span>
+            </div>
+            <div id="wishesWallContainer" class="space-y-2.5 overflow-y-auto pr-1 flex-1 min-h-0"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs sm:text-sm text-[#6E8195] pt-2 pb-6 space-y-1">
+      <p class="font-bold text-[#55677A]">✦ Howie's 1st Birthday Celebration ✦</p>
+      <p>2027.02.21 (SUN) ・ 台北六福萬怡酒店 ・ Howie ・ Ray ・ Joyce 敬邀</p>
+    </footer>
+  </main>
+
+  <!-- 樓層動線圖全螢幕放大檢視 Modal -->
+  <div id="floorplanModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex flex-col">
+    <div class="flex items-center justify-between px-4 py-3 bg-[#11161D] border-b border-white/10 text-white">
+      <span class="text-sm sm:text-base font-bold">南港車站 A / B / C / P 棟立體剖面動線圖</span>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="adjustModalZoom(-0.25)" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold cursor-pointer">－ 縮小</button>
+        <button type="button" onclick="resetModalZoom()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold cursor-pointer">100%</button>
+        <button type="button" onclick="adjustModalZoom(0.25)" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold cursor-pointer">＋ 放大</button>
+        <button type="button" onclick="closeFloorplanModal()" class="ml-1 px-3.5 py-1.5 rounded-full bg-[#C8A86B] hover:bg-[#B3904D] text-white text-xs sm:text-sm font-bold cursor-pointer">✕ 關閉</button>
+      </div>
+    </div>
+
+    <div id="floorplanViewport" class="flex-1 overflow-hidden flex items-center justify-center p-3 touch-none select-none cursor-grab active:cursor-grabbing">
+      <div id="modalFloorplanSlot" class="w-full max-w-4xl transition-transform duration-75 origin-center"></div>
+    </div>
+
+    <div class="bg-[#11161D] py-2 px-4 text-center text-xs text-[#94A3B8] border-t border-white/10">
+      提示：可使用滑鼠滾輪／雙指捏合縮放，並拖曳檢視各棟樓層細節
+    </div>
+  </div>
+
+  <!-- 抓週預測紀念卡 Modal -->
+  <div id="souvenirModal" class="fixed inset-0 z-50 hidden bg-[#2E3A46]/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative w-full max-w-md rounded-3xl bg-[#FBF8F1] border-2 border-[#C8A86B] shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-[#5B6E82] to-[#6E8195] px-5 py-4 text-white flex items-center justify-between">
+        <span class="font-bold">✦ Howie 週歲抓週預測紀念卡</span>
+        <button type="button" onclick="closeSouvenirModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4 text-center">
+        <div class="rounded-2xl bg-white border border-[#EAE1D0] p-5 shadow-sm text-left space-y-3">
+          <div class="flex items-center justify-between border-b border-[#F2ECE1] pb-2.5">
+            <div>
+              <span class="text-[11px] font-bold tracking-widest text-[#9F7B38] uppercase">HOWIE'S 1ST BIRTHDAY</span>
+              <h4 class="text-lg font-extrabold text-[#2E3A46]">抓週神預測紀念憑證</h4>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-xs font-bold text-[#9F7B38]">2027.02.21</span>
+          </div>
+
+          <div class="text-sm">
+            <span class="text-[#6E8195]">預測貴賓：</span>
+            <strong id="cardGuestName" class="text-[#2E3A46] text-base">貴賓</strong>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-[#6E8195] mb-1.5">神預測抓週道具：</div>
+            <div id="cardItemsList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="rounded-xl bg-[#FBF8F1] border border-[#EAE1D0] p-3">
+            <div class="text-xs font-bold text-[#9F7B38] mb-1">給 Howie 的週歲祝福：</div>
+            <p id="cardWishText" class="text-sm text-[#2E3A46] leading-relaxed whitespace-pre-line"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="downloadSouvenirPNG()" class="py-3 px-4 rounded-2xl bg-gradient-to-r from-[#C8A86B] to-[#B3904D] hover:from-[#B99758] hover:to-[#9F7B38] text-white font-extrabold text-sm shadow-gold cursor-pointer">
+            下載 PNG 紀念卡
+          </button>
+          <button type="button" onclick="closeSouvenirModal()" class="py-3 px-4 rounded-2xl bg-white hover:bg-[#F2F4F6] text-[#55677A] border border-[#CFD7E0] font-bold text-sm cursor-pointer">
+            完成並返回
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示框 -->
+  <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div id="toastMessage" class="px-5 py-2.5 rounded-full bg-[#2E3A46]/95 text-white text-sm font-bold shadow-xl border border-white/15 whitespace-nowrap">
+      提示訊息
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_VOTES_KEY = 'howie_party_2027_v2_votes';
+    const STORAGE_WISHES_KEY = 'howie_party_2027_v2_wishes';
+    const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxKT13APe9EGOrrnmvcYmPCWMc3wzQGdJtOxcjSm83JbIfU9Q35KrmdqjDhcMaoXxN7/exec';
+
+    const PREDICTION_ITEMS = [
+      { id: 'stethoscope', name: '聽診器', meaning: '白衣天使／醫護專家', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8v10a8 8 0 0 0 16 0V8"/><path d="M11 8h6M27 8h6"/><path d="M22 26v6a8 8 0 0 0 16 0v-5"/><circle cx="38" cy="23" r="4" fill="#C8A86B" fill-opacity="0.28"/></svg>` },
+      { id: 'phone', name: '手機', meaning: '通訊科技／人脈廣闊', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="20" height="36" rx="4" fill="#C8A86B" fill-opacity="0.14"/><line x1="21" y1="10" x2="27" y2="10"/><circle cx="24" cy="36" r="1.8" fill="currentColor"/></svg>` },
+      { id: 'palette', name: '畫板', meaning: '藝術家／創意彩繪', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7C14.1 7 6 14.6 6 24c0 9.4 8.1 17 18 17 2.5 0 4.5-1.8 4.5-4.2 0-1.1-.4-2.1-1.1-2.8-.7-.8-1.1-1.7-1.1-2.8 0-2.3 1.9-4.2 4.2-4.2H35c3.9 0 7-3.1 7-7C42 12.8 33.9 7 24 7Z" fill="#C8A86B" fill-opacity="0.16"/><circle cx="15" cy="20" r="2" fill="#C8A86B"/><circle cx="22" cy="14" r="2" fill="currentColor"/><circle cx="31" cy="16" r="2" fill="#C8A86B"/><circle cx="15" cy="28" r="2" fill="currentColor"/></svg>` },
+      { id: 'magnifier', name: '放大鏡', meaning: '科學家／細心探索', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="12" fill="#C8A86B" fill-opacity="0.16"/><path d="M16 17a7 7 0 0 1 7-4" stroke="#C8A86B"/><line x1="30" y1="30" x2="41" y2="41" stroke-width="3.2"/></svg>` },
+      { id: 'airplane', name: '飛機', meaning: '飛行員／遨遊世界', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c1.8 0 3 1.8 3 4.2V19l14 8.5v3.5l-14-4.2v8.2l4.5 3.2V41L24 39l-7.5 2v-2.8L21 35v-8.2L7 31v-3.5L21 19v-8.8C21 7.8 22.2 6 24 6Z" fill="#C8A86B" fill-opacity="0.22"/><line x1="24" y1="12" x2="24" y2="17" stroke="#C8A86B" stroke-width="2.2"/></svg>` },
+      { id: 'piano', name: '鋼琴', meaning: '音樂家／氣質優雅', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 24C9 14 16 9 24 11c5 1.2 7 5.5 11.5 7 3.5 1.2 5.5 3.2 5.5 6H9Z" fill="#C8A86B" fill-opacity="0.22"/><path d="M12 22L28 11l11 9"/><line x1="31" y1="15" x2="31" y2="24" stroke="#C8A86B" stroke-width="2"/><rect x="8" y="24" width="33" height="6" rx="1.5" fill="currentColor" fill-opacity="0.1"/><line x1="13" y1="24" x2="13" y2="28"/><line x1="18" y1="24" x2="18" y2="28"/><line x1="25" y1="24" x2="25" y2="28"/><line x1="30" y1="24" x2="30" y2="28"/><line x1="35" y1="24" x2="35" y2="28"/><line x1="11" y1="30" x2="11" y2="40"/><line x1="24" y1="30" x2="24" y2="39"/><line x1="38" y1="30" x2="38" y2="40"/><path d="M21 39h6" stroke="#C8A86B"/></svg>` },
+      { id: 'microphone', name: '麥克風', meaning: '歌手／主持達人', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="7" width="12" height="19" rx="6" fill="#C8A86B" fill-opacity="0.22"/><path d="M12 21a12 12 0 0 0 24 0"/><line x1="24" y1="33" x2="24" y2="41"/><line x1="17" y1="41" x2="31" y2="41"/></svg>` },
+      { id: 'camera', name: '相機', meaning: '攝影師／捕捉美好', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a3 3 0 0 1 3-3h5l3-4h12l3 4h5a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V17Z" fill="#C8A86B" fill-opacity="0.15"/><circle cx="24" cy="26" r="7" fill="#C8A86B" fill-opacity="0.25"/><circle cx="35" cy="19" r="1.5" fill="currentColor"/></svg>` },
+      { id: 'soccer', name: '足球', meaning: '運動員／活力滿滿', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" fill="#C8A86B" fill-opacity="0.12"/><polygon points="24,17 30,21.5 27.8,28.5 20.2,28.5 18,21.5" fill="#C8A86B" fill-opacity="0.45"/><line x1="24" y1="17" x2="24" y2="9"/><line x1="30" y1="21.5" x2="38" y2="19"/><line x1="27.8" y1="28.5" x2="33" y2="36"/><line x1="20.2" y1="28.5" x2="15" y2="36"/><line x1="18" y1="21.5" x2="10" y2="19"/></svg>` },
+      { id: 'calculator', name: '計算機', meaning: '金融商業／理財高手', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="6" width="26" height="36" rx="4" fill="#C8A86B" fill-opacity="0.14"/><rect x="16" y="11" width="16" height="7" rx="1.5" fill="#C8A86B" fill-opacity="0.35"/><circle cx="17" cy="24" r="1.5" fill="currentColor"/><circle cx="24" cy="24" r="1.5" fill="currentColor"/><circle cx="31" cy="24" r="1.5" fill="currentColor"/><circle cx="17" cy="30" r="1.5" fill="currentColor"/><circle cx="24" cy="30" r="1.5" fill="currentColor"/><circle cx="31" cy="30" r="1.5" fill="currentColor"/><circle cx="17" cy="36" r="1.5" fill="currentColor"/><line x1="23" y1="36" x2="32" y2="36" stroke-width="2.6"/></svg>` },
+      { id: 'ingot', name: '金元寶', meaning: '富貴吉祥／財源廣進', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 22c0-4.5 3.6-8 8-8s8 3.5 8 8" fill="#C8A86B" fill-opacity="0.4"/><path d="M6 22c3 0 6 1.5 10 1.5h16c4 0 7-1.5 10-1.5l-4 11c-1.5 3.5-5 5-14 5s-12.5-1.5-14-5L6 22Z" fill="#C8A86B" fill-opacity="0.26"/><path d="M17 28h14" stroke="#C8A86B"/></svg>` },
+      { id: 'blackboard', name: '黑板', meaning: '教育家／作育英才', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="34" height="23" rx="2.5" fill="#C8A86B" fill-opacity="0.16"/><line x1="14" y1="16" x2="26" y2="16"/><line x1="14" y1="22" x2="32" y2="22"/><line x1="16" y1="32" x2="12" y2="41"/><line x1="32" y1="32" x2="36" y2="41"/><line x1="24" y1="32" x2="24" y2="39"/></svg>` },
+      { id: 'clapperboard', name: '場記版', meaning: '大導演／影視創作', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="20" width="32" height="20" rx="2.5" fill="#C8A86B" fill-opacity="0.16"/><path d="M8 20L38 11l2 6-30 9-2-6Z" fill="#C8A86B" fill-opacity="0.32"/><line x1="15" y1="18" x2="18" y2="23"/><line x1="24" y1="15" x2="27" y2="20"/><line x1="33" y1="12.5" x2="36" y2="17.5"/><line x1="14" y1="28" x2="34" y2="28"/></svg>` },
+      { id: 'computer', name: '電腦', meaning: '工程師／科技先鋒', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="28" height="20" rx="2.5" fill="#C8A86B" fill-opacity="0.16"/><path d="M6 34h36l-2 4H8l-2-4Z" fill="#C8A86B" fill-opacity="0.28"/><path d="M20 18l-3 2.5 3 2.5M28 18l3 2.5-3 2.5" stroke="#C8A86B"/></svg>` },
+      { id: 'comb', name: '梳子', meaning: '造型師／美感品味', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-45 24 24)"><rect x="6" y="16" width="23" height="5" rx="2.5" fill="#C8A86B" fill-opacity="0.28"/><path d="M29 17.2h9.5a2.3 2.3 0 0 1 0 4.6H29" fill="#C8A86B" fill-opacity="0.18"/><circle cx="38" cy="19.5" r="0.9" fill="currentColor"/><line x1="9" y1="21" x2="9" y2="30"/><line x1="13" y1="21" x2="13" y2="30"/><line x1="17" y1="21" x2="17" y2="30"/><line x1="21" y1="21" x2="21" y2="30"/><line x1="25" y1="21" x2="25" y2="30"/></g></svg>` },
+      { id: 'knife', name: '飛刀', meaning: '料理職人／身手俐落', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M39 9c-7 2-15 8-20 15l5 5c7-5 13-13 15-20Z" fill="#C8A86B" fill-opacity="0.28"/><path d="M19 24L9 34c-1.5 1.5-1.5 3.5 0 5s3.5 1.5 5 0l10-10"/><line x1="18" y1="23" x2="25" y2="30" stroke-width="2.8"/></svg>` },
+      { id: 'ruler', name: '直尺', meaning: '建築設計／精準非凡', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 7L41 16 16 41 7 32 32 7Z" fill="#C8A86B" fill-opacity="0.2"/><line x1="27" y1="12" x2="30" y2="15"/><line x1="22" y1="17" x2="26" y2="21"/><line x1="17" y1="22" x2="20" y2="25"/><line x1="12" y1="27" x2="16" y2="31"/></svg>` },
+      { id: 'seal', name: '印章', meaning: '領袖風範／步步高升', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="13" r="5" fill="#C8A86B" fill-opacity="0.35"/><path d="M21 17.5L18 28h12l-3-10.5"/><rect x="12" y="28" width="24" height="7" rx="2" fill="#C8A86B" fill-opacity="0.24"/><line x1="10" y1="39" x2="38" y2="39" stroke="#C8A86B" stroke-width="2.8"/></svg>` }
+    ];
+
+    const TRANSIT_DATA = {
+      tra: {
+        title: '台鐵南港站 (B2 層出發)',
+        duration: '約 3–5 分鐘',
+        steps: [
+          '走出 B2 南港火車站自動驗票閘門後<strong>左轉直行</strong>。',
+          '搭乘手扶梯至 <strong>B1 層</strong>，往<strong>「南1出口」</strong>方向前進。',
+          '再搭手扶梯至 <strong>1F「南1A出口」</strong>。',
+          '右轉進入<strong>南港 CITYLINK A棟</strong>（經過 TSUTAYA BOOKSTORE 書牆）左轉穿越中庭至 <strong>B棟</strong>。',
+          '<strong>右手邊即達</strong>「台北六福萬怡酒店 1F 迎賓廳」（可搭專用電梯直達 7F 大廳）。'
+        ]
+      },
+      hsr: {
+        title: '高鐵南港站 (B2 層出發)',
+        duration: '約 3–5 分鐘',
+        steps: [
+          '走出 B2 高鐵南港站自動驗票閘門後<strong>右轉直行到底</strong>，看見眼鏡行後<strong>左轉</strong>。',
+          '搭乘手扶梯至 <strong>B1 層</strong>向左前方行走，見藍色指標再左轉往<strong>「南1出口」</strong>。',
+          '搭乘手扶梯至 <strong>1F「南1A出口」</strong>。',
+          '右轉進入<strong>南港 CITYLINK A棟</strong>（經過 TSUTAYA BOOKSTORE 書牆）左轉穿越中庭至 <strong>B棟</strong>。',
+          '<strong>右手邊即達</strong>「台北六福萬怡酒店 1F 迎賓廳」（可搭專用電梯直達 7F 大廳）。'
+        ]
+      },
+      mrt: {
+        title: '捷運南港站 (B1 層出發)',
+        duration: '約 4–6 分鐘',
+        steps: [
+          '走出 B1 捷運南港站閘門後<strong>右轉往 1A 出口直行</strong>，進入 B1 Global Mall。',
+          '看見前方右手邊 FOOD TERRACE 與指標牆後<strong>右轉直行</strong>，左轉進入並穿越 B1 中庭。',
+          '向右前方見指標往<strong>「南1出口」</strong>，左轉搭手扶梯至 <strong>1F「南1A出口」</strong>。',
+          '右轉進入<strong>南港 CITYLINK A棟</strong>（經過 TSUTAYA BOOKSTORE 書牆）左轉穿越中庭至 <strong>B棟</strong>。',
+          '<strong>右手邊即達</strong>「台北六福萬怡酒店 1F 迎賓廳」（可搭專用電梯直達 7F 大廳）。'
+        ]
+      }
+    };
+
+    const FLOORPLAN_SVG = `
+      <svg viewBox="0 0 860 440" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#38BDF8" /></marker>
+          <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F87171" /></marker>
+        </defs>
+        <rect width="860" height="440" fill="#131921" />
+        <text x="95" y="34" fill="#F8FAFC" font-size="16" font-weight="bold" text-anchor="middle">P 棟</text>
+        <text x="235" y="34" fill="#F8FAFC" font-size="16" font-weight="bold" text-anchor="middle">C 棟</text>
+        <text x="455" y="34" fill="#F3D08A" font-size="16" font-weight="bold" text-anchor="middle">B 棟 (萬怡酒店)</text>
+        <text x="710" y="34" fill="#F8FAFC" font-size="16" font-weight="bold" text-anchor="middle">A 棟</text>
+
+        <rect x="44" y="48" width="248" height="54" rx="8" fill="#1E2733" stroke="#334155" stroke-width="1.2" />
+        <rect x="58" y="60" width="12" height="8" rx="1.5" fill="#E2E8F0" />
+        <text x="76" y="68" fill="#CBD5E1" font-size="10">電梯 ELEVATOR</text>
+        <line x1="175" y1="68" x2="189" y2="58" stroke="#F59E0B" stroke-width="2" />
+        <text x="195" y="68" fill="#CBD5E1" font-size="10">手扶梯 ESCALATOR</text>
+        <line x1="56" y1="86" x2="76" y2="86" stroke="#38BDF8" stroke-width="3" />
+        <text x="82" y="90" fill="#7DD3FC" font-size="10">路線一 (2F連通)</text>
+        <line x1="172" y1="86" x2="192" y2="86" stroke="#F87171" stroke-width="3" />
+        <text x="198" y="90" fill="#FCA5A5" font-size="10">路線二 (1F)</text>
+
+        <rect x="44" y="165" width="102" height="175" rx="6" fill="#232D3B" stroke="#3B4859" stroke-width="1.2" />
+        <rect x="52" y="175" width="86" height="44" rx="5" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1" />
+        <rect x="62" y="183" width="16" height="16" rx="3" fill="#0284C7" />
+        <text x="70" y="195" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">P</text>
+        <text x="108" y="195" fill="#E0F2FE" font-size="11" font-weight="bold" text-anchor="middle">立體停車場</text>
+        <text x="95" y="211" fill="#93C5FD" font-size="9.5" text-anchor="middle">7F - 12F 停車層</text>
+        <rect x="52" y="226" width="86" height="46" rx="4" fill="#18202A" />
+        <text x="95" y="253" fill="#94A3B8" font-size="10" text-anchor="middle">設備樓層 4F-6F</text>
+        <rect x="52" y="278" width="86" height="26" rx="4" fill="#1E293B" />
+        <text x="90" y="295" fill="#38BDF8" font-size="12" font-weight="bold">★</text>
+        <text x="115" y="295" fill="#E2E8F0" font-size="10.5" font-weight="bold">2F</text>
+        <rect x="52" y="309" width="86" height="26" rx="4" fill="#1E293B" />
+        <text x="90" y="326" fill="#F87171" font-size="12" font-weight="bold">★</text>
+        <text x="115" y="326" fill="#E2E8F0" font-size="10.5" font-weight="bold">1F</text>
+
+        <rect x="166" y="122" width="138" height="218" rx="6" fill="#232D3B" stroke="#3B4859" stroke-width="1.2" />
+        <rect x="172" y="128" width="126" height="42" rx="4" fill="#D97706" />
+        <text x="235" y="153" fill="#FFFFFF" font-size="11.5" font-weight="bold" text-anchor="middle">喜樂時代影城 11F-14F</text>
+        <rect x="172" y="174" width="126" height="44" rx="4" fill="#9A4E1C" />
+        <text x="235" y="200" fill="#FFEDD5" font-size="11.5" font-weight="bold" text-anchor="middle">食尚餐飲 7F-10F</text>
+        <rect x="172" y="222" width="126" height="52" rx="4" fill="#2E3A49" />
+        <text x="235" y="252" fill="#CBD5E1" font-size="11" font-weight="bold" text-anchor="middle">CITYLINK C棟商場</text>
+        <rect x="172" y="278" width="126" height="26" rx="4" fill="#1E293B" />
+        <text x="195" y="295" fill="#94A3B8" font-size="10.5" font-weight="bold">2F</text>
+        <rect x="172" y="309" width="126" height="26" rx="4" fill="#1E293B" />
+        <text x="195" y="326" fill="#94A3B8" font-size="10.5" font-weight="bold">1F</text>
+        <rect x="146" y="283" width="20" height="14" fill="#334155" />
+        <line x1="308" y1="316" x2="328" y2="316" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3" />
+        <line x1="308" y1="322" x2="328" y2="322" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3" />
+        <line x1="308" y1="328" x2="328" y2="328" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3" />
+
+        <rect x="332" y="48" width="246" height="292" rx="8" fill="#26303D" stroke="#C8A86B" stroke-width="1.6" />
+        <text x="455" y="76" fill="#F3D08A" font-size="15" font-weight="bold" text-anchor="middle">台北六福萬怡酒店</text>
+        <text x="455" y="93" fill="#CBD5E1" font-size="10" letter-spacing="1.5" text-anchor="middle">COURTYARD BY MARRIOTT</text>
+        <text x="455" y="135" fill="#94A3B8" font-size="10.5" text-anchor="middle">客房樓層 11F - 30F</text>
+        <line x1="348" y1="168" x2="562" y2="168" stroke="#3B4859" stroke-width="1" />
+        <text x="360" y="187" fill="#E2E8F0" font-size="11" font-weight="bold">9F 宴會廳 BANQUET HALL</text>
+        <text x="360" y="206" fill="#E2E8F0" font-size="11" font-weight="bold">8F 中餐廳 CHINESE RESTAURANT</text>
+        <rect x="348" y="214" width="214" height="30" rx="6" fill="#594A2E" stroke="#E5C57B" stroke-width="1.5" />
+        <text x="455" y="233" fill="#FFF7DC" font-size="12" font-weight="bold" text-anchor="middle">★ 7F 台北六福萬怡酒店大廳 ★</text>
+        <rect x="348" y="250" width="214" height="24" rx="4" fill="#18202A" />
+        <text x="455" y="266" fill="#94A3B8" font-size="10" text-anchor="middle">設備樓層 5F - 6F</text>
+        <rect x="348" y="309" width="214" height="26" rx="4" fill="#1E293B" />
+        <text x="455" y="326" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">1F 台北六福萬怡迎賓大廳</text>
+
+        <rect x="602" y="48" width="214" height="292" rx="8" fill="#232D3B" stroke="#3B4859" stroke-width="1.2" />
+        <text x="709" y="80" fill="#E2E8F0" font-size="14" font-weight="bold" text-anchor="middle">辦公大樓</text>
+        <text x="709" y="96" fill="#94A3B8" font-size="10" text-anchor="middle">OFFICE TOWER</text>
+        <text x="709" y="233" fill="#CBD5E1" font-size="11" font-weight="bold" text-anchor="middle">7F 辦公大廳</text>
+        <rect x="614" y="278" width="190" height="26" rx="4" fill="#1E293B" />
+        <text x="709" y="295" fill="#E2E8F0" font-size="10.5" font-weight="bold" text-anchor="middle">2F TSUTAYA BOOKSTORE</text>
+        <rect x="614" y="309" width="190" height="26" rx="4" fill="#1E293B" />
+        <text x="709" y="326" fill="#CBD5E1" font-size="10.5" font-weight="bold" text-anchor="middle">1F CITYLINK A棟</text>
+
+        <rect x="44" y="348" width="772" height="34" rx="5" fill="#17326B" stroke="#254E9B" stroke-width="1" />
+        <text x="62" y="369" fill="#93C5FD" font-size="11.5" font-weight="bold">B1F</text>
+        <text x="455" y="369" fill="#EFF6FF" font-size="11.5" font-weight="bold" text-anchor="middle">捷運南港站 MRT | 環球購物中心 | 計程車乘車處</text>
+
+        <rect x="44" y="388" width="772" height="34" rx="5" fill="#102554" stroke="#1E408A" stroke-width="1" />
+        <text x="62" y="409" fill="#93C5FD" font-size="11.5" font-weight="bold">B2F</text>
+        <text x="455" y="409" fill="#EFF6FF" font-size="11.5" font-weight="bold" text-anchor="middle">台鐵 TRA | 高鐵 THSR | 車站大廳 STATION HALL</text>
+
+        <path d="M105 291 L536 291 L536 244" fill="none" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)" />
+        <path d="M105 322 L366 322" fill="none" stroke="#F87171" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowRed)" />
+      </svg>
+    `;
+
+    let votesState = {};
+    let wishesList = [];
+    let selectedItemIds = [];
+    let lastSouvenirData = null;
+    const memoryStorage = {};
+
+    const safeStorage = {
+      getItem(key) {
+        try { return window.localStorage.getItem(key); }
+        catch { return memoryStorage[key] ?? null; }
+      },
+      setItem(key, val) {
+        try { window.localStorage.setItem(key, val); }
+        catch { memoryStorage[key] = val; }
+      }
+    };
+
+    const pad2 = n => String(n).padStart(2, '0');
+    const escapeHTML = str => String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    function formatBrowserTime(raw) {
+      const date = raw instanceof Date ? raw : new Date(raw || Date.now());
+      const validDate = Number.isNaN(date.getTime()) ? new Date() : date;
+      return `${validDate.getFullYear()}/${pad2(validDate.getMonth() + 1)}/${pad2(validDate.getDate())} ${pad2(validDate.getHours())}:${pad2(validDate.getMinutes())}`;
+    }
+
+    function createZeroVotes() {
+      return Object.fromEntries(PREDICTION_ITEMS.map(item => [item.id, 0]));
+    }
+
+    function loadAppState() {
+      votesState = createZeroVotes();
+      wishesList = [];
+      try {
+        const parsedVotes = JSON.parse(safeStorage.getItem(STORAGE_VOTES_KEY) || '{}');
+        PREDICTION_ITEMS.forEach(item => {
+          const val = Number(parsedVotes[item.id]);
+          if (Number.isFinite(val) && val >= 0) votesState[item.id] = val;
+        });
+
+        const parsedWishes = JSON.parse(safeStorage.getItem(STORAGE_WISHES_KEY) || '[]');
+        if (Array.isArray(parsedWishes)) {
+          wishesList = parsedWishes.map(entry => ({
+            name: String(entry?.name || '匿名親友'),
+            items: Array.isArray(entry?.items) ? entry.items.map(String).filter(Boolean) : [],
+            wish: String(entry?.wish || ''),
+            time: formatBrowserTime(entry?.time)
+          }));
+        }
+      } catch {
+        votesState = createZeroVotes();
+        wishesList = [];
+      }
+    }
+
+    function saveAppState() {
+      safeStorage.setItem(STORAGE_VOTES_KEY, JSON.stringify(votesState));
+      safeStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(wishesList));
+    }
+
+    async function syncToGoogleSheet(guestName, selectedItems, wishText, timeStr) {
+      if (!GAS_WEBAPP_URL.startsWith('https://script.google.com/')) return;
+      try {
+        await fetch(GAS_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name: guestName, items: selectedItems, wish: wishText, time: timeStr })
+        });
+      } catch (err) {
+        console.warn('同步至 Google 試算表失敗：', err);
+      }
+    }
+
+    async function loadFromGoogleSheet() {
+      if (!GAS_WEBAPP_URL.startsWith('https://script.google.com/')) return;
+      try {
+        const res = await fetch(GAS_WEBAPP_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== 'object') return;
+
+        if (data.counts && typeof data.counts === 'object') {
+          const nextVotes = createZeroVotes();
+          PREDICTION_ITEMS.forEach(item => {
+            const count = Number(data.counts[item.name] ?? data.counts[item.id] ?? 0);
+            nextVotes[item.id] = Number.isFinite(count) && count >= 0 ? count : 0;
+          });
+          votesState = nextVotes;
+        }
+
+        if (Array.isArray(data.wishes)) {
+          wishesList = data.wishes
+            .filter(entry => entry && (entry.name || entry.wish || (Array.isArray(entry.items) && entry.items.length)))
+            .map(entry => ({
+              name: String(entry.name || '匿名親友'),
+              items: Array.isArray(entry.items) ? entry.items.map(String).filter(Boolean) : [],
+              wish: String(entry.wish || ''),
+              time: formatBrowserTime(entry.time)
+            }))
+            .reverse();
+        }
+
+        saveAppState();
+        renderItemsGrid();
+        renderLeaderboard();
+        renderWishesWall();
+      } catch (err) {
+        console.warn('讀取 Google 試算表失敗：', err);
+      }
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateScrollTopVisibility() {
+      const btn = document.getElementById('scrollToTopBtn');
+      if (!btn) return;
+      const shouldShow = window.scrollY > 240;
+      btn.classList.toggle('opacity-0', !shouldShow);
+      btn.classList.toggle('translate-y-4', !shouldShow);
+      btn.classList.toggle('pointer-events-none', !shouldShow);
+      btn.classList.toggle('opacity-100', shouldShow);
+      btn.classList.toggle('translate-y-0', shouldShow);
+      btn.classList.toggle('pointer-events-auto', shouldShow);
+    }
+
+    let envelopeHideTimer = null;
+    function openEnvelope() {
+      const overlay = document.getElementById('envelopeOverlay');
+      if (!overlay) return;
+      clearTimeout(envelopeHideTimer);
+      overlay.classList.add('opened');
+      overlay.style.pointerEvents = 'none';
+      envelopeHideTimer = setTimeout(() => { overlay.style.display = 'none'; }, 820);
+    }
+
+    function replayEnvelope() {
+      const overlay = document.getElementById('envelopeOverlay');
+      if (!overlay) return;
+      clearTimeout(envelopeHideTimer);
+      overlay.style.display = 'flex';
+      overlay.style.pointerEvents = 'auto';
+      void overlay.offsetWidth;
+      overlay.classList.remove('opened');
+    }
+
+    function updateCountdown() {
+      const diff = Math.max(0, new Date('2027-02-21T12:00:00+08:00').getTime() - Date.now());
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(3, '0');
+      document.getElementById('cdHours').textContent = pad2(Math.floor((diff / 3600000) % 24));
+      document.getElementById('cdMinutes').textContent = pad2(Math.floor((diff / 60000) % 60));
+      document.getElementById('cdSeconds').textContent = pad2(Math.floor((diff / 1000) % 60));
+    }
+
+    function downloadICS() {
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Howie 1st Birthday//Party//ZH', 'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT', 'SUMMARY:Howie 週歲抓週活動（Howie・Ray・Joyce）',
+        'DTSTART:20270221T113000', 'DTEND:20270221T143000',
+        'LOCATION:台北六福萬怡酒店 (11561臺北市南港區中南里忠孝東路七段359號)',
+        'DESCRIPTION:Howie 週歲抓週派對！11:30 可入場，12:00 抓週儀式準時開始。',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement('a'), { href: url, download: 'Howie-1st-Birthday-20270221.ics' });
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('已下載活動行事曆檔案 (.ics)');
+    }
+
+    async function copyAddress() {
+      const address = '11561臺北市南港區中南里忠孝東路七段359號';
+      try {
+        if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(address);
+        showToast('已複製地址：' + address);
+      } catch {
+        showToast('地址：' + address);
+      }
+    }
+
+    function switchTrafficTab(tabKey) {
+      ['transit', 'driving', 'floorplan'].forEach(key => {
+        const btn = document.getElementById('tabBtn-' + key);
+        const panel = document.getElementById('panel-' + key);
+        const active = key === tabKey;
+        btn?.classList.toggle('bg-[#6E8195]', active);
+        btn?.classList.toggle('text-white', active);
+        btn?.classList.toggle('shadow-sm', active);
+        btn?.classList.toggle('text-[#2E3A46]', !active);
+        btn?.classList.toggle('hover:bg-white/60', !active);
+        panel?.classList.toggle('hidden', !active);
+      });
+    }
+
+    function switchTransitSub(subKey) {
+      ['tra', 'hsr', 'mrt'].forEach(k => {
+        const btn = document.getElementById('subBtn-' + k);
+        const active = k === subKey;
+        btn?.classList.toggle('bg-[#C8A86B]', active);
+        btn?.classList.toggle('text-white', active);
+        btn?.classList.toggle('shadow-sm', active);
+        btn?.classList.toggle('border-[#C8A86B]', active);
+        btn?.classList.toggle('bg-white', !active);
+        btn?.classList.toggle('text-[#2E3A46]', !active);
+        btn?.classList.toggle('border-[#DCE2E8]', !active);
+      });
+
+      const info = TRANSIT_DATA[subKey];
+      const card = document.getElementById('transitDetailCard');
+      if (!info || !card) return;
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0]">
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">${info.title}</h3>
+          <span class="px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs sm:text-sm font-bold">${info.duration}</span>
+        </div>
+        <ol class="space-y-3">
+          ${info.steps.map((step, idx) => {
+            const isLast = idx === info.steps.length - 1;
+            const badge = isLast
+              ? `<span class="w-6 h-6 rounded-full bg-[#6E8195] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">✓</span>`
+              : `<span class="w-6 h-6 rounded-full bg-[#C8A86B] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>`;
+            return `<li class="flex items-start gap-3 text-sm sm:text-base text-[#2E3A46] leading-relaxed">${badge}<span>${step}</span></li>`;
+          }).join('')}
+        </ol>
+      `;
+    }
+
+    let modalScale = 1, modalPanX = 0, modalPanY = 0, isDraggingModal = false, dragStartX = 0, dragStartY = 0, initialPinchDistance = null, initialPinchScale = 1;
+
+    function applyModalTransform() {
+      const slot = document.getElementById('modalFloorplanSlot');
+      if (slot) slot.style.transform = `translate(${modalPanX}px, ${modalPanY}px) scale(${modalScale})`;
+    }
+
+    function openFloorplanModal() {
+      resetModalZoom();
+      document.getElementById('floorplanModal')?.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFloorplanModal() {
+      isDraggingModal = false;
+      document.getElementById('floorplanModal')?.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function adjustModalZoom(delta) {
+      modalScale = Math.min(3.5, Math.max(0.75, +(modalScale + delta).toFixed(2)));
+      applyModalTransform();
+    }
+
+    function resetModalZoom() {
+      modalScale = 1; modalPanX = 0; modalPanY = 0;
+      applyModalTransform();
+    }
+
+    function initFloorplanInteractions() {
+      document.getElementById('inlineFloorplanSlot').innerHTML = FLOORPLAN_SVG;
+      document.getElementById('modalFloorplanSlot').innerHTML = FLOORPLAN_SVG;
+      const viewport = document.getElementById('floorplanViewport');
+      if (!viewport) return;
+
+      viewport.addEventListener('wheel', e => {
+        e.preventDefault();
+        adjustModalZoom(e.deltaY < 0 ? 0.2 : -0.2);
+      }, { passive: false });
+
+      viewport.addEventListener('mousedown', e => {
+        isDraggingModal = true;
+        dragStartX = e.clientX - modalPanX;
+        dragStartY = e.clientY - modalPanY;
+      });
+
+      window.addEventListener('mousemove', e => {
+        if (!isDraggingModal) return;
+        modalPanX = e.clientX - dragStartX;
+        modalPanY = e.clientY - dragStartY;
+        applyModalTransform();
+      });
+
+      window.addEventListener('mouseup', () => { isDraggingModal = false; });
+
+      viewport.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) {
+          isDraggingModal = true;
+          dragStartX = e.touches[0].clientX - modalPanX;
+          dragStartY = e.touches[0].clientY - modalPanY;
+        } else if (e.touches.length === 2) {
+          isDraggingModal = false;
+          initialPinchDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          initialPinchScale = modalScale;
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', e => {
+        if (e.touches.length === 1 && isDraggingModal) {
+          modalPanX = e.touches[0].clientX - dragStartX;
+          modalPanY = e.touches[0].clientY - dragStartY;
+          applyModalTransform();
+        } else if (e.touches.length === 2 && initialPinchDistance) {
+          const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          modalScale = Math.min(3.5, Math.max(0.75, +(initialPinchScale * (dist / initialPinchDistance)).toFixed(2)));
+          applyModalTransform();
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', () => {
+        isDraggingModal = false;
+        initialPinchDistance = null;
+      });
+    }
+
+    function syncWishesWallHeight() {
+      const lbCol = document.getElementById('leaderboardColumn');
+      const wishCol = document.getElementById('wishesColumn');
+      const wishList = document.getElementById('wishesWallContainer');
+      if (!lbCol || !wishCol || !wishList) return;
+
+      if (window.innerWidth >= 768) {
+        const targetHeight = Math.round(lbCol.getBoundingClientRect().height);
+        if (targetHeight > 0) {
+          wishCol.style.height = `${targetHeight}px`;
+          wishList.style.maxHeight = '';
+          return;
+        }
+      }
+
+      wishCol.style.height = '';
+      wishList.style.maxHeight = '420px';
+    }
+
+    function renderItemsGrid() {
+      const grid = document.getElementById('itemsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = PREDICTION_ITEMS.map(item => {
+        const isSelected = selectedItemIds.includes(item.id);
+        const voteCount = votesState[item.id] || 0;
+        return `
+          <button
+            type="button"
+            onclick="toggleSelectItem('${item.id}')"
+            class="item-card ${isSelected ? 'selected' : 'bg-white border-[#E2E8F0] hover:border-[#C8A86B]'} relative rounded-2xl border p-3.5 text-center flex flex-col items-center justify-between cursor-pointer shadow-sm"
+          >
+            <span class="self-end px-2 py-0.5 rounded-full text-[11px] font-bold ${isSelected ? 'bg-[#C8A86B] text-white' : 'bg-[#F2F4F6] text-[#6E8195]'}">${voteCount} 票</span>
+            <div class="my-1.5 ${isSelected ? 'text-[#9F7B38]' : 'text-[#55677A]'}">${item.svg}</div>
+            <div>
+              <div class="text-sm sm:text-base font-extrabold text-[#2E3A46]">${item.name}</div>
+              <div class="text-[11px] text-[#6E8195] mt-0.5 leading-tight">${item.meaning}</div>
+            </div>
+            ${isSelected ? `<span class="absolute top-2.5 left-2.5 w-5 h-5 rounded-full bg-[#C8A86B] text-white text-xs font-bold flex items-center justify-center shadow-sm">✓</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateSelectedBadgesUI() {
+      const countEl = document.getElementById('selectedCount');
+      const badgesEl = document.getElementById('selectedBadges');
+      if (!countEl || !badgesEl) return;
+
+      countEl.textContent = String(selectedItemIds.length);
+      if (!selectedItemIds.length) {
+        badgesEl.innerHTML = `<span class="text-xs text-[#8A7D68]">尚未選擇任何道具，請點擊下方卡片選取</span>`;
+        return;
+      }
+
+      badgesEl.innerHTML = selectedItemIds.map(id => {
+        const item = PREDICTION_ITEMS.find(x => x.id === id);
+        return item ? `
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#C8A86B] text-white text-xs font-bold shadow-sm">
+            <span>✦ ${item.name}</span>
+            <button type="button" onclick="toggleSelectItem('${item.id}')" class="ml-0.5 hover:text-[#2E3A46] cursor-pointer">✕</button>
+          </span>
+        ` : '';
+      }).join('');
+    }
+
+    function toggleSelectItem(itemId) {
+      const idx = selectedItemIds.indexOf(itemId);
+      if (idx > -1) {
+        selectedItemIds.splice(idx, 1);
+      } else {
+        if (selectedItemIds.length >= 3) {
+          showToast('最多可選擇 3 項預測道具喔！');
+          return;
+        }
+        selectedItemIds.push(itemId);
+      }
+      renderItemsGrid();
+      updateSelectedBadgesUI();
+    }
+
+    function clearSelection() {
+      selectedItemIds = [];
+      renderItemsGrid();
+      updateSelectedBadgesUI();
+    }
+
+    function renderLeaderboard() {
+      const container = document.getElementById('leaderboardContainer');
+      const totalBadge = document.getElementById('totalVotesBadge');
+      if (!container || !totalBadge) return;
+
+      const totalVotes = Object.values(votesState).reduce((acc, v) => acc + v, 0);
+      totalBadge.textContent = `總預測數：${totalVotes} 票`;
+
+      const votedTop10 = PREDICTION_ITEMS
+        .map((item, origIdx) => ({ ...item, origIdx, votes: votesState[item.id] || 0 }))
+        .filter(item => item.votes > 0)
+        .sort((a, b) => (b.votes - a.votes) || (a.origIdx - b.origIdx))
+        .slice(0, 10);
+
+      if (!votedTop10.length) {
+        container.innerHTML = `
+          <div class="rounded-xl bg-white border border-dashed border-[#E2E8F0] p-6 text-center space-y-1.5">
+            <p class="text-sm font-bold text-[#55677A]">目前尚未有抓週預測投票</p>
+            <p class="text-xs text-[#8A99A8]">送出第一份預測後，得票品項將依票數顯示於此！</p>
+          </div>
+        `;
+        requestAnimationFrame(syncWishesWallHeight);
+        return;
+      }
+
+      const maxVotes = Math.max(0, ...votedTop10.map(x => x.votes));
+
+      container.innerHTML = votedTop10.map((item, idx) => {
+        const pct = maxVotes > 0 ? Math.round((item.votes / maxVotes) * 100) : 0;
+        const rankStyle = idx === 0
+          ? 'bg-[#C8A86B] text-white'
+          : idx === 1
+            ? 'bg-[#6E8195] text-white'
+            : idx === 2
+              ? 'bg-[#9AA8B6] text-white'
+              : 'bg-[#E2E8F0] text-[#465564]';
+
+        return `
+          <div class="rounded-xl bg-white border border-[#E6ECF2] p-2.5">
+            <div class="flex items-center justify-between text-sm mb-1 gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-full ${rankStyle} text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+                <span class="font-extrabold text-[#2E3A46] truncate">${item.name}</span>
+                <span class="text-xs text-[#8A99A8] truncate hidden sm:inline">${item.meaning}</span>
+              </div>
+              <span class="font-extrabold text-[#9F7B38] shrink-0">${item.votes} 票</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[#F2F4F6] overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-[#C8A86B] to-[#6E8195] transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      requestAnimationFrame(syncWishesWallHeight);
+    }
+
+    function renderWishesWall() {
+      const container = document.getElementById('wishesWallContainer');
+      const countBadge = document.getElementById('wishesCountBadge');
+      if (!container || !countBadge) return;
+
+      countBadge.textContent = `${wishesList.length} 則祝福`;
+
+      if (!wishesList.length) {
+        container.innerHTML = `
+          <div class="rounded-xl bg-white border border-dashed border-[#EAE1D0] p-6 text-center space-y-1.5">
+            <p class="text-sm font-bold text-[#55677A]">祝福牆等待您的第一道光芒</p>
+            <p class="text-xs text-[#8A99A8]">送出抓週預測時，寫下對 Howie 的週歲祝福吧！</p>
+          </div>
+        `;
+        requestAnimationFrame(syncWishesWallHeight);
+        return;
+      }
+
+      container.innerHTML = wishesList.map(entry => {
+        const displayTime = formatBrowserTime(entry.time);
+        const itemsTags = entry.items.map(name => `<span class="px-2 py-0.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-[11px] font-bold">✦ ${escapeHTML(name)}</span>`).join('');
+        return `
+          <div class="rounded-xl bg-white border border-[#E6ECF2] p-3.5 space-y-1.5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="font-extrabold text-sm text-[#2E3A46]">✦ ${escapeHTML(entry.name)}</span>
+              <span class="text-[11px] text-[#8A99A8]">${escapeHTML(displayTime)}</span>
+            </div>
+            <div class="flex flex-wrap gap-1">${itemsTags}</div>
+            ${entry.wish ? `<p class="text-sm text-[#465564] leading-relaxed pt-0.5 whitespace-pre-line">${escapeHTML(entry.wish)}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      requestAnimationFrame(syncWishesWallHeight);
+    }
+
+    function handlePredictionSubmit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('guestName');
+      const wishInput = document.getElementById('guestWish');
+      const guestName = nameInput.value.trim();
+      const guestWish = wishInput.value.trim();
+
+      if (!selectedItemIds.length) return showToast('請先從上方點選至少 1 項抓週道具喔！');
+      if (!guestName) { nameInput.focus(); return showToast('請填寫您的賓客暱稱！'); }
+      if (!guestWish) { wishInput.focus(); return showToast('請填寫給 Howie 的週歲祝福語！'); }
+
+      const chosenNames = selectedItemIds.map(id => {
+        votesState[id] = (votesState[id] || 0) + 1;
+        return PREDICTION_ITEMS.find(i => i.id === id)?.name;
+      }).filter(Boolean);
+
+      const record = {
+        name: guestName,
+        items: chosenNames,
+        wish: guestWish,
+        time: formatBrowserTime(new Date())
+      };
+
+      wishesList.unshift(record);
+      lastSouvenirData = record;
+      saveAppState();
+      syncToGoogleSheet(guestName, chosenNames, record.wish, record.time);
+
+      selectedItemIds = [];
+      nameInput.value = '';
+      wishInput.value = '';
+      renderItemsGrid();
+      updateSelectedBadgesUI();
+      renderLeaderboard();
+      renderWishesWall();
+
+      document.getElementById('cardGuestName').textContent = record.name;
+      document.getElementById('cardItemsList').innerHTML = record.items.map(name => `<span class="px-3 py-1 rounded-full bg-[#C8A86B] text-white text-xs font-bold">✦ ${escapeHTML(name)}</span>`).join('');
+      document.getElementById('cardWishText').textContent = record.wish;
+      document.getElementById('souvenirModal').classList.remove('hidden');
+    }
+
+    function closeSouvenirModal() {
+      document.getElementById('souvenirModal')?.classList.add('hidden');
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 5) {
+      const paragraphs = String(text).split(/\r?\n/);
+      let currentY = y;
+      let linesDrawn = 0;
+
+      for (const para of paragraphs) {
+        const chars = Array.from(para);
+        let line = '';
+        for (let i = 0; i < chars.length; i++) {
+          const testLine = line + chars[i];
+          if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+            ctx.fillText(line, x, currentY);
+            line = chars[i];
+            currentY += lineHeight;
+            linesDrawn++;
+            if (linesDrawn >= maxLines) return;
+          } else {
+            line = testLine;
+          }
+        }
+        ctx.fillText(line, x, currentY);
+        currentY += lineHeight;
+        linesDrawn++;
+        if (linesDrawn >= maxLines) return;
+      }
+    }
+
+    function drawRoundedRectPath(ctx, x, y, width, height, radius) {
+      const r = Math.min(radius, width / 2, height / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + width, y, x + width, y + height, r);
+      ctx.arcTo(x + width, y + height, x, y + height, r);
+      ctx.arcTo(x, y + height, x, y, r);
+      ctx.arcTo(x, y, x + width, y, r);
+      ctx.closePath();
+    }
+
+    function downloadSouvenirPNG() {
+      if (!lastSouvenirData) return;
+
+      const canvas = Object.assign(document.createElement('canvas'), { width: 900, height: 1160 });
+      const ctx = canvas.getContext('2d');
+      const fontStack = '"Patrick Hand", "Chiron GoRound TC", sans-serif';
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 900, 1160);
+      bgGrad.addColorStop(0, '#FBF8F1');
+      bgGrad.addColorStop(0.5, '#F2F4F6');
+      bgGrad.addColorStop(1, '#E7EEF5');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 900, 1160);
+
+      ctx.strokeStyle = '#C8A86B';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(36, 36, 828, 1088);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(50, 50, 800, 1060);
+
+      ctx.fillStyle = '#5B6E82';
+      ctx.fillRect(50, 50, 800, 220);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#F8E2A8';
+      ctx.font = `bold 24px ${fontStack}`;
+      ctx.fillText("✦ HOWIE'S FIRST BIRTHDAY CEREMONY ✦", 450, 112);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `bold 52px ${fontStack}`;
+      ctx.fillText('Howie 週歲抓週預測紀念卡', 450, 180);
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = `26px ${fontStack}`;
+      ctx.fillText('2027.02.21 (SUN) ・ 台北六福萬怡酒店', 450, 232);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#6E8195';
+      ctx.font = `bold 26px ${fontStack}`;
+      ctx.fillText('貴賓姓名：', 100, 350);
+
+      ctx.fillStyle = '#2E3A46';
+      ctx.font = `bold 38px ${fontStack}`;
+      ctx.fillText(lastSouvenirData.name, 240, 352);
+
+      ctx.strokeStyle = '#DFD3BC';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(100, 388);
+      ctx.lineTo(800, 388);
+      ctx.stroke();
+
+      ctx.fillStyle = '#9F7B38';
+      ctx.font = `bold 28px ${fontStack}`;
+      ctx.fillText('★ 我的預測抓週道具：', 100, 448);
+
+      let badgeX = 100;
+      lastSouvenirData.items.forEach(itemName => {
+        const label = `✦ ${itemName}`;
+        ctx.font = `bold 30px ${fontStack}`;
+        const boxW = ctx.measureText(label).width + 52;
+        ctx.fillStyle = '#C8A86B';
+        drawRoundedRectPath(ctx, badgeX, 480, boxW, 58, 29);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(label, badgeX + 26, 520);
+        badgeX += boxW + 20;
+      });
+
+      ctx.fillStyle = '#FFFFFF';
+      drawRoundedRectPath(ctx, 100, 585, 700, 340, 24);
+      ctx.fill();
+      ctx.strokeStyle = '#EAE1D0';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#9F7B38';
+      ctx.font = `bold 26px ${fontStack}`;
+      ctx.fillText('✦ 給 Howie 的週歲祝福：', 135, 640);
+
+      ctx.fillStyle = '#2E3A46';
+      ctx.font = `32px ${fontStack}`;
+      wrapCanvasText(ctx, lastSouvenirData.wish, 135, 700, 630, 46, 4);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#6E8195';
+      ctx.font = `bold 24px ${fontStack}`;
+      ctx.fillText('Howie ・ Ray ・ Joyce 誠摯感謝您的祝福', 450, 1005);
+
+      ctx.fillStyle = '#9F7B38';
+      ctx.font = `22px ${fontStack}`;
+      ctx.fillText(`紀念卡生成時間：${formatBrowserTime(lastSouvenirData.time)}`, 450, 1048);
+
+      const link = Object.assign(document.createElement('a'), {
+        download: `Howie-抓週預測紀念卡-${lastSouvenirData.name}.png`,
+        href: canvas.toDataURL('image/png')
+      });
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast('已下載高解析度 PNG 預測紀念卡！');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMessage');
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-3');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function initStardustCanvas() {
+      const canvas = document.getElementById('stardustCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const particles = Array.from({ length: 38 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -Math.random() * 0.35 - 0.1,
+        alpha: Math.random() * 0.5 + 0.2,
+        gold: Math.random() > 0.35
+      }));
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      (function animateStars() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold ? `rgba(200, 168, 107, ${p.alpha})` : `rgba(110, 129, 149, ${p.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animateStars);
+      })();
+    }
+
+    window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
+    window.addEventListener('resize', syncWishesWallHeight);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeFloorplanModal();
+        closeSouvenirModal();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      loadAppState();
+      initStardustCanvas();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      updateScrollTopVisibility();
+      switchTrafficTab('transit');
+      switchTransitSub('tra');
+      initFloorplanInteractions();
+      renderItemsGrid();
+      updateSelectedBadgesUI();
+      renderLeaderboard();
+      renderWishesWall();
+      syncWishesWallHeight();
+      loadFromGoogleSheet();
+    });
+  </script>
+</body>
+</html>
