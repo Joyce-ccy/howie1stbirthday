@@ -193,7 +193,7 @@
       </a>
 
       <nav class="flex items-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-semibold">
-        <a href="event-and-traffic-v2.html" class="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition">← 活動資訊＆交通指引</a>
+        <a href="index.html" class="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition">← 活動資訊＆交通指引</a>
         <a href="#top" class="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition">抓週預測</a>
         <a href="#ranking-wishes-section" class="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition">榜單祝福</a>
         <button
@@ -324,7 +324,7 @@
       <div class="text-sm sm:text-base font-bold text-[#2E3A46]">
         ✦ 查看 2027/02/21 活動時間、場地與南港車站交通停車指引
       </div>
-      <a href="event-and-traffic-v2.html" class="px-4 py-2.5 rounded-xl bg-[#6E8195] hover:bg-[#55677A] text-white font-extrabold text-sm shadow-sm transition">
+      <a href="index.html" class="px-4 py-2.5 rounded-xl bg-[#6E8195] hover:bg-[#55677A] text-white font-extrabold text-sm shadow-sm transition">
         ← 前往活動資訊與交通指引
       </a>
     </div>
