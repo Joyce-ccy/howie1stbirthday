@@ -184,51 +184,30 @@
     </div>
   </div>
 
-  <!-- 左側懸浮主導覽列（桌面側欄 + 小螢幕底部懸浮列） -->
-  <aside
-    id="floatingLeftNav"
-    aria-label="左側懸浮主導覽列"
-    class="fixed z-30 bottom-4 left-3 right-20 lg:bottom-auto lg:right-auto lg:top-1/2 lg:-translate-y-1/2 lg:left-4 xl:left-6"
-  >
-    <div class="rounded-2xl lg:rounded-3xl bg-white/95 backdrop-blur-md border border-[#EAE1D0] shadow-xl p-2 lg:p-3.5 flex items-center lg:flex-col justify-between lg:justify-start gap-1.5 lg:gap-2 lg:w-auto">
-      <a
-        href="#event-info"
-        class="hidden lg:flex items-center gap-2 w-full px-2.5 py-2 rounded-2xl bg-[#FBF8F1] border border-[#EAE1D0]/80 text-[#2E3A46] font-extrabold text-sm leading-none whitespace-nowrap shrink-0"
-      >
-        <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shrink-0 shadow-sm">★</span>
-        <span class="whitespace-nowrap">Howie 1st Birthday</span>
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-[#EAE1D0]/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <a href="#event-info" class="flex items-center gap-2 text-[#2E3A46] font-bold text-base sm:text-lg">
+        <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shadow-sm">★</span>
+        <span>Howie 1st Birthday Party</span>
       </a>
 
-      <nav class="flex items-center lg:flex-col gap-1 lg:gap-1.5 w-full overflow-x-auto lg:overflow-visible">
-        <a href="#event-info" class="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition whitespace-nowrap shrink-0 lg:w-full flex items-center gap-2">
-          <span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-[#C8A86B] shrink-0"></span>
-          <span>活動資訊</span>
-        </a>
-        <a href="#traffic-guide" class="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition whitespace-nowrap shrink-0 lg:w-full flex items-center gap-2">
-          <span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-[#C8A86B] shrink-0"></span>
-          <span>交通指引</span>
-        </a>
-        <a href="#prediction-section" class="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition whitespace-nowrap shrink-0 lg:w-full flex items-center gap-2">
-          <span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-[#C8A86B] shrink-0"></span>
-          <span>抓週預測</span>
-        </a>
-        <a href="#ranking-wishes-section" class="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition whitespace-nowrap shrink-0 lg:w-full flex items-center gap-2">
-          <span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-[#C8A86B] shrink-0"></span>
-          <span>榜單祝福</span>
-        </a>
+      <nav class="flex items-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-semibold">
+        <a href="#event-info" class="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition">活動資訊</a>
+        <a href="#traffic-guide" class="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition">交通指引</a>
+        <a href="#prediction-section" class="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition">抓週預測</a>
+        <a href="#ranking-wishes-section" class="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[#55677A] hover:bg-[#F2F4F6] hover:text-[#2E3A46] transition">榜單祝福</a>
+        <button
+          type="button"
+          onclick="replayEnvelope()"
+          class="ml-0.5 px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3 7 9 6 9-6" /></svg>
+          <span class="hidden sm:inline">重播信封</span>
+        </button>
       </nav>
-
-      <button
-        type="button"
-        onclick="replayEnvelope()"
-        class="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center justify-center gap-1.5 text-xs lg:text-sm font-bold whitespace-nowrap shrink-0 lg:w-full lg:mt-1"
-      >
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3 7 9 6 9-6" /></svg>
-        <span class="hidden sm:inline">重播信封</span>
-      </button>
     </div>
-  </aside>
-
+  </header>
   <!-- 右側懸浮回到頂端按鈕 -->
   <button
     id="scrollToTopBtn"
@@ -242,11 +221,10 @@
       <path d="m18 15-6-6-6 6" />
     </svg>
   </button>
-
-  <main class="relative z-10 max-w-5xl mx-auto px-4 pt-6 pb-24 lg:pb-20 space-y-10 sm:space-y-12">
+  <main class="relative z-10 max-w-5xl mx-auto px-4 pt-6 pb-20 space-y-10 sm:space-y-12">
 
     <!-- 區塊一：主視覺與活動資訊 -->
-    <section id="event-info" class="scroll-mt-6">
+    <section id="event-info" class="scroll-mt-20">
       <div class="relative rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft overflow-hidden">
         <div class="relative bg-gradient-to-r from-[#5B6E82] via-[#6E8195] to-[#5B6E82] px-6 py-10 sm:py-12 text-center text-white overflow-hidden">
           <svg class="absolute top-5 left-6 w-6 h-6 text-[#F5DC9B] star-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
@@ -366,7 +344,7 @@
     </section>
 
     <!-- 區塊二：交通與停車指引 -->
-    <section id="traffic-guide" class="scroll-mt-6">
+    <section id="traffic-guide" class="scroll-mt-20">
       <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8">
         <div class="text-center mb-6">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] text-[#6E8195] text-xs font-bold tracking-wider mb-2">
@@ -521,7 +499,7 @@
     </section>
 
     <!-- 區塊三：抓週道具選取與預測表單 -->
-    <section id="prediction-section" class="scroll-mt-6">
+    <section id="prediction-section" class="scroll-mt-20">
       <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8 space-y-7">
         <div class="text-center">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-2">
@@ -595,7 +573,7 @@
     </section>
 
     <!-- 區塊四：抓週預測排行榜（前10名）與親友祝福牆（同高滾輪） -->
-    <section id="ranking-wishes-section" class="scroll-mt-6">
+    <section id="ranking-wishes-section" class="scroll-mt-20">
       <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8 space-y-6">
         <div class="text-center">
           <span class="inline-block px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-1.5">
@@ -861,6 +839,7 @@
       </svg>
     `;
 
+    // 狀態與安全儲存
     let votesState = {};
     let wishesList = [];
     let selectedItemIds = [];
@@ -886,6 +865,7 @@
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
 
+    // 根據瀏覽器本地時間格式化留言時間，避免亂碼
     function formatBrowserTime(raw) {
       const date = raw instanceof Date ? raw : new Date(raw || Date.now());
       const validDate = Number.isNaN(date.getTime()) ? new Date() : date;
@@ -978,22 +958,7 @@
       }
     }
 
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function updateScrollTopVisibility() {
-      const btn = document.getElementById('scrollToTopBtn');
-      if (!btn) return;
-      const shouldShow = window.scrollY > 240;
-      btn.classList.toggle('opacity-0', !shouldShow);
-      btn.classList.toggle('translate-y-4', !shouldShow);
-      btn.classList.toggle('pointer-events-none', !shouldShow);
-      btn.classList.toggle('opacity-100', shouldShow);
-      btn.classList.toggle('translate-y-0', shouldShow);
-      btn.classList.toggle('pointer-events-auto', shouldShow);
-    }
-
+    // 信封開關
     let envelopeHideTimer = null;
     function openEnvelope() {
       const overlay = document.getElementById('envelopeOverlay');
@@ -1014,6 +979,7 @@
       overlay.classList.remove('opened');
     }
 
+    // 倒數計時器
     function updateCountdown() {
       const diff = Math.max(0, new Date('2027-02-21T12:00:00+08:00').getTime() - Date.now());
       document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(3, '0');
@@ -1052,6 +1018,7 @@
       }
     }
 
+    // 交通分頁與路線
     function switchTrafficTab(tabKey) {
       ['transit', 'driving', 'floorplan'].forEach(key => {
         const btn = document.getElementById('tabBtn-' + key);
@@ -1100,6 +1067,7 @@
       `;
     }
 
+    // 樓層動線圖縮放拖曳
     let modalScale = 1, modalPanX = 0, modalPanY = 0, isDraggingModal = false, dragStartX = 0, dragStartY = 0, initialPinchDistance = null, initialPinchScale = 1;
 
     function applyModalTransform() {
@@ -1185,6 +1153,7 @@
       });
     }
 
+    // 讓祝福牆高度與左側排行榜同高
     function syncWishesWallHeight() {
       const lbCol = document.getElementById('leaderboardColumn');
       const wishCol = document.getElementById('wishesColumn');
@@ -1204,6 +1173,7 @@
       wishList.style.maxHeight = '420px';
     }
 
+    // 道具選取、前 10 排行榜與祝福牆
     function renderItemsGrid() {
       const grid = document.getElementById('itemsGrid');
       if (!grid) return;
@@ -1365,6 +1335,7 @@
       requestAnimationFrame(syncWishesWallHeight);
     }
 
+    // 送出表單與 PNG 紀念卡
     function handlePredictionSubmit(e) {
       e.preventDefault();
       const nameInput = document.getElementById('guestName');
@@ -1607,7 +1578,6 @@
       })();
     }
 
-    window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
     window.addEventListener('resize', syncWishesWallHeight);
 
     document.addEventListener('keydown', e => {
@@ -1622,7 +1592,6 @@
       initStardustCanvas();
       updateCountdown();
       setInterval(updateCountdown, 1000);
-      updateScrollTopVisibility();
       switchTrafficTab('transit');
       switchTransitSub('tra');
       initFloorplanInteractions();
