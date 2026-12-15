@@ -654,14 +654,32 @@
  <label for="guestTitle" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
  Howie對您的稱謂 <span class="text-[#C53030]">*</span>
  </label>
- <input
+ <div class="relative">
+ <select
  id="guestTitle"
- type="text"
- maxlength="16"
  required
- placeholder="例如：姑姑、阿姨、Uncle..."
- class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46]"
- />
+ class="w-full appearance-none px-4 py-2.5 pr-10 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46] cursor-pointer"
+ >
+ <option value="" disabled selected>請選擇 Howie 對您的稱謂...</option>
+ <option value="爺爺">爺爺</option>
+ <option value="奶奶">奶奶</option>
+ <option value="外公">外公</option>
+ <option value="外婆">外婆</option>
+ <option value="舅公">舅公</option>
+ <option value="舅婆">舅婆</option>
+ <option value="姨丈公">姨丈公</option>
+ <option value="姨婆">姨婆</option>
+ <option value="舅舅">舅舅</option>
+ <option value="舅媽">舅媽</option>
+ <option value="阿姨">阿姨</option>
+ <option value="姨丈">姨丈</option>
+ <option value="姑姑">姑姑</option>
+ <option value="姑丈">姑丈</option>
+ </select>
+ <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[#6E8195]">
+ <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+ </span>
+ </div>
  </div>
  </div>
 
@@ -837,8 +855,11 @@
  </div>
  </div>
  </div>
- <!-- 統計摘要條 -->
- <div class="bg-[#FBF8F1] border-b border-[#EAE1D0] px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+<!-- 主內容與操作區（左右留白與抓週預測分頁一致） -->
+ <div class="p-5 sm:p-7 space-y-6">
+
+ <!-- 統計摘要卡片（與「已選道具」同款圓角框且兩側留空） -->
+ <div class="rounded-2xl bg-[#FBF8F1] border border-[#EAE1D0] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
  <div class="flex flex-wrap items-center gap-3 sm:gap-5 font-bold text-[#55677A]">
  <span>總賓客數：<strong id="seatStatTotal" class="text-[#2E3A46]">0</strong> 人</span>
  <span>已排座位：<strong id="seatStatSeated" class="text-[#9F7B38]">3</strong> / 22 席</span>
