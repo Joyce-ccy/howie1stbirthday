@@ -423,13 +423,15 @@
  <!-- 區塊二：交通與停車指引 -->
  <section id="traffic-guide" class="scroll-mt-20">
  <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8">
- <div class="text-center mb-6">
- <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#6E8195] text-xs font-bold tracking-wider mb-2">
- ✦ TRANSPORTATION & PARKING GUIDE ✦
- </span>
- <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">台北六福萬怡酒店・交通與停車指引</h2>
- <p class="text-sm sm:text-base text-[#6E8195] mt-1">請選擇您的前往方式查看詳細步行與停車動線</p>
- </div>
+<div class="relative flex flex-col items-center justify-center gap-2 border-b border-[#F0E8D8] pb-4 mb-6 text-center">
+  <div class="text-center">
+    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#6E8195] text-xs font-bold tracking-wider mb-2">
+      ✦ TRANSPORTATION & PARKING GUIDE ✦
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">台北六福萬怡酒店・交通與停車指引</h2>
+    <p class="text-xs sm:text-sm text-[#6E8195] mt-1">請選擇您的前往方式查看詳細步行與停車動線</p>
+  </div>
+</div>
 
  <div class="rounded-full bg-[#E5E7EB] p-1.5 grid grid-cols-3 gap-1.5 mb-6">
  <button id="tabBtn-transit" type="button" onclick="switchTrafficTab('transit')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-full font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 cursor-pointer bg-[#6E8195] text-white shadow-sm">
@@ -606,15 +608,17 @@
  </div>
 
  <div class="p-6 sm:p-8 space-y-6">
-<div class="text-center">
-  <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-2">
-    ✦ PREDICTION FORM ✦
-  </span>
-  <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">Howie 抓週預測</h2>
-  <p class="text-sm sm:text-base text-[#6E8195] mt-1">
-    請從下方 18 項抓週道具中，選出您預測 Howie 最有可能抓起的 <strong class="text-[#9F7B38]">最多 3 項道具</strong>！
-  </p>
-</div>
+ <div class="relative flex flex-col items-center justify-center gap-2 border-b border-[#F0E8D8] pb-4 text-center">
+  <div class="text-center">
+    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-2">
+      ✦ PREDICTION FORM ✦
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">Howie 抓週預測</h2>
+    <p class="text-xs sm:text-sm text-[#6E8195] mt-1">
+      請從下方 18 項抓週道具中，選出您預測 Howie 最有可能抓起的 <strong class="text-[#9F7B38]">最多 3 項道具</strong>！
+    </p>
+  </div>
+ </div>
   
  <div class="rounded-2xl bg-[#FBF8F1] border border-[#EAE1D0] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
  <div class="flex flex-wrap items-center gap-2 text-sm">
@@ -743,28 +747,28 @@
  </div>
 
  <div class="p-5 sm:p-8 space-y-6">
- <div class="relative flex flex-col items-center justify-center gap-2.5 border-b border-[#F0E8D8] pb-4 text-center"> 
- <div class="text-center">
-  <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-2">
-    ✦ ITEMS RANKING ✦
+<div class="relative flex flex-col items-center justify-center gap-2 border-b border-[#F0E8D8] pb-4 text-center">
+  <div class="text-center">
+    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-2">
+      ✦ ITEMS RANKING ✦
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">抓週預測結果總排名</h2>
+  </div>
+  <span id="totalVotesBadge" class="sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2 px-4 py-1.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs sm:text-sm font-extrabold">
+    總預測數：0 票
   </span>
-  <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">抓週預測結果總排名</h2>
- </div>
- <span id="totalVotesBadge" class="sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2 px-4 py-1.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs sm:text-sm font-extrabold">
- 總預測數：0 票
- </span>
- <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2">
- <span id="lastUpdatedText" class="hidden xl:inline text-xs text-[#6E8195] font-medium">資料載入中...</span>
- <button
- type="button"
- onclick="refreshWishPageData()"
- class="px-3.5 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/70 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap"
- >
- <svg id="refreshIcon" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><polyline points="21 3 21 9 15 9" /></svg>
- <span>同步最新票數</span>
- </button>
- </div>
- </div>
+  <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2">
+    <span id="lastUpdatedText" class="hidden xl:inline text-xs text-[#6E8195] font-medium">資料載入中...</span>
+    <button
+      type="button"
+      onclick="refreshWishPageData()"
+      class="px-3.5 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/70 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap"
+    >
+      <svg id="refreshIcon" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><polyline points="21 3 21 9 15 9" /></svg>
+      <span>同步最新票數</span>
+    </button>
+  </div>
+</div>
 
  <div id="rankingGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5"></div>
  </div>
@@ -774,19 +778,19 @@
  <!-- 區塊二：親友祝福牆（多欄卡片網格） -->
  <section id="wishes-section" class="scroll-mt-20">
  <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8 space-y-6">
- <div class="relative flex flex-col items-center justify-center gap-2 border-b border-[#F0E8D8] pb-4 text-center">
- <div class="text-center">
-  <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#6E8195] text-xs font-bold tracking-wider mb-2">
-    ✦ FAMILY WISHES WALL ✦
+<div class="relative flex flex-col items-center justify-center gap-2 border-b border-[#F0E8D8] pb-4 text-center">
+  <div class="text-center">
+    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#6E8195] text-xs font-bold tracking-wider mb-2">
+      ✦ FAMILY WISHES WALL ✦
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">親友祝福牆</h2>
+    <p class="text-xs sm:text-sm text-[#6E8195] mt-1">來自家人與親友對 Howie 滿一歲的溫暖期許與祝福</p>
+  </div>
+  <span id="wishesCountBadge" class="sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2 px-4 py-1.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs sm:text-sm font-extrabold">
+    共 0 則祝福
   </span>
-  <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">親友祝福牆</h2>
-  <p class="text-xs sm:text-sm text-[#6E8195] mt-1">來自家人與親友對 Howie 滿一歲的溫暖期許與祝福</p>
- </div>
- <span id="wishesCountBadge" class="sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2 px-4 py-1.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs sm:text-sm font-extrabold">
- 共 0 則祝福
- </span>
- </div>
-
+</div>
+  
  <div id="wishesWallGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
  </div>
  </section>
@@ -824,15 +828,17 @@
 
 <!-- 白色區塊標題與同步控制列 -->
 <div class="px-5 sm:px-8 pt-6 pb-5 border-b border-[#F0E8D8]">
-  <div class="relative flex flex-col items-center justify-center gap-3 text-center">
-    <div class="text-center lg:px-52">
+  <div class="relative flex flex-col items-center justify-center gap-2 text-center">
+    <div class="text-center">
       <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-2">
         ✦ SEATING ARRANGEMENT ✦
       </span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">宴會桌位管理</h2>
+      <p class="text-xs sm:text-sm text-[#6E8195] mt-1">
+        拖曳左側賓客卡片至兩張 11 人圓桌座位，完成後點擊儲存
+      </p>
     </div>
 
-    <!-- 靠左：儲存並同步（對齊「總預測數：」） -->
     <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2">
       <button
         id="saveSeatingBtn"
@@ -844,7 +850,6 @@
       </button>
     </div>
 
-    <!-- 靠右：重新載入名單（對齊「同步最新票數」） -->
     <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2">
       <button
         type="button"
