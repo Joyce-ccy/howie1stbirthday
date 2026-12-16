@@ -727,7 +727,7 @@
  </span>
  <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">宴會桌位管理</h2>
  <p class="text-xs sm:text-sm text-[#6E8195] mt-1">
- 可直接拖曳名牌至下方圓桌座位，或點擊選取名牌後再點擊圓桌座位入座／互換（儲存時將自動拆分為【桌號】與【座位號】）
+ 可直接拖曳名牌至下方圓桌座位，或點擊選取名牌後再點擊圓桌座位入座／互換
  </p>
  </div>
 
@@ -2095,8 +2095,8 @@
  });
  }
  const timeLabel = formatBrowserTime(new Date());
- if (statusEl) statusEl.textContent = `已同步至「桌位管理」工作表（桌號／座位號已拆分・${timeLabel}）`;
- showToast('已成功拆分【桌號】與【座位號】並同步至試算表！');
+ if (statusEl) statusEl.textContent = `已同步至工作表（${timeLabel}）`;
+ showToast('已成功同步至試算表！');
  } catch (err) {
  console.warn('同步桌位管理失敗：', err);
  showToast('已暫存於本機，請檢查網路或 GAS 權限');
