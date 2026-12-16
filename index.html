@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Howie 抓週派對｜2027.02.21 台北六福萬怡酒店</title>
+ <title>Howie 週歲抓週派對｜2027.02.21 台北六福萬怡酒店</title>
 
  <link rel="preconnect" href="https://fonts.googleapis.com" />
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -149,6 +149,7 @@
  box-shadow: 0 10px 24px -8px rgba(200, 168, 107, 0.42);
  }
 
+ /* 桌位管理拖曳與座位樣式 */
  .seat-node {
  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
  }
@@ -193,7 +194,7 @@
  <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs tracking-wider text-[#FBF8F1] mb-2">
  ✦ FIRST BIRTHDAY INVITATION ✦
  </span>
- <h2 class="text-2xl sm:text-3xl font-bold tracking-wide text-white">Howie 抓週派對</h2>
+ <h2 class="text-2xl sm:text-3xl font-bold tracking-wide text-white">Howie 週歲抓週派對</h2>
  <p class="text-xs sm:text-sm tracking-widest text-[#E5ECF3] mt-1.5 font-bold">Howie 1st birthday.</p>
  <div class="absolute -bottom-5 left-0 right-0 h-10 bg-[#FBF8F1]" style="clip-path: polygon(0 45%, 50% 100%, 100% 45%, 100% 100%, 0% 100%);"></div>
  </div>
@@ -208,7 +209,7 @@
  id="openEnvelopeBtn"
  type="button"
  onclick="openEnvelope()"
- aria-label="開啟 Howie 抓週邀請函"
+ aria-label="開啟 Howie 週歲抓週邀請函"
  class="wax-seal-btn group relative w-28 h-28 rounded-full border-4 border-[#F6E6C2] flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
  >
  <span class="w-[86px] h-[86px] rounded-full border-[1.5px] border-[#FFF8DC]/60 flex flex-col items-center justify-center">
@@ -235,13 +236,59 @@
  </a>
 
  <nav class="flex flex-wrap items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-semibold">
- <button id="navBtn-event-info" type="button" onclick="navigateToInfoSection('event-info')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#6E8195] text-white shadow-sm transition cursor-pointer">活動資訊</button>
- <button id="navBtn-traffic-guide" type="button" onclick="navigateToInfoSection('traffic-guide')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">交通指引</button>
- <button id="navBtn-prediction" type="button" onclick="switchMainPageTab('prediction')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">抓週預測</button>
- <button id="navBtn-seating" type="button" onclick="switchMainPageTab('seating')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">桌位管理</button>
- <button id="navBtn-ranking" type="button" onclick="navigateToWishesSection('ranking-section')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer">抓週榜單</button>
- <button id="navBtn-wishes" type="button" onclick="navigateToWishesSection('wishes-section')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer">親友祝福</button>
- <button type="button" onclick="replayEnvelope()" class="px-2 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B] text-[#9F7B38] hover:bg-[#C8A86B] hover:text-[#FBF8F1] transition cursor-pointer flex items-center gap-1.5">
+ <button
+ id="navBtn-event-info"
+ type="button"
+ onclick="navigateToInfoSection('event-info')"
+ class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#6E8195] text-white shadow-sm transition cursor-pointer"
+ >
+ 活動資訊
+ </button>
+ <button
+ id="navBtn-traffic-guide"
+ type="button"
+ onclick="navigateToInfoSection('traffic-guide')"
+ class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer"
+ >
+ 交通指引
+ </button>
+ <button
+ id="navBtn-prediction"
+ type="button"
+ onclick="switchMainPageTab('prediction')"
+ class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer"
+ >
+ 抓週預測
+ </button>
+ <button
+ id="navBtn-seating"
+ type="button"
+ onclick="switchMainPageTab('seating')"
+ class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer"
+ >
+ 桌位管理
+ </button>
+ <button
+ id="navBtn-ranking"
+ type="button"
+ onclick="navigateToWishesSection('ranking-section')"
+ class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer"
+ >
+ 抓週榜單
+ </button>
+ <button
+ id="navBtn-wishes"
+ type="button"
+ onclick="navigateToWishesSection('wishes-section')"
+ class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer"
+ >
+ 親友祝福
+ </button>
+ <button
+ type="button"
+ onclick="replayEnvelope()"
+ class="px-2 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B] text-[#9F7B38] hover:bg-[#C8A86B] hover:text-[#FBF8F1] transition cursor-pointer flex items-center gap-1.5"
+ >
  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3 7 9 6 9-6" /></svg>
  <span class="hidden md:inline">重播信封</span>
  </button>
@@ -253,6 +300,7 @@
 
  <!-- 分頁一：活動資訊與交通指引 -->
  <div id="pageView-info" class="tab-header-gap space-y-10 sm:space-y-12">
+ <!-- 區塊一：主視覺與活動資訊 -->
  <section id="event-info" class="scroll-mt-20">
  <div class="relative rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft overflow-hidden">
  <div class="relative bg-gradient-to-r from-[#5B6E82] via-[#6E8195] to-[#5B6E82] px-6 py-10 sm:py-12 text-center text-white overflow-hidden">
@@ -263,7 +311,7 @@
  <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
  </div>
 
- <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
+ <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 週歲抓週活動</h1>
 
  <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
  親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
@@ -323,7 +371,11 @@
  </div>
 
  <div class="mt-4 pt-3.5 border-t border-[#E2E7ED]">
- <button type="button" onclick="downloadICS()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#6E8195] text-[#55677A] hover:text-white border border-[#CFD7E0] font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-2 shadow-sm">
+ <button
+ type="button"
+ onclick="downloadICS()"
+ class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#6E8195] text-[#55677A] hover:text-white border border-[#CFD7E0] font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+ >
  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2.5" /><path d="M8 2v4M16 2v4M3 10h18M12 13v5M9.5 15.5h5" /></svg>
  <span>一鍵加入行事曆 (.ics)</span>
  </button>
@@ -344,11 +396,20 @@
  </div>
 
  <div class="mt-4 pt-3.5 border-t border-[#E2E7ED] grid grid-cols-2 gap-2.5">
- <button type="button" onclick="copyAddress()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-[#FBF8F1] text-[#2E3A46] border border-[#CFD7E0] font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm">
+ <button
+ type="button"
+ onclick="copyAddress()"
+ class="py-2.5 px-3 rounded-xl bg-white hover:bg-[#FBF8F1] text-[#2E3A46] border border-[#CFD7E0] font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
+ >
  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
  <span>複製地址</span>
  </button>
- <a href="https://www.google.com/maps/search/?api=1&query=台北六福萬怡酒店+11561臺北市南港區忠孝東路七段359號" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#6E8195] hover:bg-[#55677A] text-white font-semibold text-sm transition flex items-center justify-center gap-1.5 shadow-sm">
+ <a
+ href="https://www.google.com/maps/search/?api=1&query=台北六福萬怡酒店+11561臺北市南港區忠孝東路七段359號"
+ target="_blank"
+ rel="noopener noreferrer"
+ class="py-2.5 px-3 rounded-xl bg-[#6E8195] hover:bg-[#55677A] text-white font-semibold text-sm transition flex items-center justify-center gap-1.5 shadow-sm"
+ >
  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" /></svg>
  <span>Google 地圖</span>
  </a>
@@ -373,14 +434,25 @@
  </div>
 
  <div class="rounded-full bg-[#E5E7EB] p-1.5 grid grid-cols-3 gap-1.5 mb-6">
- <button id="tabBtn-transit" type="button" onclick="switchTrafficTab('transit')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-full font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 cursor-pointer bg-[#6E8195] text-white shadow-sm"><span>大眾運輸</span></button>
- <button id="tabBtn-driving" type="button" onclick="switchTrafficTab('driving')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-full font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 cursor-pointer text-[#2E3A46] hover:bg-white/60"><span>自行開車</span></button>
- <button id="tabBtn-floorplan" type="button" onclick="switchTrafficTab('floorplan')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-full font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 cursor-pointer text-[#2E3A46] hover:bg-white/60"><span>樓層動線圖</span></button>
+ <button id="tabBtn-transit" type="button" onclick="switchTrafficTab('transit')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-full font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 cursor-pointer bg-[#6E8195] text-white shadow-sm">
+ <span>大眾運輸</span>
+ </button>
+ <button id="tabBtn-driving" type="button" onclick="switchTrafficTab('driving')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-full font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 cursor-pointer text-[#2E3A46] hover:bg-white/60">
+ <span>自行開車</span>
+ </button>
+ <button id="tabBtn-floorplan" type="button" onclick="switchTrafficTab('floorplan')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-full font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 cursor-pointer text-[#2E3A46] hover:bg-white/60">
+ <span>樓層動線圖</span>
+ </button>
  </div>
 
  <!-- 分頁 1：大眾運輸 -->
  <div id="panel-transit" class="space-y-5">
- <a href="https://drive.google.com/file/d/1tAS_ZrfYy5X1EE3aCPc3cUysHKGKPC5u/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-[#EEF2F6] hover:bg-[#E3EAF2] border border-[#D8E1EB] p-4 sm:p-5 flex items-center justify-between gap-3 transition shadow-sm">
+ <a
+ href="https://drive.google.com/file/d/1tAS_ZrfYy5X1EE3aCPc3cUysHKGKPC5u/view?usp=sharing"
+ target="_blank"
+ rel="noopener noreferrer"
+ class="group rounded-2xl bg-[#EEF2F6] hover:bg-[#E3EAF2] border border-[#D8E1EB] p-4 sm:p-5 flex items-center justify-between gap-3 transition shadow-sm"
+ >
  <div>
  <div class="text-base sm:text-lg font-extrabold text-[#4E6378]">開啟大眾運輸 PDF</div>
  <p class="text-xs sm:text-sm text-[#5C6E80] mt-1">官方圖文路線指南：三鐵共構步行至酒店迎賓廳詳細圖解</p>
@@ -460,7 +532,14 @@
  </button>
  </div>
 
- <div onclick="openFloorplanModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFloorplanModal();}" aria-label="點擊開啟全螢幕樓層立體剖面動線圖" class="rounded-2xl bg-[#11161D] overflow-hidden border border-[#2A3441] shadow-md cursor-zoom-in group">
+ <div
+ onclick="openFloorplanModal()"
+ role="button"
+ tabindex="0"
+ onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFloorplanModal();}"
+ aria-label="點擊開啟全螢幕樓層立體剖面動線圖"
+ class="rounded-2xl bg-[#11161D] overflow-hidden border border-[#2A3441] shadow-md cursor-zoom-in group"
+ >
  <div id="inlineFloorplanSlot" class="w-full"></div>
  <div class="bg-[#0B0F14] px-3 py-2 text-center text-xs text-[#CBD5E1] group-hover:text-white transition">
  點擊動線圖可開啟全螢幕放大檢視（支援滾輪／雙指縮放與拖曳）
@@ -511,7 +590,7 @@
  <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
  </div>
 
- <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
+ <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 週歲抓週活動</h1>
 
  <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
  親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
@@ -566,14 +645,25 @@
  <label for="guestName" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
  賓客暱稱 <span class="text-[#C53030]">*</span>
  </label>
- <input id="guestName" type="text" maxlength="24" required placeholder="例如：小美、Kevin..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46]" />
+ <input
+ id="guestName"
+ type="text"
+ maxlength="24"
+ required
+ placeholder="例如：小美、Kevin..."
+ class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46]"
+ />
  </div>
  <div>
  <label for="guestTitle" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
  Howie對您的稱謂 <span class="text-[#C53030]">*</span>
  </label>
  <div class="relative">
- <select id="guestTitle" required class="w-full appearance-none px-4 py-2.5 pr-10 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46] cursor-pointer">
+ <select
+ id="guestTitle"
+ required
+ class="w-full appearance-none px-4 py-2.5 pr-10 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46] cursor-pointer"
+ >
  <option value="" disabled selected>請選擇 Howie 對您的稱謂...</option>
  <option value="爺爺">爺爺</option>
  <option value="奶奶">奶奶</option>
@@ -601,13 +691,23 @@
  <label for="guestWish" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
  給 Howie 的週歲祝福語 <span class="text-[#C53030]">*</span>
  </label>
- <textarea id="guestWish" rows="4" maxlength="160" required placeholder="寫下對 Howie 滿一歲的祝福與期許..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46] resize-none"></textarea>
+ <textarea
+ id="guestWish"
+ rows="4"
+ maxlength="160"
+ required
+ placeholder="寫下對 Howie 滿一歲的祝福與期許..."
+ class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46] resize-none"
+ ></textarea>
  <p class="text-xs sm:text-sm text-[#6E8195] mt-2">
  送出後將立即累計票數並顯示於下方區塊，也可下載專屬 PNG 預測紀念卡！
  </p>
  </div>
 
- <button type="submit" class="w-full sm:w-auto py-3 px-6 rounded-2xl bg-gradient-to-r from-[#C8A86B] to-[#B3904D] hover:from-[#B99758] hover:to-[#9F7B38] text-white font-extrabold text-base shadow-gold transition transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2">
+ <button
+ type="submit"
+ class="w-full sm:w-auto py-3 px-6 rounded-2xl bg-gradient-to-r from-[#C8A86B] to-[#B3904D] hover:from-[#B99758] hover:to-[#9F7B38] text-white font-extrabold text-base shadow-gold transition transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+ >
  <span>✦ 送出預測並生成紀念卡</span>
  </button>
  </form>
@@ -618,6 +718,7 @@
 
  <!-- 分頁三：抓週預測結果排名 ＆ 親友祝福牆 -->
  <div id="pageView-wishes" class="tab-header-gap hidden space-y-8">
+ <!-- 區塊一：藍色表頭與抓週預測結果總排名相連 -->
  <section id="ranking-section" class="scroll-mt-20">
  <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft overflow-hidden">
  <div class="relative bg-gradient-to-r from-[#5B6E82] via-[#6E8195] to-[#5B6E82] px-6 py-10 sm:py-12 text-center text-white overflow-hidden">
@@ -628,7 +729,7 @@
  <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
  </div>
 
- <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
+ <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 週歲抓週活動</h1>
 
  <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
  親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
@@ -658,7 +759,11 @@
  </span>
  <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2">
  <span id="lastUpdatedText" class="hidden xl:inline text-xs text-[#6E8195] font-medium">資料載入中...</span>
- <button type="button" onclick="refreshWishPageData()" class="px-3.5 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/70 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap">
+ <button
+ type="button"
+ onclick="refreshWishPageData()"
+ class="px-3.5 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/70 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap"
+ >
  <svg id="refreshIcon" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><polyline points="21 3 21 9 15 9" /></svg>
  <span>同步最新票數</span>
  </button>
@@ -670,6 +775,7 @@
  </div>
  </section>
 
+ <!-- 區塊二：親友祝福牆（多欄卡片網格） -->
  <section id="wishes-section" class="scroll-mt-20">
  <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8 space-y-6">
  <div class="relative flex flex-col items-center justify-center gap-2 border-b border-[#F0E8D8] pb-4 text-center">
@@ -702,7 +808,7 @@
  <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
  </div>
 
- <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
+ <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 週歲抓週活動</h1>
 
  <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
  親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
@@ -732,13 +838,22 @@
  </div>
 
  <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2">
- <button id="saveSeatingBtn" type="button" onclick="saveSeatingToSheet()" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#C8A86B] to-[#B3904D] hover:from-[#B99758] hover:to-[#9F7B38] text-white text-xs sm:text-sm font-extrabold shadow-gold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
+ <button
+ id="saveSeatingBtn"
+ type="button"
+ onclick="saveSeatingToSheet()"
+ class="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#C8A86B] to-[#B3904D] hover:from-[#B99758] hover:to-[#9F7B38] text-white text-xs sm:text-sm font-extrabold shadow-gold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+ >
  <span>✦ 儲存並同步</span>
  </button>
  </div>
 
  <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2">
- <button type="button" onclick="reloadSeatingFromSheet()" class="px-3.5 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/70 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap">
+ <button
+ type="button"
+ onclick="reloadSeatingFromSheet()"
+ class="px-3.5 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/70 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap"
+ >
  <svg id="seatingRefreshIcon" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><polyline points="21 3 21 9 15 9" /></svg>
  <span>重新載入名單</span>
  </button>
@@ -758,8 +873,13 @@
  </div>
  </div>
 
- <!-- 1. 上方區塊：賓客列表 -->
- <div id="guestPoolDropzone" ondragover="handlePoolDragOver(event)" ondragleave="handlePoolDragLeave(event)" ondrop="handlePoolDrop(event)" class="rounded-2xl bg-[#F8FAFC] border-2 border-[#E2E8F0] p-4 sm:p-6 space-y-4 transition">
+ <div
+ id="guestPoolDropzone"
+ ondragover="handlePoolDragOver(event)"
+ ondragleave="handlePoolDragLeave(event)"
+ ondrop="handlePoolDrop(event)"
+ class="rounded-2xl bg-[#F8FAFC] border-2 border-[#E2E8F0] p-4 sm:p-6 space-y-4 transition"
+ >
  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3.5">
  <div>
  <div class="flex flex-wrap items-center gap-2">
@@ -774,7 +894,13 @@
  </div>
 
  <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
- <input id="guestSearchInput" type="text" oninput="renderGuestList()" placeholder="搜尋賓客暱稱或稱謂..." class="flex-1 sm:w-52 px-3.5 py-1.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] text-sm text-[#2E3A46]" />
+ <input
+ id="guestSearchInput"
+ type="text"
+ oninput="renderGuestList()"
+ placeholder="搜尋賓客暱稱或稱謂..."
+ class="flex-1 sm:w-52 px-3.5 py-1.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] text-sm text-[#2E3A46]"
+ />
  <div class="inline-flex rounded-xl bg-[#EEF2F6] p-1 text-xs font-bold">
  <button type="button" id="filterBtn-all" onclick="setGuestFilter('all')" class="px-3 py-1 rounded-lg bg-[#6E8195] text-white cursor-pointer">全部</button>
  <button type="button" id="filterBtn-unseated" onclick="setGuestFilter('unseated')" class="px-3 py-1 rounded-lg text-[#55677A] hover:bg-white/70 cursor-pointer">未入座</button>
@@ -787,7 +913,12 @@
  <div id="selectionBannerText" class="font-bold text-[#7A5C24]">
  尚未選取名牌：可直接拖曳下方名牌至圓桌座位，或點擊任一名牌後再點擊下方圓桌空位／欲互換的座位
  </div>
- <button id="cancelSelectionBtn" type="button" onclick="clearSeatSelection()" class="hidden px-3 py-1 rounded-full bg-white hover:bg-[#F2F4F6] border border-[#D8CBB2] text-[#55677A] text-xs font-bold cursor-pointer">
+ <button
+ id="cancelSelectionBtn"
+ type="button"
+ onclick="clearSeatSelection()"
+ class="hidden px-3 py-1 rounded-full bg-white hover:bg-[#F2F4F6] border border-[#D8CBB2] text-[#55677A] text-xs font-bold cursor-pointer"
+ >
  取消選取
  </button>
  </div>
@@ -795,7 +926,6 @@
  <div id="seatingGuestList" class="flex flex-wrap gap-2.5 max-h-[260px] overflow-y-auto pr-1 p-1.5"></div>
  </div>
 
- <!-- 2. 下方區塊：現場桌位配置 -->
  <div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 sm:p-6 space-y-6">
  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
  <div>
@@ -820,7 +950,6 @@
  </div>
 
  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
- <!-- 第一桌 -->
  <div class="rounded-2xl bg-white border border-[#EAE1D0] p-4 shadow-sm flex flex-col items-center overflow-hidden">
  <div class="w-full flex items-center justify-between gap-2 mb-2">
  <span class="px-2.5 py-1 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] text-xs font-extrabold">
@@ -833,13 +962,14 @@
  <div class="absolute inset-[72px] rounded-full bg-gradient-to-br from-[#FBF8F1] to-[#F3E9D2] border-4 border-[#C8A86B] shadow-inner flex flex-col items-center justify-center text-center p-2">
  <span class="text-[10px] font-bold tracking-widest text-[#9F7B38]">TABLE 01</span>
  <span class="text-sm sm:text-base font-extrabold text-[#2E3A46] mt-0.5">第一桌（主桌）</span>
- <span class="text-[10px] text-[#7A5C24] mt-0.5 leading-tight">共 11 個座位</span>
+ <span class="text-[10px] text-[#7A5C24] mt-0.5 leading-tight">
+ 共 11 個座位<br />
+ </span>
  </div>
  <div id="table1SeatsLayer" class="absolute inset-0"></div>
  </div>
  </div>
 
- <!-- 第二桌 -->
  <div class="rounded-2xl bg-white border border-[#E2E8F0] p-4 shadow-sm flex flex-col items-center overflow-hidden">
  <div class="w-full flex items-center justify-between gap-2 mb-2">
  <span class="px-2.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#4E6378] text-xs font-extrabold">
@@ -852,7 +982,9 @@
  <div class="absolute inset-[72px] rounded-full bg-gradient-to-br from-[#F8FAFC] to-[#E8EEF5] border-4 border-[#6E8195] shadow-inner flex flex-col items-center justify-center text-center p-2">
  <span class="text-[10px] font-bold tracking-widest text-[#55677A]">TABLE 02</span>
  <span class="text-sm sm:text-base font-extrabold text-[#2E3A46] mt-0.5">第二桌（親友桌）</span>
- <span class="text-[10px] text-[#6E8195] mt-0.5 leading-tight">共 11 個座位</span>
+ <span class="text-[10px] text-[#6E8195] mt-0.5 leading-tight">
+ 共 11 個座位<br />
+ </span>
  </div>
  <div id="table2SeatsLayer" class="absolute inset-0"></div>
  </div>
@@ -933,6 +1065,7 @@
  <button type="button" onclick="closeSouvenirModal()" class="py-3 px-4 rounded-2xl bg-white hover:bg-[#F2F4F6] text-[#55677A] border border-[#CFD7E0] font-bold text-sm cursor-pointer">
  完成並返回
  </button>
+ </div>
  </div>
  </div>
  </div>
@@ -1105,7 +1238,7 @@
  function downloadICS() {
  const ics = [
  'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Howie 1st Birthday//Party//ZH', 'CALSCALE:GREGORIAN',
- 'BEGIN:VEVENT', 'SUMMARY:Howie 抓週活動（Howie・Ray・Joyce）',
+ 'BEGIN:VEVENT', 'SUMMARY:Howie 週歲抓週活動（Howie・Ray・Joyce）',
  'DTSTART:20270221T113000', 'DTEND:20270221T143000',
  'LOCATION:台北六福萬怡酒店 (11561臺北市南港區中南里忠孝東路七段359號)',
  'DESCRIPTION:Howie 週歲抓週派對！11:30 可入場，12:00 抓週儀式準時開始。',
@@ -1270,7 +1403,7 @@
  const STORAGE_VOTES_KEY = 'howie_party_2027_v2_votes';
  const STORAGE_WISHES_KEY = 'howie_party_2027_v2_wishes';
  const STORAGE_SEATING_KEY = 'howie_party_2027_v2_seating';
- const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwDaRDg1nDQvn3bGWja0o1vA_RJnsTo7_BV2kbXKBDczQ5ad154Va__FWGtKjix8SjX/exec';
+ const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxVMz_VLgQuS3ud6ZA87eUjpWV2zz2scSDLdfsuh2LmFIS3W3aHiKEzeZozUZpPxQap/exec';
 
  const PREDICTION_ITEMS = [
  { id: 'stethoscope', name: '聽診器', meaning: '白衣天使／醫護專家', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8v10a8 8 0 0 0 16 0V8"/><path d="M11 8h6M27 8h6"/><path d="M22 26v6a8 8 0 0 0 16 0v-5"/><circle cx="38" cy="23" r="4" fill="#C8A86B" fill-opacity="0.28"/></svg>` },
@@ -1293,6 +1426,7 @@
  { id: 'seal', name: '印章', meaning: '領袖風範／步步高升', svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="13" r="5" fill="#C8A86B" fill-opacity="0.35"/><path d="M21 17.5L18 28h12l-3-10.5"/><rect x="12" y="28" width="24" height="7" rx="2" fill="#C8A86B" fill-opacity="0.24"/><line x1="10" y1="39" x2="38" y2="39" stroke="#C8A86B" stroke-width="2.8"/></svg>` }
  ];
 
+ // 狀態與安全儲存
  let votesState = {};
  let wishesList = [];
  let selectedItemIds = [];
@@ -1309,6 +1443,7 @@
  catch { memoryStorage[key] = val; }
  }
  };
+
  const escapeHTML = str => String(str ?? '')
  .replace(/&/g, '&amp;')
  .replace(/</g, '&lt;')
@@ -1330,6 +1465,33 @@
 
  function createZeroVotes() {
  return Object.fromEntries(PREDICTION_ITEMS.map(item => [item.id, 0]));
+ }
+
+ function buildItemVotersMap() {
+ const votersMap = Object.fromEntries(PREDICTION_ITEMS.map(item => [item.id, []]));
+ const chronologicalWishes = [...wishesList].reverse();
+
+ chronologicalWishes.forEach(entry => {
+ const label = guestLabel(entry);
+ if (!label) return;
+ entry.items.forEach(chosen => {
+ const matchedItem = PREDICTION_ITEMS.find(it => it.name === chosen || it.id === chosen);
+ if (matchedItem && !votersMap[matchedItem.id].includes(label)) votersMap[matchedItem.id].push(label);
+ });
+ });
+
+ return votersMap;
+ }
+
+ // 改進 2：統一預測卡片與排行榜的票數計算來源
+ function getComputedVotesMap(votersMap = buildItemVotersMap()) {
+ const result = {};
+ PREDICTION_ITEMS.forEach(item => {
+ const rawVotes = Number(votesState[item.id] || 0);
+ const votersCount = (votersMap[item.id] || []).length;
+ result[item.id] = Math.max(Number.isFinite(rawVotes) && rawVotes >= 0 ? rawVotes : 0, votersCount);
+ });
+ return result;
  }
 
  function loadAppState() {
@@ -1363,27 +1525,43 @@
  safeStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(wishesList));
  }
 
- async function syncToGoogleSheet(guestName, guestTitle, selectedItems, wishText, timeStr) {
- if (!GAS_WEBAPP_URL.startsWith('https://script.google.com/')) return;
+ // 改進 3：強化同步請求與錯誤處理
+ async function postToGoogleSheet(payload) {
+ if (!GAS_WEBAPP_URL.startsWith('https://script.google.com/')) {
+ return { ok: false, reason: 'no-url' };
+ }
  try {
  await fetch(GAS_WEBAPP_URL, {
  method: 'POST',
  mode: 'no-cors',
  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
- body: JSON.stringify({ action: 'submitPrediction', name: guestName, title: guestTitle, items: selectedItems, wish: wishText, time: timeStr })
+ body: JSON.stringify(payload)
  });
+ return { ok: true, opaque: true };
  } catch (err) {
  console.warn('同步至 Google 試算表失敗：', err);
+ return { ok: false, reason: 'network', error: err };
  }
  }
 
+ async function syncToGoogleSheet(guestName, guestTitle, selectedItems, wishText, timeStr) {
+ return postToGoogleSheet({
+ action: 'submitPrediction',
+ name: guestName,
+ title: guestTitle,
+ items: selectedItems,
+ wish: wishText,
+ time: timeStr
+ });
+ }
+
  async function loadFromGoogleSheet() {
- if (!GAS_WEBAPP_URL.startsWith('https://script.google.com/')) return;
+ if (!GAS_WEBAPP_URL.startsWith('https://script.google.com/')) return false;
  try {
  const res = await fetch(GAS_WEBAPP_URL);
- if (!res.ok) return;
+ if (!res.ok) return false;
  const data = await res.json();
- if (!data || typeof data !== 'object') return;
+ if (!data || typeof data !== 'object') return false;
 
  if (data.counts && typeof data.counts === 'object') {
  const nextVotes = createZeroVotes();
@@ -1419,20 +1597,29 @@
 
  const statusEl = document.getElementById('lastUpdatedText');
  if (statusEl) statusEl.textContent = `最後同步時間：${formatBrowserTime(new Date())}`;
+ return true;
  } catch (err) {
  console.warn('讀取 Google 試算表失敗：', err);
+ return false;
  }
  }
 
+ // 道具選取、排行榜與祝福牆
  function renderItemsGrid() {
  const grid = document.getElementById('itemsGrid');
  if (!grid) return;
 
+ const computedVotes = getComputedVotesMap();
+
  grid.innerHTML = PREDICTION_ITEMS.map(item => {
  const isSelected = selectedItemIds.includes(item.id);
- const voteCount = votesState[item.id] || 0;
+ const voteCount = computedVotes[item.id] || 0;
  return `
- <button type="button" onclick="toggleSelectItem('${item.id}')" class="item-card ${isSelected ? 'selected' : 'bg-white border-[#E2E8F0] hover:border-[#C8A86B]'} relative rounded-2xl border p-3.5 text-center flex flex-col items-center justify-between cursor-pointer shadow-sm">
+ <button
+ type="button"
+ onclick="toggleSelectItem('${item.id}')"
+ class="item-card ${isSelected ? 'selected' : 'bg-white border-[#E2E8F0] hover:border-[#C8A86B]'} relative rounded-2xl border p-3.5 text-center flex flex-col items-center justify-between cursor-pointer shadow-sm"
+ >
  <span class="self-end px-2 py-0.5 rounded-full text-[11px] font-bold ${isSelected ? 'bg-[#C8A86B] text-white' : 'bg-[#F2F4F6] text-[#6E8195]'}">${voteCount} 票</span>
  <div class="my-1.5 ${isSelected ? 'text-[#9F7B38]' : 'text-[#55677A]'}">${item.svg}</div>
  <div>
@@ -1488,35 +1675,24 @@
  updateSelectedBadgesUI();
  }
 
- function buildItemVotersMap() {
- const votersMap = Object.fromEntries(PREDICTION_ITEMS.map(item => [item.id, []]));
- const chronologicalWishes = [...wishesList].reverse();
-
- chronologicalWishes.forEach(entry => {
- const label = guestLabel(entry);
- if (!label) return;
- entry.items.forEach(chosen => {
- const matchedItem = PREDICTION_ITEMS.find(it => it.name === chosen || it.id === chosen);
- if (matchedItem && !votersMap[matchedItem.id].includes(label)) votersMap[matchedItem.id].push(label);
- });
- });
-
- return votersMap;
- }
-
  function renderLeaderboard() {
  const grid = document.getElementById('rankingGrid');
  const totalBadge = document.getElementById('totalVotesBadge');
  if (!grid) return;
 
  const votersMap = buildItemVotersMap();
+ const computedVotes = getComputedVotesMap(votersMap);
 
  const rankedItems = PREDICTION_ITEMS
  .map((item, origIdx) => {
  const voters = votersMap[item.id] || [];
- const rawVotes = Number(votesState[item.id] || 0);
- const displayVotes = Math.max(rawVotes, voters.length);
- return { ...item, origIdx, votes: displayVotes, voters };
+ const displayVotes = computedVotes[item.id] || 0;
+ return {
+ ...item,
+ origIdx,
+ votes: displayVotes,
+ voters
+ };
  })
  .sort((a, b) => (b.votes - a.votes) || (a.origIdx - b.origIdx));
 
@@ -1546,29 +1722,48 @@
  }
 
  const votersHTML = item.voters.length > 0
- ? item.voters.map(guest => `<span class="inline-block px-2 py-0.5 rounded-full bg-[#FBF8F1] border border-[#E5D7BC] text-[#7A5C24] text-[11px] font-bold leading-tight">${escapeHTML(guest)}</span>`).join('')
+ ? item.voters.map(guest => `
+ <span class="inline-block px-2 py-0.5 rounded-full bg-[#FBF8F1] border border-[#E5D7BC] text-[#7A5C24] text-[11px] font-bold leading-tight">
+ ${escapeHTML(guest)}
+ </span>
+ `).join('')
  : `<span class="text-[11px] text-[#9AA8B6]">尚無賓客選擇</span>`;
 
  return `
  <article class="rank-card ${cardClass} rounded-2xl border p-3.5 flex flex-col justify-between text-center shadow-sm">
  <div class="flex items-center justify-between gap-1 mb-2">
- <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${rankBadgeClass}">${rankLabel}</span>
- <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${hasVotes ? 'bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38]' : 'bg-[#F2F4F6] text-[#8A99A8]'}">${item.votes} 票</span>
+ <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${rankBadgeClass}">
+ ${rankLabel}
+ </span>
+ <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${hasVotes ? 'bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38]' : 'bg-[#F2F4F6] text-[#8A99A8]'}">
+ ${item.votes} 票
+ </span>
  </div>
+
  <div class="flex flex-col items-center my-1">
- <div class="w-14 h-14 rounded-2xl bg-[#FBF8F1]/80 border border-[#EAE1D0]/70 flex items-center justify-center mb-2 ${hasVotes && rankNum === 1 ? 'text-[#9F7B38]' : 'text-[#55677A]'}">${item.svg}</div>
- <h3 class="text-base sm:text-lg font-extrabold text-[#2E3A46] leading-snug">${escapeHTML(item.name)}</h3>
- <p class="text-[11px] sm:text-xs text-[#6E8195] mt-0.5 leading-tight">${escapeHTML(item.meaning)}</p>
+ <div class="w-14 h-14 rounded-2xl bg-[#FBF8F1]/80 border border-[#EAE1D0]/70 flex items-center justify-center mb-2 ${hasVotes && rankNum === 1 ? 'text-[#9F7B38]' : 'text-[#55677A]'}">
+ ${item.svg}
  </div>
+ <h3 class="text-base sm:text-lg font-extrabold text-[#2E3A46] leading-snug">
+ ${escapeHTML(item.name)}
+ </h3>
+ <p class="text-[11px] sm:text-xs text-[#6E8195] mt-0.5 leading-tight">
+ ${escapeHTML(item.meaning)}
+ </p>
+ </div>
+
  <div class="mt-3 pt-2.5 border-t border-dashed border-[#E2E8F0]">
  <div class="text-[10px] font-bold text-[#8A99A8] tracking-wider mb-1.5">預測賓客</div>
- <div class="flex flex-wrap items-center justify-center gap-1 min-h-[24px]">${votersHTML}</div>
+ <div class="flex flex-wrap items-center justify-center gap-1 min-h-[24px]">
+ ${votersHTML}
+ </div>
  </div>
  </article>
  `;
  }).join('');
  }
 
+ // 改進 4：祝福牆頭像與暱稱顯示一致
  function renderWishesWall() {
  const container = document.getElementById('wishesWallGrid');
  const countBadge = document.getElementById('wishesCountBadge');
@@ -1588,8 +1783,14 @@
  }
 
  container.innerHTML = wishesList.map(entry => {
+ const displayName = String(entry.name || '').trim() || '匿名親友';
+ const avatarChar = Array.from(displayName)[0] || '★';
  const displayTime = formatBrowserTime(entry.time);
- const itemsTags = entry.items.map(name => `<span class="px-2.5 py-0.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold">✦ ${escapeHTML(name)}</span>`).join('');
+ const itemsTags = entry.items.map(name => `
+ <span class="px-2.5 py-0.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold">
+ ✦ ${escapeHTML(name)}
+ </span>
+ `).join('');
 
  return `
  <article class="rounded-2xl bg-[#F8FAFC] hover:bg-white border border-[#E2E8F0] hover:border-[#C8A86B]/70 p-4 sm:p-5 flex flex-col justify-between gap-3 transition shadow-sm">
@@ -1597,17 +1798,29 @@
  <div class="flex items-start justify-between gap-2 border-b border-[#E6ECF2] pb-2.5">
  <div class="flex items-start gap-2.5 min-w-0">
  <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#6E8195] to-[#55677A] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
- ${escapeHTML(Array.from(entry.name || entry.title)[0] || '★')}
+ ${escapeHTML(avatarChar)}
  </span>
  <div class="min-w-0">
- <div class="font-extrabold text-base text-[#2E3A46] truncate">${escapeHTML(entry.name || '匿名親友')}</div>
- ${entry.title ? `<div class="mt-1"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#4E6378] text-[11px] font-bold leading-tight max-w-full truncate">${escapeHTML(entry.title)}</span></div>` : ''}
+ <div class="font-extrabold text-base text-[#2E3A46] truncate">${escapeHTML(displayName)}</div>
+ ${entry.title ? `
+ <div class="mt-1">
+ <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#4E6378] text-[11px] font-bold leading-tight max-w-full truncate">
+ ${escapeHTML(entry.title)}
+ </span>
+ </div>
+ ` : ''}
  </div>
  </div>
  <span class="text-[11px] text-[#8A99A8] shrink-0 pt-0.5">${escapeHTML(displayTime)}</span>
  </div>
+
  ${itemsTags ? `<div class="flex flex-wrap gap-1.5">${itemsTags}</div>` : ''}
- ${entry.wish ? `<p class="text-sm sm:text-base text-[#3B4856] leading-relaxed whitespace-pre-line pt-0.5">${escapeHTML(entry.wish)}</p>` : ''}
+
+ ${entry.wish ? `
+ <p class="text-sm sm:text-base text-[#3B4856] leading-relaxed whitespace-pre-line pt-0.5">
+ ${escapeHTML(entry.wish)}
+ </p>
+ ` : ''}
  </div>
  </article>
  `;
@@ -1618,14 +1831,14 @@
  const icon = document.getElementById('refreshIcon');
  const statusEl = document.getElementById('lastUpdatedText');
  icon?.classList.add('animate-spin');
- await loadFromGoogleSheet();
+ const synced = await loadFromGoogleSheet();
  if (statusEl) statusEl.textContent = `最後同步時間：${formatBrowserTime(new Date())}`;
- showToast('已同步最新預測排名與祝福留言！');
+ showToast(synced ? '已同步最新預測排名與祝福留言！' : '已重新整理本地預測排名與祝福留言');
  setTimeout(() => icon?.classList.remove('animate-spin'), 500);
  }
 
  // ==========================================
- // 桌位管理模組（支援拆分【桌號】與【座位號】雙向轉換）
+ // 桌位管理模組（改進 1：使用 data-guest-id 與事件委派避免內聯引號跳脫問題）
  // ==========================================
  const FIXED_SEATS = {
  'T1-01': { name: 'Howie', title: 'Baby', fixed: true },
@@ -1637,47 +1850,9 @@
  let guestFilterMode = 'all';
  let draggedGuestId = null;
  let selectedSeatGuestId = null;
+ let seatingEventsBound = false;
 
  const makeGuestKey = (name, title) => `${String(name || '').trim()}||${String(title || '').trim()}`;
-
- // 內部代碼 (如 'T1-01') 拆分為 { tableNo: '第一桌', seatNo: '01' }
- function splitSeatId(seatId) {
- const raw = String(seatId || '').trim();
- const match = raw.match(/^T(\d+)-(\d+)$/i);
- if (!match) return { tableNo: '', seatNo: '' };
- const tNum = match[1];
- const tableNo = tNum === '1' ? '第一桌' : (tNum === '2' ? '第二桌' : `第${tNum}桌`);
- const seatNo = pad2(Number(match[2]));
- return { tableNo, seatNo };
- }
-
- // 試算表【桌號】與【座位號】組合為內部代碼 (如 'T1-01')
- function combineTableAndSeat(tableNoRaw, seatNoRaw) {
- const tStr = String(tableNoRaw || '').trim();
- const sStr = String(seatNoRaw || '').trim();
- if (!tStr || !sStr) return '';
-
- let tNum = '';
- if (tStr.includes('一') || tStr === '1' || tStr === '第一桌' || tStr.toUpperCase() === 'T1') {
- tNum = '1';
- } else if (tStr.includes('二') || tStr === '2' || tStr === '第二桌' || tStr.toUpperCase() === 'T2') {
- tNum = '2';
- } else {
- const m = tStr.match(/(\d+)/);
- if (m) tNum = m[1];
- }
-
- const sMatch = sStr.match(/(\d+)/);
- if (!tNum || !sMatch) return '';
- return `T${tNum}-${pad2(Number(sMatch[1]))}`;
- }
-
- // 畫面顯示用的友善標籤 (例如：第一桌・03號)
- function formatSeatDisplay(seatId) {
- const { tableNo, seatNo } = splitSeatId(seatId);
- if (!tableNo || !seatNo) return seatId;
- return `${tableNo}・${seatNo}號`;
- }
 
  function loadSavedSeatingMap() {
  try {
@@ -1702,16 +1877,8 @@
  records.forEach(row => {
  const name = String(row['賓客暱稱'] ?? row.name ?? '').trim();
  const title = String(row['賓客稱謂'] ?? row.title ?? '').trim();
+ const seatId = String(row['賓客座位編號'] ?? row.seatId ?? '').trim();
  if (!name || ['Howie', 'Ray', 'Joyce'].includes(name)) return;
-
- // 優先讀取拆分後的【桌號】與【座位號】，同時相容舊版【賓客座位編號】
- const tableNo = row['桌號'] ?? row.tableNo ?? '';
- const seatNo = row['座位號'] ?? row.seatNo ?? '';
- let seatId = combineTableAndSeat(tableNo, seatNo);
- if (!seatId) {
- seatId = String(row['賓客座位編號'] ?? row.seatId ?? '').trim();
- }
-
  savedMap[makeGuestKey(name, title)] = seatId;
  });
  safeStorage.setItem(STORAGE_SEATING_KEY, JSON.stringify(savedMap));
@@ -1779,10 +1946,10 @@
 
  const selectedGuest = seatingGuests.find(g => g.id === selectedSeatGuestId);
  if (selectedGuest) {
- bannerText.innerHTML = `已選取「<span class="text-[#2E3A46] underline">${escapeHTML(selectedGuest.name)}</span>」${selectedGuest.seatId ? `（目前於 ${escapeHTML(formatSeatDisplay(selectedGuest.seatId))}）` : '（待入座）'}，請點擊下方圓桌任一空位或欲互換的座位`;
+ bannerText.innerHTML = `已選取「<span class="text-[#2E3A46] underline">${escapeHTML(selectedGuest.name)}</span>」${selectedGuest.seatId ? `（目前於 ${escapeHTML(selectedGuest.seatId)}）` : '（待入座）'}，請點擊下方圓桌任一空位或欲互換的座位`;
  cancelBtn.classList.remove('hidden');
  } else {
- bannerText.textContent = '可直接拖曳下方名牌至圓桌座位，或點擊選取名牌後再點擊下方圓桌空位／欲互換的座位';
+ bannerText.textContent = '可直接拖曳下方名牌至圓桌座位，或點擊選取名牌後再點擊圓桌空位／欲互換的座位';
  cancelBtn.classList.add('hidden');
  }
  }
@@ -1834,16 +2001,14 @@
  return `
  <div
  draggable="true"
- ondragstart="handleGuestDragStart(event, '${escapeHTML(g.id)}')"
- ondragend="handleGuestDragEnd(event)"
- onclick="selectGuestForClickAssign('${escapeHTML(g.id)}')"
- class="group rounded-full bg-white hover:bg-[#FBF8F1] border ${isSelected ? 'border-[#C8A86B] ring-2 ring-[#C8A86B]/35 bg-[#FBF8F1]' : 'border-[#DCE2E8]'} px-3.5 py-2 inline-flex items-center gap-2 cursor-grab active:cursor-grabbing shadow-sm transition"
+ data-guest-id="${escapeHTML(g.id)}"
+ class="guest-chip group rounded-full bg-white hover:bg-[#FBF8F1] border ${isSelected ? 'border-[#C8A86B] ring-2 ring-[#C8A86B]/35 bg-[#FBF8F1]' : 'border-[#DCE2E8]'} px-3.5 py-2 inline-flex items-center gap-2 cursor-grab active:cursor-grabbing shadow-sm transition"
  >
  <span class="text-sm font-extrabold text-[#2E3A46]">${escapeHTML(g.name)}</span>
  ${g.title ? `<span class="text-[11px] text-[#6E8195]">(${escapeHTML(g.title)})</span>` : ''}
  ${g.seatId
- ? `<span class="px-2 py-0.5 rounded-full bg-[#EEF2F6] border border-[#CBD5E1] text-[#4E6378] text-[11px] font-extrabold">${escapeHTML(formatSeatDisplay(g.seatId))}</span>
- <button type="button" onclick="event.stopPropagation(); unassignGuestSeat('${escapeHTML(g.id)}')" title="取消座位" class="w-4 h-4 rounded-full bg-[#FDF2F2] hover:bg-[#C53030] text-[#C53030] hover:text-white text-[10px] font-bold flex items-center justify-center transition cursor-pointer">✕</button>`
+ ? `<span class="px-2 py-0.5 rounded-full bg-[#EEF2F6] border border-[#CBD5E1] text-[#4E6378] text-[11px] font-extrabold">${escapeHTML(g.seatId)}</span>
+ <button type="button" data-unassign-guest-id="${escapeHTML(g.id)}" title="取消座位" class="unassign-seat-btn w-4 h-4 rounded-full bg-[#FDF2F2] hover:bg-[#C53030] text-[#C53030] hover:text-white text-[10px] font-bold flex items-center justify-center transition cursor-pointer">✕</button>`
  : `<span class="px-2 py-0.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-[11px] font-bold">待入座</span>`
  }
  </div>
@@ -1857,8 +2022,7 @@
  let html = '';
 
  for (let i = 1; i <= seatCount; i++) {
- const seatNumStr = pad2(i);
- const seatId = `T${tableNum}-${seatNumStr}`;
+ const seatId = `T${tableNum}-${pad2(i)}`;
  const angleDeg = -90 + (360 / seatCount) * (i - 1);
  const angleRad = (angleDeg * Math.PI) / 180;
  const leftPct = (50 + radiusPercent * Math.cos(angleRad)).toFixed(2);
@@ -1872,11 +2036,12 @@
  const isMainHost = seatId === 'T1-01';
  html += `
  <div
+ data-seat-id="${seatId}"
  style="left: ${leftPct}%; top: ${topPct}%;"
- title="${formatSeatDisplay(seatId)} ${fixedInfo.name}（${fixedInfo.title}・固定席位）"
+ title="${escapeHTML(seatId)} ${escapeHTML(fixedInfo.name)}（${escapeHTML(fixedInfo.title)}・固定席位）"
  class="seat-node seat-fixed absolute -translate-x-1/2 -translate-y-1/2 w-[54px] h-[54px] sm:w-[58px] sm:h-[58px] rounded-full ${isMainHost ? 'bg-gradient-to-br from-[#C8A86B] to-[#9F7B38] text-white border-2 border-[#FFF8E6] shadow-gold' : 'bg-[#55677A] text-white border-2 border-[#C8A86B] shadow-md'} flex flex-col items-center justify-center text-center p-0.5 z-10"
  >
- <span class="text-[8px] font-bold opacity-85 leading-none">${seatNumStr}號</span>
+ <span class="text-[8px] font-bold opacity-85 leading-none">${seatId}</span>
  <span class="text-[11px] sm:text-xs font-extrabold leading-tight mt-0.5 truncate max-w-[50px]">${escapeHTML(fixedInfo.name)}</span>
  <span class="text-[8px] px-1 rounded-full bg-black/20 leading-tight mt-0.5 truncate max-w-[48px]">${escapeHTML(fixedInfo.title)}</span>
  </div>
@@ -1885,18 +2050,13 @@
  html += `
  <div
  draggable="true"
- ondragstart="handleGuestDragStart(event, '${escapeHTML(assignedGuest.id)}')"
- ondragend="handleGuestDragEnd(event)"
- ondragover="handleSeatDragOver(event)"
- ondragleave="handleSeatDragLeave(event)"
- ondrop="handleSeatDrop(event, '${seatId}')"
- onclick="handleSeatClick('${seatId}')"
- ondblclick="unassignGuestSeat('${escapeHTML(assignedGuest.id)}')"
- title="${formatSeatDisplay(seatId)}：${assignedGuest.name}（${assignedGuest.title}）｜可拖曳或點擊互換，雙擊取消"
+ data-seat-id="${seatId}"
+ data-guest-id="${escapeHTML(assignedGuest.id)}"
+ title="${escapeHTML(seatId)}：${escapeHTML(assignedGuest.name)}（${escapeHTML(assignedGuest.title)}）｜可拖曳或點擊互換，雙擊取消"
  style="left: ${leftPct}%; top: ${topPct}%;"
- class="seat-node absolute -translate-x-1/2 -translate-y-1/2 w-[50px] h-[50px] sm:w-[54px] sm:h-[54px] rounded-full ${isSelectedOccupant ? 'bg-[#FBF8F1] border-2 border-[#C8A86B] ring-4 ring-[#C8A86B]/30 text-[#2E3A46]' : 'bg-gradient-to-br from-[#EEF2F6] to-white border-2 border-[#6E8195] text-[#2E3A46]'} shadow-md flex flex-col items-center justify-center text-center p-0.5 cursor-grab active:cursor-grabbing z-10"
+ class="seat-node seat-occupied absolute -translate-x-1/2 -translate-y-1/2 w-[50px] h-[50px] sm:w-[54px] sm:h-[54px] rounded-full ${isSelectedOccupant ? 'bg-[#FBF8F1] border-2 border-[#C8A86B] ring-4 ring-[#C8A86B]/30 text-[#2E3A46]' : 'bg-gradient-to-br from-[#EEF2F6] to-white border-2 border-[#6E8195] text-[#2E3A46]'} shadow-md flex flex-col items-center justify-center text-center p-0.5 cursor-grab active:cursor-grabbing z-10"
  >
- <span class="text-[8px] font-bold text-[#6E8195] leading-none">${seatNumStr}號</span>
+ <span class="text-[8px] font-bold text-[#6E8195] leading-none">${seatId}</span>
  <span class="text-[10px] sm:text-[11px] font-extrabold leading-tight mt-0.5 truncate max-w-[46px]">${escapeHTML(assignedGuest.name)}</span>
  <span class="text-[8px] text-[#55677A] truncate max-w-[44px] leading-tight">${escapeHTML(assignedGuest.title)}</span>
  </div>
@@ -1904,15 +2064,12 @@
  } else {
  html += `
  <div
- ondragover="handleSeatDragOver(event)"
- ondragleave="handleSeatDragLeave(event)"
- ondrop="handleSeatDrop(event, '${seatId}')"
- onclick="handleSeatClick('${seatId}')"
- title="${formatSeatDisplay(seatId)} 空位（可拖曳名牌或點擊入座）"
+ data-seat-id="${seatId}"
+ title="${seatId} 空位（可拖曳名牌或點擊入座）"
  style="left: ${leftPct}%; top: ${topPct}%;"
- class="seat-node absolute -translate-x-1/2 -translate-y-1/2 w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-full bg-white/95 hover:bg-[#FBF8F1] border-2 border-dashed border-[#CBD5E1] hover:border-[#C8A86B] text-[#8A99A8] flex flex-col items-center justify-center text-center p-0.5 cursor-pointer"
+ class="seat-node seat-empty absolute -translate-x-1/2 -translate-y-1/2 w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-full bg-white/95 hover:bg-[#FBF8F1] border-2 border-dashed border-[#CBD5E1] hover:border-[#C8A86B] text-[#8A99A8] flex flex-col items-center justify-center text-center p-0.5 cursor-pointer"
  >
- <span class="text-[9px] font-extrabold text-[#6E8195]">${seatNumStr}號</span>
+ <span class="text-[9px] font-extrabold text-[#6E8195]">${seatId}</span>
  <span class="text-[9px] leading-tight mt-0.5">空位</span>
  </div>
  `;
@@ -1920,6 +2077,98 @@
  }
 
  return html;
+ }
+
+ function initSeatingEventDelegation() {
+ if (seatingEventsBound) return;
+ seatingEventsBound = true;
+
+ const guestListEl = document.getElementById('seatingGuestList');
+ guestListEl?.addEventListener('click', e => {
+ const unassignBtn = e.target.closest('.unassign-seat-btn');
+ if (unassignBtn) {
+ e.stopPropagation();
+ const guestId = unassignBtn.dataset.unassignGuestId;
+ if (guestId) unassignGuestSeat(guestId);
+ return;
+ }
+ const chip = e.target.closest('.guest-chip');
+ if (chip?.dataset.guestId) {
+ selectGuestForClickAssign(chip.dataset.guestId);
+ }
+ });
+
+ guestListEl?.addEventListener('dragstart', e => {
+ const chip = e.target.closest('.guest-chip');
+ if (!chip?.dataset.guestId) return;
+ draggedGuestId = chip.dataset.guestId;
+ e.dataTransfer.effectAllowed = 'move';
+ e.dataTransfer.setData('text/plain', draggedGuestId);
+ chip.classList.add('guest-chip-dragging');
+ });
+
+ guestListEl?.addEventListener('dragend', e => {
+ const chip = e.target.closest('.guest-chip');
+ chip?.classList.remove('guest-chip-dragging');
+ draggedGuestId = null;
+ document.querySelectorAll('.seat-drop-hover').forEach(el => el.classList.remove('seat-drop-hover'));
+ });
+
+ [1, 2].forEach(tableNum => {
+ const layer = document.getElementById(`table${tableNum}SeatsLayer`);
+ if (!layer) return;
+
+ layer.addEventListener('click', e => {
+ const node = e.target.closest('.seat-node');
+ if (!node || node.classList.contains('seat-fixed')) return;
+ const seatId = node.dataset.seatId;
+ if (seatId) handleSeatClick(seatId);
+ });
+
+ layer.addEventListener('dblclick', e => {
+ const node = e.target.closest('.seat-node.seat-occupied');
+ if (!node?.dataset.guestId) return;
+ unassignGuestSeat(node.dataset.guestId);
+ });
+
+ layer.addEventListener('dragstart', e => {
+ const node = e.target.closest('.seat-node.seat-occupied');
+ if (!node?.dataset.guestId) return;
+ draggedGuestId = node.dataset.guestId;
+ e.dataTransfer.effectAllowed = 'move';
+ e.dataTransfer.setData('text/plain', draggedGuestId);
+ node.classList.add('guest-chip-dragging');
+ });
+
+ layer.addEventListener('dragend', e => {
+ const node = e.target.closest('.seat-node');
+ node?.classList.remove('guest-chip-dragging');
+ draggedGuestId = null;
+ document.querySelectorAll('.seat-drop-hover').forEach(el => el.classList.remove('seat-drop-hover'));
+ });
+
+ layer.addEventListener('dragover', e => {
+ const node = e.target.closest('.seat-node:not(.seat-fixed)');
+ if (!node) return;
+ e.preventDefault();
+ e.dataTransfer.dropEffect = 'move';
+ node.classList.add('seat-drop-hover');
+ });
+
+ layer.addEventListener('dragleave', e => {
+ const node = e.target.closest('.seat-node:not(.seat-fixed)');
+ node?.classList.remove('seat-drop-hover');
+ });
+
+ layer.addEventListener('drop', e => {
+ const node = e.target.closest('.seat-node:not(.seat-fixed)');
+ if (!node?.dataset.seatId) return;
+ e.preventDefault();
+ node.classList.remove('seat-drop-hover');
+ const guestId = draggedGuestId || e.dataTransfer.getData('text/plain');
+ assignGuestToSeat(guestId, node.dataset.seatId);
+ });
+ });
  }
 
  function renderRoundTables() {
@@ -1947,31 +2196,9 @@
  }
 
  function renderSeatingWorkspace() {
+ initSeatingEventDelegation();
  renderGuestList();
  renderRoundTables();
- }
-
- function handleGuestDragStart(e, guestId) {
- draggedGuestId = guestId;
- e.dataTransfer.effectAllowed = 'move';
- e.dataTransfer.setData('text/plain', guestId);
- e.currentTarget?.classList.add('guest-chip-dragging');
- }
-
- function handleGuestDragEnd(e) {
- draggedGuestId = null;
- e.currentTarget?.classList.remove('guest-chip-dragging');
- document.querySelectorAll('.seat-drop-hover').forEach(el => el.classList.remove('seat-drop-hover'));
- }
-
- function handleSeatDragOver(e) {
- e.preventDefault();
- e.dataTransfer.dropEffect = 'move';
- e.currentTarget?.classList.add('seat-drop-hover');
- }
-
- function handleSeatDragLeave(e) {
- e.currentTarget?.classList.remove('seat-drop-hover');
  }
 
  function assignGuestToSeat(guestId, targetSeatId) {
@@ -1996,14 +2223,7 @@
  selectedSeatGuestId = null;
  persistSeatingMap();
  renderSeatingWorkspace();
- showToast(`已將「${movingGuest.name}」安排至 ${formatSeatDisplay(targetSeatId)}`);
- }
-
- function handleSeatDrop(e, targetSeatId) {
- e.preventDefault();
- e.currentTarget?.classList.remove('seat-drop-hover');
- const guestId = draggedGuestId || e.dataTransfer.getData('text/plain');
- assignGuestToSeat(guestId, targetSeatId);
+ showToast(`已將「${movingGuest.name}」安排至 ${targetSeatId}`);
  }
 
  function handleSeatClick(targetSeatId) {
@@ -2016,21 +2236,21 @@
  if (occupant) {
  selectedSeatGuestId = occupant.id;
  renderSeatingWorkspace();
- showToast(`已選取「${occupant.name}（${formatSeatDisplay(targetSeatId)}）」，請點擊任一空位或欲互換的座位`);
+ showToast(`已選取「${occupant.name}（${targetSeatId}）」，請點擊任一空位或欲互換的座位`);
  } else {
- showToast(`請先點擊上方名牌或拖曳賓客至 ${formatSeatDisplay(targetSeatId)} 入座`);
+ showToast(`請先點擊上方名牌或拖曳賓客至 ${targetSeatId} 入座`);
  }
  }
 
  function unassignGuestSeat(guestId) {
  const guest = seatingGuests.find(g => g.id === guestId);
  if (!guest || !guest.seatId) return;
- const oldLabel = formatSeatDisplay(guest.seatId);
+ const oldSeat = guest.seatId;
  guest.seatId = '';
  if (selectedSeatGuestId === guestId) selectedSeatGuestId = null;
  persistSeatingMap();
  renderSeatingWorkspace();
- showToast(`已取消「${guest.name}」的 ${oldLabel} 座位`);
+ showToast(`已取消「${guest.name}」的 ${oldSeat} 座位`);
  }
 
  function handlePoolDragOver(e) {
@@ -2052,9 +2272,9 @@
  async function reloadSeatingFromSheet() {
  const icon = document.getElementById('seatingRefreshIcon');
  icon?.classList.add('animate-spin');
- await loadFromGoogleSheet();
+ const synced = await loadFromGoogleSheet();
  syncGuestsFromWishesAndRenderSeating();
- showToast('已從試算表重新載入最新賓客名單！');
+ showToast(synced ? '已從試算表重新載入最新賓客名單！' : '已重新整理本地賓客名單');
  setTimeout(() => icon?.classList.remove('animate-spin'), 500);
  }
 
@@ -2063,46 +2283,35 @@
  const statusEl = document.getElementById('seatingSyncStatus');
  if (btn) btn.disabled = true;
 
- // 儲存時自動拆分為【桌號】與【座位號】
  const rows = [
- { name: 'Howie', title: 'Baby', tableNo: '第一桌', seatNo: '01' },
- { name: 'Ray', title: 'Daddy', tableNo: '第一桌', seatNo: '02' },
- { name: 'Joyce', title: 'Mommy', tableNo: '第一桌', seatNo: '11' },
- ...seatingGuests.map(g => {
- const { tableNo, seatNo } = splitSeatId(g.seatId);
- return {
+ { name: 'Howie', title: 'Baby', seatId: 'T1-01' },
+ { name: 'Ray', title: 'Daddy', seatId: 'T1-02' },
+ { name: 'Joyce', title: 'Mommy', seatId: 'T1-11' },
+ ...seatingGuests.map(g => ({
  name: g.name,
  title: g.title,
- tableNo: tableNo,
- seatNo: seatNo
- };
- })
+ seatId: g.seatId || ''
+ }))
  ];
 
  persistSeatingMap();
 
- try {
- if (GAS_WEBAPP_URL.startsWith('https://script.google.com/')) {
- await fetch(GAS_WEBAPP_URL, {
- method: 'POST',
- mode: 'no-cors',
- headers: { 'Content-Type': 'text/plain;charset=utf-8' },
- body: JSON.stringify({
+ const result = await postToGoogleSheet({
  action: 'saveSeating',
  sheetName: '桌位管理',
  records: rows
- })
  });
- }
+
  const timeLabel = formatBrowserTime(new Date());
- if (statusEl) statusEl.textContent = `已同步至工作表（${timeLabel}）`;
- showToast('已成功同步至試算表！');
- } catch (err) {
- console.warn('同步桌位管理失敗：', err);
+ if (result.ok) {
+ if (statusEl) statusEl.textContent = `已送出同步至「桌位管理」工作表（${timeLabel}）`;
+ showToast('已儲存並送出同步至試算表「桌位管理」工作表！');
+ } else {
+ if (statusEl) statusEl.textContent = `已暫存於本機（${timeLabel}）`;
  showToast('已暫存於本機，請檢查網路或 GAS 權限');
- } finally {
- if (btn) btn.disabled = false;
  }
+
+ if (btn) btn.disabled = false;
  }
 
  // 送出表單與 PNG 紀念卡
@@ -2465,6 +2674,7 @@
  switchTrafficTab('transit');
  switchTransitSub('tra');
  initFloorplanInteractions();
+ initSeatingEventDelegation();
  loadAppState();
  renderItemsGrid();
  updateSelectedBadgesUI();
