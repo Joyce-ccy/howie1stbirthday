@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Howie 週歲抓週派對｜2027.02.21 台北六福萬怡酒店</title>
+  <title>Howie 抓週派對｜2027.02.21 台北六福萬怡酒店</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -151,20 +151,20 @@
 
     /* 桌位管理拖曳與座位樣式 */
     .seat-node {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
-}
-.seat-node:hover:not(.seat-fixed) {
-  transform: translate(-50%, -50%) scale(1.07);
-  z-index: 20;
-}
-.seat-drop-hover {
-  transform: translate(-50%, -50%) scale(1.14) !important;
-  border-color: #C8A86B !important;
-  box-shadow: 0 0 0 4px rgba(200, 168, 107, 0.35) !important;
-  z-index: 25 !important;
-}
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .seat-node:hover:not(.seat-fixed) {
+      transform: translate(-50%, -50%) scale(1.07);
+      z-index: 20;
+    }
+    .seat-drop-hover {
+      transform: translate(-50%, -50%) scale(1.14) !important;
+      border-color: #C8A86B !important;
+      box-shadow: 0 0 0 4px rgba(200, 168, 107, 0.35) !important;
+      z-index: 25 !important;
+    }
     .guest-chip-dragging {
       opacity: 0.45;
       transform: scale(0.96);
@@ -196,7 +196,7 @@
         <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs tracking-wider text-[#FBF8F1] mb-2">
           ✦ FIRST BIRTHDAY INVITATION ✦
         </span>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-wide text-white">Howie 週歲抓週派對</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-wide text-white">Howie 抓週派對</h2>
         <p class="text-xs sm:text-sm tracking-widest text-[#E5ECF3] mt-1.5 font-bold">Howie 1st birthday.</p>
         <div class="absolute -bottom-5 left-0 right-0 h-10 bg-[#FBF8F1]" style="clip-path: polygon(0 45%, 50% 100%, 100% 45%, 100% 100%, 0% 100%);"></div>
       </div>
@@ -211,7 +211,7 @@
           id="openEnvelopeBtn"
           type="button"
           onclick="openEnvelope()"
-          aria-label="開啟 Howie 週歲抓週邀請函"
+          aria-label="開啟 Howie 抓週邀請函"
           class="wax-seal-btn group relative w-28 h-28 rounded-full border-4 border-[#F6E6C2] flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
         >
           <span class="w-[86px] h-[86px] rounded-full border-[1.5px] border-[#FFF8DC]/60 flex flex-col items-center justify-center">
@@ -232,10 +232,20 @@
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-[#EAE1D0]/80 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <a href="#event-info" onclick="navigateToInfoSection('event-info'); return false;" class="flex items-center gap-2 text-[#2E3A46] font-bold text-base sm:text-lg">
-        <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shadow-sm">★</span>
-        <span>Howie 1st Birthday Party</span>
-      </a>
+      <div class="flex items-center gap-2 text-[#2E3A46] font-bold text-base sm:text-lg">
+        <button
+            id="adminToggleStarBtn"
+            type="button"
+            onclick="toggleAdminMode(event)"
+            title="切換管理員模式"
+            aria-label="切換管理員模式"
+            class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shadow-sm cursor-pointer transition hover:scale-105 active:scale-95"
+        >★</button>
+        <a href="#event-info" onclick="navigateToInfoSection('event-info'); return false;" class="hover:text-[#6E8195] transition">
+            Howie 1st Birthday Party
+        </a>
+        <span id="adminModeBadge" class="hidden px-2 py-0.5 rounded-full bg-[#FDF2F2] border border-[#F3C6C6] text-[#C53030] text-[11px] font-extrabold">管理員模式</span>
+        </div>
 
       <nav class="flex flex-wrap items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-semibold">
         <button id="navBtn-event-info" type="button" onclick="navigateToInfoSection('event-info')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#6E8195] text-white shadow-sm transition cursor-pointer">活動資訊</button>
@@ -266,7 +276,7 @@
               <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 週歲抓週活動</h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
 
             <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
               親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
@@ -514,7 +524,7 @@
               <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 週歲抓週活動</h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
 
             <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
               親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
@@ -631,7 +641,7 @@
               <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 週歲抓週活動</h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
 
             <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
               親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
@@ -705,7 +715,7 @@
               <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 週歲抓週活動</h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
 
             <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
               親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
@@ -729,7 +739,6 @@
                   ✦ SEATING ARRANGEMENT ✦
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">宴會桌位管理</h2>
-                
               </div>
 
               <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2">
@@ -753,7 +762,8 @@
                 <span>總賓客數：<strong id="seatStatTotal" class="text-[#2E3A46]">0</strong> 人</span>
                 <span>已排座位：<strong id="seatStatSeated" class="text-[#9F7B38]">3</strong> / 22 席</span>
                 <span>未排座位：<strong id="seatStatUnseated" class="text-[#6E8195]">0</strong> 人</span>
-              </div>              
+              </div>
+              <span id="seatingSyncStatus" class="text-xs text-[#8A7D68]"></span>
             </div>
 
             <div id="guestPoolDropzone" ondragover="handlePoolDragOver(event)" ondragleave="handlePoolDragLeave(event)" ondrop="handlePoolDrop(event)" class="rounded-2xl bg-[#FBF8F1] border-2 border-[#EAE1D0] p-4 sm:p-6 space-y-4 transition">
@@ -791,7 +801,7 @@
             <div class="rounded-2xl bg-[#FBF8F1] border-2 border-[#EAE1D0] p-4 sm:p-6 space-y-6">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
                 <div>
-                  <h2 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">現場桌位配置（上方舞台・下方左右各一圓桌）</h2>                  
+                  <h2 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">現場桌位配置（上方舞台・下方左右各一圓桌）</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
                   <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#C8A86B]/20 text-[#8A6623] border border-[#C8A86B]/50">● 固定主桌席</span>
@@ -816,12 +826,12 @@
                     <span class="px-2.5 py-1 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] text-xs font-extrabold">
                       第一桌（主桌・11 席）
                     </span>
-                    <span id="table1CountBadge" class="px-2.5 py-1 rounded-full bg-[#FBF8F1] text-xs font-bold text-[#9F7B38]">已坐 3 / 11 人</span>
+                    <span id="table1CountBadge" class="text-xs font-bold text-[#6E8195]">已坐 3 / 11 人</span>
                   </div>
 
                   <div id="roundTable1" class="relative w-[300px] h-[300px] sm:w-[330px] sm:h-[330px] my-1.5 select-none">
                     <div class="absolute inset-[74px] rounded-full bg-gradient-to-br from-[#FBF8F1] to-[#F3E9D2] border-4 border-[#C8A86B] shadow-inner flex flex-col items-center justify-center text-center p-2">
-                      <span class="text-sm sm:text-base font-extrabold text-[#9F7B38] mt-0.5">第一桌</span>
+                      <span class="text-sm sm:text-base font-extrabold text-[#2E3A46] mt-0.5">第一桌</span>
                       <span class="text-[10px] text-[#7A5C24] mt-0.5 leading-tight">共 11 席</span>
                     </div>
                     <div id="table1SeatsLayer" class="absolute inset-0"></div>
@@ -833,7 +843,7 @@
                     <span class="px-2.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#4E6378] text-xs font-extrabold">
                       第二桌（親友桌・11 席）
                     </span>
-                    <span id="table2CountBadge" class="px-2.5 py-1 rounded-full bg-[#EEF2F6] text-xs font-bold text-[#6E8195]">已坐 0 / 11 人</span>
+                    <span id="table2CountBadge" class="text-xs font-bold text-[#6E8195]">已坐 0 / 11 人</span>
                   </div>
 
                   <div id="roundTable2" class="relative w-[300px] h-[300px] sm:w-[330px] sm:h-[330px] my-1.5 select-none">
@@ -846,13 +856,13 @@
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
     </div>
 
   </main>
+
   <footer class="text-center text-xs sm:text-sm text-[#6E8195] pt-2 pb-6 space-y-1">
     <p class="font-bold text-[#55677A]">✦ Howie's 1st Birthday Celebration ✦</p>
     <p>2027.02.21 (SUN) ・ 台北六福萬怡酒店 ・ Howie ・ Ray ・ Joyce 敬邀</p>
@@ -925,6 +935,47 @@
     </div>
   </div>
 
+  <!-- 管理員刪除密碼驗證 Modal -->
+  <div id="adminDeleteModal" class="fixed inset-0 z-50 hidden bg-[#2E3A46]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative w-full max-w-sm rounded-3xl bg-white border-2 border-[#F3C6C6] shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-[#B91C1C] to-[#DC2626] px-5 py-4 text-white flex items-center justify-between">
+        <span class="font-extrabold text-sm sm:text-base">管理員刪除驗證</span>
+        <button type="button" onclick="closeAdminDeleteModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">✕</button>
+      </div>
+
+      <form id="adminDeleteForm" onsubmit="handleAdminPasswordSubmit(event)" class="p-5 space-y-4">
+        <div class="rounded-2xl bg-[#FDF2F2] border border-[#F3C6C6] p-3 text-xs text-[#7F1D1D] space-y-1">
+          <div class="font-extrabold">即將刪除的祝福紀錄：</div>
+          <div id="adminDeleteTargetSummary" class="font-semibold text-[#2E3A46]">—</div>
+        </div>
+
+        <div>
+          <label for="adminDeletePasswordInput" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
+            請輸入管理員密碼 <span class="text-[#C53030]">*</span>
+          </label>
+          <input
+            id="adminDeletePasswordInput"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="輸入管理員密碼..."
+            class="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#CFD7E0] focus:outline-none focus:border-[#DC2626] focus:ring-2 focus:ring-[#DC2626]/20 text-sm text-[#2E3A46]"
+          />
+          <p id="adminDeleteErrorText" class="hidden text-xs font-bold text-[#C53030] mt-1.5"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="closeAdminDeleteModal()" class="py-2.5 px-4 rounded-xl bg-[#F2F4F6] hover:bg-[#E5E7EB] text-[#55677A] font-bold text-sm cursor-pointer">
+            取消
+          </button>
+          <button type="submit" class="py-2.5 px-4 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-extrabold text-sm shadow-sm cursor-pointer">
+            驗證密碼
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast 提示框 -->
   <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
     <div id="toastMessage" class="px-5 py-2.5 rounded-full bg-[#2E3A46]/95 text-white text-sm font-bold shadow-xl border border-white/15 whitespace-nowrap">
@@ -933,6 +984,31 @@
   </div>
 
   <script>
+    const ADMIN_DELETE_PASSWORD = 'howie2027';
+    let isAdminMode = new URLSearchParams(window.location.search).get('admin') === '1';
+
+    function updateAdminModeUI() {
+    const badge = document.getElementById('adminModeBadge');
+    const starBtn = document.getElementById('adminToggleStarBtn');
+    if (badge) badge.classList.toggle('hidden', !isAdminMode);
+    if (starBtn) {
+        starBtn.classList.toggle('ring-2', isAdminMode);
+        starBtn.classList.toggle('ring-[#DC2626]', isAdminMode);
+        starBtn.classList.toggle('ring-offset-1', isAdminMode);
+    }
+    }
+
+    function toggleAdminMode(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    isAdminMode = !isAdminMode;
+    updateAdminModeUI();
+    renderWishesWall();
+    showToast(isAdminMode ? '已開啟管理員模式（親友祝福牆已顯示刪除按鈕）' : '已關閉管理員模式');
+    }
+
     const TRANSIT_DATA = {
       tra: {
         title: '台鐵南港站 (B2 層出發)',
@@ -1093,10 +1169,10 @@
     function downloadICS() {
       const ics = [
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Howie 1st Birthday//Party//ZH', 'CALSCALE:GREGORIAN',
-        'BEGIN:VEVENT', 'SUMMARY:Howie 週歲抓週活動（Howie・Ray・Joyce）',
+        'BEGIN:VEVENT', 'SUMMARY:Howie 抓週活動（Howie・Ray・Joyce）',
         'DTSTART:20270221T113000', 'DTEND:20270221T143000',
         'LOCATION:台北六福萬怡酒店 (11561臺北市南港區中南里忠孝東路七段359號)',
-        'DESCRIPTION:Howie 週歲抓週派對！11:30 可入場，12:00 抓週儀式準時開始。',
+        'DESCRIPTION:Howie 抓週派對！11:30 可入場，12:00 抓週儀式準時開始。',
         'END:VEVENT', 'END:VCALENDAR'
       ].join('\r\n');
 
@@ -1120,7 +1196,6 @@
       }
     }
 
-    // 交通分頁與路線
     function switchTrafficTab(tabKey) {
       ['transit', 'driving', 'floorplan'].forEach(key => {
         const btn = document.getElementById('tabBtn-' + key);
@@ -1285,6 +1360,8 @@
     let wishesList = [];
     let selectedItemIds = [];
     let lastSouvenirData = null;
+    let pendingDeleteIndex = null;
+    let sheetSyncTimer = null;
     const memoryStorage = {};
 
     const safeStorage = {
@@ -1337,12 +1414,12 @@
       return votersMap;
     }
 
-    function getComputedVotesMap(votersMap = buildItemVotersMap()) {
+    // 需求 6：直接讀取 votesState（最低為 0），避免刪除後被舊名單人數撐回原值
+    function getComputedVotesMap() {
       const result = {};
       PREDICTION_ITEMS.forEach(item => {
         const rawVotes = Number(votesState[item.id] || 0);
-        const votersCount = (votersMap[item.id] || []).length;
-        result[item.id] = Math.max(Number.isFinite(rawVotes) && rawVotes >= 0 ? rawVotes : 0, votersCount);
+        result[item.id] = Number.isFinite(rawVotes) && rawVotes > 0 ? Math.floor(rawVotes) : 0;
       });
       return result;
     }
@@ -1354,7 +1431,7 @@
         const parsedVotes = JSON.parse(safeStorage.getItem(STORAGE_VOTES_KEY) || '{}');
         PREDICTION_ITEMS.forEach(item => {
           const val = Number(parsedVotes[item.id]);
-          if (Number.isFinite(val) && val >= 0) votesState[item.id] = val;
+          if (Number.isFinite(val) && val >= 0) votesState[item.id] = Math.floor(val);
         });
 
         const parsedWishes = JSON.parse(safeStorage.getItem(STORAGE_WISHES_KEY) || '[]');
@@ -1419,7 +1496,7 @@
           const nextVotes = createZeroVotes();
           PREDICTION_ITEMS.forEach(item => {
             const count = Number(data.counts[item.name] ?? data.counts[item.id] ?? 0);
-            nextVotes[item.id] = Number.isFinite(count) && count >= 0 ? count : 0;
+            nextVotes[item.id] = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
           });
           votesState = nextVotes;
         }
@@ -1454,6 +1531,113 @@
         console.warn('讀取失敗：', err);
         return false;
       }
+    }
+
+    // 管理員刪除流程（需求 2、3、4、5、6）
+    function promptDeleteWish(index) {
+      if (!isAdminMode) return;
+      const target = wishesList[index];
+      if (!target) return;
+
+      pendingDeleteIndex = index;
+      const summaryEl = document.getElementById('adminDeleteTargetSummary');
+      const pwdInput = document.getElementById('adminDeletePasswordInput');
+      const errText = document.getElementById('adminDeleteErrorText');
+      const modal = document.getElementById('adminDeleteModal');
+
+      if (summaryEl) {
+        const itemsText = target.items?.length ? `（${target.items.join('、')}）` : '';
+        summaryEl.textContent = `${guestLabel(target)} ${itemsText}・${target.time}`;
+      }
+      if (pwdInput) pwdInput.value = '';
+      if (errText) {
+        errText.textContent = '';
+        errText.classList.add('hidden');
+      }
+      if (modal) {
+        modal.classList.remove('hidden');
+        setTimeout(() => pwdInput?.focus(), 50);
+      }
+    }
+
+    function closeAdminDeleteModal() {
+      pendingDeleteIndex = null;
+      document.getElementById('adminDeleteModal')?.classList.add('hidden');
+    }
+
+    function handleAdminPasswordSubmit(e) {
+      e.preventDefault();
+      if (!isAdminMode || pendingDeleteIndex === null || !wishesList[pendingDeleteIndex]) {
+        closeAdminDeleteModal();
+        return;
+      }
+
+      const pwdInput = document.getElementById('adminDeletePasswordInput');
+      const errText = document.getElementById('adminDeleteErrorText');
+      const enteredPwd = String(pwdInput?.value || '');
+
+      if (enteredPwd !== ADMIN_DELETE_PASSWORD) {
+        if (errText) {
+          errText.textContent = '管理員密碼錯誤，請重新輸入。';
+          errText.classList.remove('hidden');
+        }
+        pwdInput?.focus();
+        return;
+      }
+
+      const targetIndex = pendingDeleteIndex;
+      const targetRecord = { ...wishesList[targetIndex], items: [...(wishesList[targetIndex].items || [])] };
+      closeAdminDeleteModal();
+
+      const confirmed = window.confirm(
+        `再次確認要刪除「${guestLabel(targetRecord)}」的抓週預測與祝福嗎？\n刪除後將立即扣減對應道具票數並同步至試算表。`
+      );
+      if (!confirmed) {
+        showToast('已取消刪除操作');
+        return;
+      }
+
+      executeDeleteWishRecord(targetIndex, targetRecord, enteredPwd);
+    }
+
+    async function executeDeleteWishRecord(index, recordSnapshot, adminPassword) {
+      // 1. 先扣減該筆紀錄所選道具在 votesState 中的票數（最低為 0）
+      (recordSnapshot.items || []).forEach(chosen => {
+        const matchedItem = PREDICTION_ITEMS.find(it => it.name === chosen || it.id === chosen);
+        if (matchedItem) {
+          const current = Number(votesState[matchedItem.id] || 0);
+          votesState[matchedItem.id] = Math.max(0, (Number.isFinite(current) ? current : 0) - 1);
+        }
+      });
+
+      // 2. 移除 wishesList[index] 並儲存狀態
+      if (index >= 0 && index < wishesList.length) {
+        wishesList.splice(index, 1);
+      }
+      saveAppState();
+
+      // 3. 立即重新渲染道具票數、榜單、祝福牆與桌位名單
+      renderItemsGrid();
+      renderLeaderboard();
+      renderWishesWall();
+      syncGuestsFromWishesAndRenderSeating();
+      showToast(`已刪除「${guestLabel(recordSnapshot)}」並扣減對應道具票數`);
+
+      // 4. 傳送刪除請求至 GAS_WEBAPP_URL，並在 1.2 秒後與試算表對齊
+      await postToGoogleSheet({
+        action: 'deletePrediction',
+        adminPassword,
+        name: recordSnapshot.name,
+        title: recordSnapshot.title,
+        items: recordSnapshot.items,
+        wish: recordSnapshot.wish,
+        time: recordSnapshot.time
+      });
+
+      clearTimeout(sheetSyncTimer);
+      sheetSyncTimer = setTimeout(async () => {
+        await loadFromGoogleSheet();
+      }, 1200);
     }
 
     function renderItemsGrid() {
@@ -1532,7 +1716,7 @@
       if (!grid) return;
 
       const votersMap = buildItemVotersMap();
-      const computedVotes = getComputedVotesMap(votersMap);
+      const computedVotes = getComputedVotesMap();
 
       const rankedItems = PREDICTION_ITEMS
         .map((item, origIdx) => {
@@ -1619,7 +1803,7 @@
         return;
       }
 
-      container.innerHTML = wishesList.map(entry => {
+      container.innerHTML = wishesList.map((entry, idx) => {
         const displayName = String(entry.name || '').trim() || '匿名親友';
         const avatarChar = Array.from(displayName)[0] || '★';
         const displayTime = formatBrowserTime(entry.time);
@@ -1629,8 +1813,19 @@
           </span>
         `).join('');
 
+        const adminDeleteBtnHTML = isAdminMode ? `
+          <button
+            type="button"
+            onclick="promptDeleteWish(${idx})"
+            title="刪除此則預測與祝福"
+            class="px-2.5 py-1 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-[11px] font-extrabold shadow-sm transition cursor-pointer shrink-0"
+          >
+            刪除
+          </button>
+        ` : '';
+
         return `
-          <article class="rounded-2xl bg-[#F8FAFC] hover:bg-white border border-[#E2E8F0] hover:border-[#C8A86B]/70 p-4 sm:p-5 flex flex-col justify-between gap-3 transition shadow-sm">
+          <article class="relative rounded-2xl bg-[#F8FAFC] hover:bg-white border border-[#E2E8F0] hover:border-[#C8A86B]/70 p-4 sm:p-5 flex flex-col justify-between gap-3 transition shadow-sm">
             <div class="space-y-2.5">
               <div class="flex items-start justify-between gap-2 border-b border-[#E6ECF2] pb-2.5">
                 <div class="flex items-start gap-2.5 min-w-0">
@@ -1648,7 +1843,11 @@
                     ` : ''}
                   </div>
                 </div>
-                <span class="text-[11px] text-[#8A99A8] shrink-0 pt-0.5">${escapeHTML(displayTime)}</span>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-[11px] text-[#8A99A8] pt-0.5">${escapeHTML(displayTime)}</span>
+                  ${adminDeleteBtnHTML}
+                </div>
               </div>
 
               ${itemsTags ? `<div class="flex flex-wrap gap-1.5">${itemsTags}</div>` : ''}
@@ -1674,9 +1873,7 @@
       setTimeout(() => icon?.classList.remove('animate-spin'), 500);
     }
 
-    // ==========================================
-    // 桌位管理模組（需求 1～5 完整實作）
-    // ==========================================
+    // 桌位管理模組
     const FIXED_SEATS = {
       'T1-2': { name: 'Howie', title: 'Baby', fixed: true },
       'T1-3': { name: 'Ray', title: 'Daddy', fixed: true },
@@ -1723,7 +1920,7 @@
       const tableLabel = m[1] === '1' ? '第一桌' : '第二桌';
       return `${tableLabel} #${m[2]}`;
     }
-
+    
     // 需求 4：拆分為「桌號」與「座位」（例：T1-1 -> { tableName: '第一桌', seatLabel: '#1' }）
     function splitSeatIdToColumns(seatId) {
       const norm = normalizeSeatId(seatId);
@@ -1831,15 +2028,19 @@
     function updateSelectionBannerUI() {
       const banner = document.getElementById('selectionBanner');
       const bannerText = document.getElementById('selectionBannerText');
-      if (!banner || !bannerText) return;
+      const cancelBtn = document.getElementById('cancelSelectionBtn');
+      if (!banner || !bannerText || !cancelBtn) return;
 
       const selectedGuest = seatingGuests.find(g => g.id === selectedSeatGuestId);
       if (selectedGuest) {
-        bannerText.textContent = `已選取「${selectedGuest.name}」，請點擊下方圓桌任一空位或欲互換的座位`;
+        const seatText = selectedGuest.seatId ? `（目前於 ${formatSeatDisplay(selectedGuest.seatId)}）` : '（待入座）';
+        bannerText.innerHTML = `已選取「<span class="text-[#F6E2A6] underline">${escapeHTML(selectedGuest.name)}</span>」${escapeHTML(seatText)}，請點擊下方圓桌任一空位或欲互換的座位`;
         banner.classList.remove('hidden');
+        cancelBtn.classList.remove('hidden');        
       } else {
         bannerText.textContent = '';
         banner.classList.add('hidden');
+        cancelBtn.classList.add('hidden');
       }
     }
 
@@ -1886,27 +2087,25 @@
       }
 
       container.innerHTML = filtered.map(g => {
-          const isSelected = selectedSeatGuestId === g.id;
-          const seatLabel = formatSeatDisplay(g.seatId);
-          return `
-            <div
-              draggable="true"
-              data-guest-id="${escapeHTML(g.id)}"
-              class="guest-chip group rounded-full bg-white hover:bg-[#FBF8F1] border-2 ${isSelected ? 'border-[#6E8195] bg-[#FBF8F1]' 
-              : 'border-[#E6DEC8]'} px-3.5 py-1.5 inline-flex items-center gap-2 cursor-grab active:cursor-grabbing shadow-sm transition"
-            >
-              <span class="text-sm font-extrabold text-[#2E3A46]">${escapeHTML(g.name)}</span>
-              ${seatLabel
-                ? `<span class="px-2.5 py-0.5 rounded-full bg-[#EEF2F6] text-[#55677A] text-xs font-bold">${escapeHTML(seatLabel)}</span>
-                  <button type="button" data-unassign-guest-id="${escapeHTML(g.id)}" 
-                  title="移回待入座名單" class="unassign-seat-btn text-[#94A3B8] hover:text-[#C53030] 
-                  text-xs font-bold flex items-center justify-center transition cursor-pointer">x</button>`
-                : `<span class="px-2.5 py-0.5 rounded-full bg-[#EEF2F6] text-[#6E8195] text-xs font-bold">待入座</span>`
-              }
-            </div>
-          `;
-        }).join('');
-      }
+        const isSelected = selectedSeatGuestId === g.id;
+        const seatLabel = formatSeatDisplay(g.seatId);
+        return `
+          <div
+            draggable="true"
+            data-guest-id="${escapeHTML(g.id)}"
+            class="guest-chip group rounded-full bg-white hover:bg-[#FBF8F1] border ${isSelected ? 'border-[#C8A86B] ring-2 ring-[#C8A86B]/35 bg-[#FBF8F1]' : 'border-[#DCE2E8]'} px-3.5 py-2 inline-flex items-center gap-2 cursor-grab active:cursor-grabbing shadow-sm transition"
+          >
+            <span class="text-sm font-extrabold text-[#2E3A46]">${escapeHTML(g.name)}</span>
+            ${g.title ? `<span class="text-[11px] text-[#6E8195]">(${escapeHTML(g.title)})</span>` : ''}
+            ${seatLabel
+              ? `<span class="px-2 py-0.5 rounded-full bg-[#EEF2F6] border border-[#CBD5E1] text-[#4E6378] text-[11px] font-extrabold">${escapeHTML(seatLabel)}</span>
+                 <button type="button" data-unassign-guest-id="${escapeHTML(g.id)}" title="移回待入座名單" class="unassign-seat-btn w-4 h-4 rounded-full bg-[#FDF2F2] hover:bg-[#C53030] text-[#C53030] hover:text-white text-[10px] font-bold flex items-center justify-center transition cursor-pointer">✕</button>`
+              : `<span class="px-2 py-0.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-[11px] font-bold">待入座</span>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
 
     // 需求 1（11點鐘方向 #1 起）、需求 2（#1, #2）、需求 5（桌位右上角【X】按鈕）
     function buildRoundTableSeatsHTML(tableNum) {
@@ -1935,9 +2134,7 @@
               data-seat-id="${seatId}"
               style="left: ${leftPct}%; top: ${topPct}%;"
               title="${escapeHTML(fullSeatLabel)} ${escapeHTML(fixedInfo.name)}（${escapeHTML(fixedInfo.title)}・固定席位）"
-              class="seat-node seat-fixed absolute -translate-x-1/2 -translate-y-1/2 w-[54px] h-[54px] sm:w-[58px] sm:h-[58px] 
-              rounded-full ${isMainHost ? 'bg-gradient-to-br from-[#C8A86B] to-[#9F7B38] text-white border-2 border-[#FFF8E6] shadow-gold' 
-              : 'bg-[#55677A] text-white border-2 border-[#C8A86B] shadow-md'} flex flex-col items-center justify-center text-center p-0.5 z-10"
+              class="seat-node seat-fixed absolute -translate-x-1/2 -translate-y-1/2 w-[54px] h-[54px] sm:w-[58px] sm:h-[58px] rounded-full ${isMainHost ? 'bg-gradient-to-br from-[#C8A86B] to-[#9F7B38] text-white border-2 border-[#FFF8E6] shadow-gold' : 'bg-[#55677A] text-white border-2 border-[#C8A86B] shadow-md'} flex flex-col items-center justify-center text-center p-0.5 z-10"
             >
               <span class="text-[9px] font-extrabold opacity-95 leading-none">${shortSeatNum}</span>
               <span class="text-[11px] sm:text-xs font-extrabold leading-tight mt-0.5 truncate max-w-[50px]">${escapeHTML(fixedInfo.name)}</span>
@@ -1945,38 +2142,33 @@
             </div>
           `;
         } else if (assignedGuest) {
-  html += `
-    <div
-      draggable="true"
-      data-seat-id="${seatId}"
-      data-guest-id="${escapeHTML(assignedGuest.id)}"
-      title="${escapeHTML(fullSeatLabel)}：${escapeHTML(assignedGuest.name)}（${escapeHTML(assignedGuest.title)}）${isSelectedOccupant ? '（已選取）' : ''}"
-      style="left: ${leftPct}%; top: ${topPct}%;"
-      class="seat-node seat-occupied absolute -translate-x-1/2 -translate-y-1/2 w-[52px] h-[52px] sm:w-[56px] sm:h-[56px] rounded-full 
-      ${isSelectedOccupant ? 'bg-[#FBF8F1] border-2 border-[#C8A86B] ring-4 ring-[#C8A86B]/30 text-[#2E3A46]' 
-      : 'bg-gradient-to-br from-[#EEF2F6] to-white border-2 border-[#6E8195] text-[#2E3A46]'} shadow-md flex flex-col items-center justify-center text-center p-0.5 cursor-grab active:cursor-grabbing z-10"
-    >
-      <button
-        type="button"
-        data-seat-remove-guest-id="${escapeHTML(assignedGuest.id)}"
-        title="移回待入座名單"
-        aria-label="將 ${escapeHTML(assignedGuest.name)} 移回待入座名單"
-        class="seat-remove-btn absolute -top-1.5 -right-2 w-4 h-4 rounded-full bg-[#2E3A46] hover:bg-[#C53030] text-white text-[10px] leading-none flex items-center justify-center shadow cursor-pointer">✕</button>
-      <span class="text-[9px] font-extrabold text-[#6E8195] leading-none">${shortSeatNum}</span>
-      <span class="text-[10px] sm:text-[11px] font-extrabold leading-tight mt-0.5 truncate max-w-[46px]">${escapeHTML(assignedGuest.name)}</span>
-      <span class="text-[8px] text-[#55677A] truncate max-w-[44px] leading-tight">${escapeHTML(assignedGuest.title)}</span>
-    </div>
-  `;
-} else {
+          html += `
+            <div
+              draggable="true"
+              data-seat-id="${seatId}"
+              data-guest-id="${escapeHTML(assignedGuest.id)}"
+              title="${escapeHTML(fullSeatLabel)}：${escapeHTML(assignedGuest.name)}（${escapeHTML(assignedGuest.title)}）${isSelectedOccupant ? '（已選取）' : ''}"
+              style="left: ${leftPct}%; top: ${topPct}%;"
+              class="seat-node seat-occupied absolute -translate-x-1/2 -translate-y-1/2 w-[52px] h-[52px] sm:w-[56px] sm:h-[56px] rounded-full ${isSelectedOccupant ? 'bg-[#FBF8F1] border-2 border-[#C8A86B] ring-4 ring-[#C8A86B]/30 text-[#2E3A46]' : 'bg-gradient-to-br from-[#EEF2F6] to-white border-2 border-[#6E8195] text-[#2E3A46]'} shadow-md flex flex-col items-center justify-center text-center p-0.5 cursor-grab active:cursor-grabbing z-10"
+            >
+              <button
+                type="button"
+                data-seat-remove-guest-id="${escapeHTML(assignedGuest.id)}"
+                title="移回待入座名單"
+                aria-label="將 ${escapeHTML(assignedGuest.name)} 移回待入座名單"
+                class="seat-remove-btn absolute -top-1.5 -right-2 w-4 h-4 rounded-full bg-[#2E3A46] hover:bg-[#C53030] text-white text-[10px] leading-none flex items-center justify-center shadow cursor-pointer">✕</button>
+              <span class="text-[9px] font-extrabold text-[#6E8195] leading-none">${shortSeatNum}</span>
+              <span class="text-[10px] sm:text-[11px] font-extrabold leading-tight mt-0.5 truncate max-w-[46px]">${escapeHTML(assignedGuest.name)}</span>
+              <span class="text-[8px] text-[#55677A] truncate max-w-[44px] leading-tight">${escapeHTML(assignedGuest.title)}</span>
+            </div>
+          `;
+        } else {
           html += `
             <div
               data-seat-id="${seatId}"
               title="${escapeHTML(fullSeatLabel)} 空位（可拖曳名牌或點擊入座）"
               style="left: ${leftPct}%; top: ${topPct}%;"
-              class="seat-node seat-empty absolute -translate-x-1/2 -translate-y-1/2 
-              w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-full bg-white/95 hover:bg-[#FBF8F1] 
-              border-2 border-dashed border-[#CBD5E1] hover:border-[#C8A86B] text-[#8A99A8] flex flex-col 
-              items-center justify-center text-center p-0.5 cursor-pointer"
+              class="seat-node seat-empty absolute -translate-x-1/2 -translate-y-1/2 w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-full bg-white/95 hover:bg-[#FBF8F1] border-2 border-dashed border-[#CBD5E1] hover:border-[#C8A86B] text-[#8A99A8] flex flex-col items-center justify-center text-center p-0.5 cursor-pointer"
             >
               <span class="text-[9.5px] font-extrabold text-[#6E8195]">${shortSeatNum}</span>
               <span class="text-[9px] leading-tight mt-0.5">空位</span>
@@ -2252,7 +2444,7 @@
 
       const timeLabel = formatBrowserTime(new Date());
       if (result.ok) {
-        if (statusEl) statusEl.textContent = `已同步工作表（總賓客數：${totalGuests}人、已排座位：${seatedCount}/22席、未排座位：${unseatedCount}人｜${timeLabel}）`;
+        'if (statusEl) statusEl.textContent = `已同步工作表（總賓客數：${totalGuests}人、已排座位：${seatedCount}/22席、未排座位：${unseatedCount}人｜${timeLabel}）`;'
         showToast('已儲存並同步至工作表！');
       } else {
         if (statusEl) statusEl.textContent = `已暫存於本機（${timeLabel}）`;
@@ -2262,7 +2454,6 @@
       if (btn) btn.disabled = false;
     }
 
-    // 送出表單與 PNG 紀念卡
     function handlePredictionSubmit(e) {
       e.preventDefault();
       const titleInput = document.getElementById('guestTitle');
@@ -2612,10 +2803,12 @@
       if (e.key === 'Escape') {
         closeFloorplanModal();
         closeSouvenirModal();
+        closeAdminDeleteModal();
       }
     });
 
     window.addEventListener('load', () => {
+      updateAdminModeUI();
       initStardustCanvas();
       updateCountdown();
       setInterval(updateCountdown, 1000);
