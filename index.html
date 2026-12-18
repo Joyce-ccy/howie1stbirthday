@@ -251,7 +251,7 @@
         <button id="navBtn-event-info" type="button" onclick="navigateToInfoSection('event-info')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#6E8195] text-white shadow-sm transition cursor-pointer">活動資訊</button>
         <button id="navBtn-traffic-guide" type="button" onclick="navigateToInfoSection('traffic-guide')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">交通指引</button>
         <button id="navBtn-prediction" type="button" onclick="switchMainPageTab('prediction')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">抓週預測</button>
-        <button id="navBtn-seating" type="button" onclick="switchMainPageTab('seating')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">桌位管理</button>
+        <button id="navBtn-seating" type="button" onclick="switchMainPageTab('seating')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">宴會桌位</button>
         <button id="navBtn-ranking" type="button" onclick="navigateToWishesSection('ranking-section')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer">抓週榜單</button>
         <button id="navBtn-wishes" type="button" onclick="navigateToWishesSection('wishes-section')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer">親友祝福</button>
         <button type="button" onclick="replayEnvelope()" class="px-2 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B] text-[#9F7B38] hover:bg-[#C8A86B] hover:text-[#FBF8F1] transition cursor-pointer flex items-center gap-1.5">
@@ -738,7 +738,7 @@
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-2">
                   ✦ SEATING ARRANGEMENT ✦
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">宴會桌位管理</h2>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">宴會桌位</h2>
               </div>
 
               <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2">
@@ -767,7 +767,7 @@
             </div>
 
             <div id="guestPoolDropzone" ondragover="handlePoolDragOver(event)" ondragleave="handlePoolDragLeave(event)" ondrop="handlePoolDrop(event)" class="rounded-2xl bg-[#FBF8F1] border-2 border-[#EAE1D0] p-4 sm:p-6 space-y-4 transition">
-              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-3 bg-[#FBF8F1] border-b border-[#E2E8F0] pb-3.5">
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
                     <h2 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">賓客列表</h2>
@@ -988,25 +988,41 @@
     let isAdminMode = new URLSearchParams(window.location.search).get('admin') === '1';
 
     function updateAdminModeUI() {
-    const badge = document.getElementById('adminModeBadge');
-    const starBtn = document.getElementById('adminToggleStarBtn');
-    if (badge) badge.classList.toggle('hidden', !isAdminMode);
-    if (starBtn) {
+      const badge = document.getElementById('adminModeBadge');
+      const starBtn = document.getElementById('adminToggleStarBtn');
+      const guestPool = document.getElementById('guestPoolDropzone');
+      const saveSeatingBtn = document.getElementById('saveSeatingBtn');
+
+      if (badge) badge.classList.toggle('hidden', !isAdminMode);
+      if (guestPool) guestPool.classList.toggle('hidden', !isAdminMode);
+      if (saveSeatingBtn) saveSeatingBtn.classList.toggle('hidden', !isAdminMode);
+
+      if (!isAdminMode) {
+        selectedSeatGuestId = null;
+        draggedGuestId = null;
+      }
+
+      if (starBtn) {
         starBtn.classList.toggle('ring-2', isAdminMode);
         starBtn.classList.toggle('ring-[#DC2626]', isAdminMode);
         starBtn.classList.toggle('ring-offset-1', isAdminMode);
-    }
+      }
     }
 
     function toggleAdminMode(e) {
-    if (e) {
+      if (e) {
         e.preventDefault();
         e.stopPropagation();
-    }
-    isAdminMode = !isAdminMode;
-    updateAdminModeUI();
-    renderWishesWall();
-    showToast(isAdminMode ? '已開啟管理員模式（親友祝福牆已顯示刪除按鈕）' : '已關閉管理員模式');
+      }
+      isAdminMode = !isAdminMode;
+      updateAdminModeUI();
+      renderWishesWall();
+      renderSeatingWorkspace();
+      showToast(
+        isAdminMode
+          ? '已開啟管理員模式（已解鎖祝福刪除與桌位管理編輯權限）'
+          : '已關閉管理員模式（桌位管理已設為唯讀）'
+      );
     }
 
     const TRANSIT_DATA = {
@@ -2051,6 +2067,7 @@
     }
 
     function selectGuestForClickAssign(guestId) {
+      if (!isAdminMode) return;
       selectedSeatGuestId = selectedSeatGuestId === guestId ? null : guestId;
       updateSelectionBannerUI();
       renderSeatingWorkspace();
@@ -2117,7 +2134,6 @@
         const seatId = `T${tableNum}-${i}`;
         const shortSeatNum = `#${i}`;
         const fullSeatLabel = formatSeatDisplay(seatId);
-        // 11 點鐘方向對應 -120 度，順時針等分 360 / 11 度
         const angleDeg = -120 + (360 / seatCount) * (i - 1);
         const angleRad = (angleDeg * Math.PI) / 180;
         const leftPct = (50 + radiusPercent * Math.cos(angleRad)).toFixed(2);
@@ -2125,7 +2141,7 @@
 
         const fixedInfo = FIXED_SEATS[seatId];
         const assignedGuest = fixedInfo ? null : seatingGuests.find(g => g.seatId === seatId);
-        const isSelectedOccupant = assignedGuest && selectedSeatGuestId === assignedGuest.id;
+        const isSelectedOccupant = isAdminMode && assignedGuest && selectedSeatGuestId === assignedGuest.id;
 
         if (fixedInfo) {
           const isMainHost = seatId === 'T1-2';
@@ -2142,21 +2158,25 @@
             </div>
           `;
         } else if (assignedGuest) {
-          html += `
-            <div
-              draggable="true"
-              data-seat-id="${seatId}"
-              data-guest-id="${escapeHTML(assignedGuest.id)}"
-              title="${escapeHTML(fullSeatLabel)}：${escapeHTML(assignedGuest.name)}（${escapeHTML(assignedGuest.title)}）${isSelectedOccupant ? '（已選取）' : ''}"
-              style="left: ${leftPct}%; top: ${topPct}%;"
-              class="seat-node seat-occupied absolute -translate-x-1/2 -translate-y-1/2 w-[52px] h-[52px] sm:w-[56px] sm:h-[56px] rounded-full ${isSelectedOccupant ? 'bg-[#FBF8F1] border-2 border-[#C8A86B] ring-4 ring-[#C8A86B]/30 text-[#2E3A46]' : 'bg-gradient-to-br from-[#EEF2F6] to-white border-2 border-[#6E8195] text-[#2E3A46]'} shadow-md flex flex-col items-center justify-center text-center p-0.5 cursor-grab active:cursor-grabbing z-10"
-            >
-              <button
+          const removeBtnHTML = isAdminMode
+            ? `<button
                 type="button"
                 data-seat-remove-guest-id="${escapeHTML(assignedGuest.id)}"
                 title="移回待入座名單"
                 aria-label="將 ${escapeHTML(assignedGuest.name)} 移回待入座名單"
-                class="seat-remove-btn absolute -top-1.5 -right-2 w-4 h-4 rounded-full bg-[#2E3A46] hover:bg-[#C53030] text-white text-[10px] leading-none flex items-center justify-center shadow cursor-pointer">✕</button>
+                class="seat-remove-btn absolute -top-1.5 -right-2 w-4 h-4 rounded-full bg-[#2E3A46] hover:bg-[#C53030] text-white text-[10px] leading-none flex items-center justify-center shadow cursor-pointer">✕</button>`
+            : '';
+
+          html += `
+            <div
+              ${isAdminMode ? 'draggable="true"' : ''}
+              data-seat-id="${seatId}"
+              data-guest-id="${escapeHTML(assignedGuest.id)}"
+              title="${escapeHTML(fullSeatLabel)}：${escapeHTML(assignedGuest.name)}（${escapeHTML(assignedGuest.title)}）${isSelectedOccupant ? '（已選取）' : ''}"
+              style="left: ${leftPct}%; top: ${topPct}%;"
+              class="seat-node seat-occupied ${isAdminMode ? 'cursor-grab active:cursor-grabbing' : 'seat-fixed cursor-default'} absolute -translate-x-1/2 -translate-y-1/2 w-[52px] h-[52px] sm:w-[56px] sm:h-[56px] rounded-full ${isSelectedOccupant ? 'bg-[#FBF8F1] border-2 border-[#C8A86B] ring-4 ring-[#C8A86B]/30 text-[#2E3A46]' : 'bg-gradient-to-br from-[#EEF2F6] to-white border-2 border-[#6E8195] text-[#2E3A46]'} shadow-md flex flex-col items-center justify-center text-center p-0.5 z-10"
+            >
+              ${removeBtnHTML}
               <span class="text-[9px] font-extrabold text-[#6E8195] leading-none">${shortSeatNum}</span>
               <span class="text-[10px] sm:text-[11px] font-extrabold leading-tight mt-0.5 truncate max-w-[46px]">${escapeHTML(assignedGuest.name)}</span>
               <span class="text-[8px] text-[#55677A] truncate max-w-[44px] leading-tight">${escapeHTML(assignedGuest.title)}</span>
@@ -2166,9 +2186,9 @@
           html += `
             <div
               data-seat-id="${seatId}"
-              title="${escapeHTML(fullSeatLabel)} 空位（可拖曳名牌或點擊入座）"
+              title="${escapeHTML(fullSeatLabel)} ${isAdminMode ? '空位（可拖曳名牌或點擊入座）' : '空位'}"
               style="left: ${leftPct}%; top: ${topPct}%;"
-              class="seat-node seat-empty absolute -translate-x-1/2 -translate-y-1/2 w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-full bg-white/95 hover:bg-[#FBF8F1] border-2 border-dashed border-[#CBD5E1] hover:border-[#C8A86B] text-[#8A99A8] flex flex-col items-center justify-center text-center p-0.5 cursor-pointer"
+              class="seat-node seat-empty ${isAdminMode ? 'hover:bg-[#FBF8F1] hover:border-[#C8A86B] cursor-pointer' : 'seat-fixed cursor-default'} absolute -translate-x-1/2 -translate-y-1/2 w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-full bg-white/95 border-2 border-dashed border-[#CBD5E1] text-[#8A99A8] flex flex-col items-center justify-center text-center p-0.5"
             >
               <span class="text-[9.5px] font-extrabold text-[#6E8195]">${shortSeatNum}</span>
               <span class="text-[9px] leading-tight mt-0.5">空位</span>
@@ -2221,6 +2241,7 @@
 
         layer.addEventListener('click', e => {
           // 需求 5：點擊桌位右上角【X】按鈕移回待入座名單
+          if (!isAdminMode) return;
           const removeBtn = e.target.closest('.seat-remove-btn');
           if (removeBtn) {
             e.stopPropagation();
@@ -2236,6 +2257,7 @@
         });
 
         layer.addEventListener('dblclick', e => {
+          if (!isAdminMode) return;
           if (e.target.closest('.seat-remove-btn')) return;
           const node = e.target.closest('.seat-node.seat-occupied');
           if (!node?.dataset.guestId) return;
@@ -2243,6 +2265,7 @@
         });
 
         layer.addEventListener('dragstart', e => {
+          if (!isAdminMode) return;
           if (e.target.closest('.seat-remove-btn')) {
             e.preventDefault();
             return;
@@ -2263,6 +2286,7 @@
         });
 
         layer.addEventListener('dragover', e => {
+          if (!isAdminMode) return;
           const node = e.target.closest('.seat-node:not(.seat-fixed)');
           if (!node) return;
           e.preventDefault();
@@ -2276,6 +2300,7 @@
         });
 
         layer.addEventListener('drop', e => {
+          if (!isAdminMode) return;
           const node = e.target.closest('.seat-node:not(.seat-fixed)');
           if (!node?.dataset.seatId) return;
           e.preventDefault();
@@ -2317,6 +2342,7 @@
     }
 
     function assignGuestToSeat(guestId, targetSeatId) {
+      if (!isAdminMode) return;
       const normTarget = normalizeSeatId(targetSeatId);
       if (!guestId || !normTarget || FIXED_SEATS[normTarget]) return;
       const movingGuest = seatingGuests.find(g => g.id === guestId);
@@ -2343,6 +2369,7 @@
     }
 
     function handleSeatClick(targetSeatId) {
+      if (!isAdminMode) return;
       const normTarget = normalizeSeatId(targetSeatId);
       if (!normTarget || FIXED_SEATS[normTarget]) return;
       if (selectedSeatGuestId) {
@@ -2360,6 +2387,7 @@
     }
 
     function unassignGuestSeat(guestId) {
+      if (!isAdminMode) return;
       const guest = seatingGuests.find(g => g.id === guestId);
       if (!guest || !guest.seatId) return;
       const oldSeatLabel = formatSeatDisplay(guest.seatId);
@@ -2371,6 +2399,7 @@
     }
 
     function handlePoolDragOver(e) {
+      if (!isAdminMode) return;
       e.preventDefault();
       document.getElementById('guestPoolDropzone')?.classList.add('border-[#C8A86B]', 'bg-[#FBF8F1]');
     }
@@ -2380,6 +2409,7 @@
     }
 
     function handlePoolDrop(e) {
+      if (!isAdminMode) return;
       e.preventDefault();
       handlePoolDragLeave();
       const guestId = draggedGuestId || e.dataTransfer.getData('text/plain');
@@ -2397,6 +2427,10 @@
 
     // 需求 3 & 4：拆分為「桌號」、「座位」並傳送統計數據至桌位管理工作表
     async function saveSeatingToSheet() {
+      if (!isAdminMode) {
+        showToast('請先切換至管理員模式再儲存桌位');
+        return;
+      } 
       const btn = document.getElementById('saveSeatingBtn');
       const statusEl = document.getElementById('seatingSyncStatus');
       if (btn) btn.disabled = true;
