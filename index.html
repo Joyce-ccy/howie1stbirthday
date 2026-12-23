@@ -45,9 +45,10 @@
 
   <style>
     :root { --font-main: 'Patrick Hand', 'Chiron GoRound TC', sans-serif; }
-    * { font-family: var(--font-main); box-sizing: border-box; }
+    * { box-sizing: border-box; }
 
     body {
+      font-family: var(--font-main);
       background: radial-gradient(circle at 15% 10%, #FBF8F1 0%, #F2F4F6 52%, #EBF0F5 100%);
       color: #2E3A46;
       overflow-x: hidden;
@@ -62,6 +63,10 @@
       pointer-events: none;
       z-index: 0;
     }
+
+    /* 手機版導覽列隱藏捲軸 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @keyframes twinkle {
       0%, 100% { opacity: 0.35; transform: scale(0.88) rotate(0deg); }
@@ -124,9 +129,7 @@
     .rank-card {
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
     }
-    .rank-card:hover {
-      transform: translateY(-4px);
-    }
+    .rank-card:hover { transform: translateY(-4px); }
     .rank-1-card {
       background: linear-gradient(160deg, #FFFDF7 0%, #F9F0DC 100%);
       border-color: #C8A86B;
@@ -168,10 +171,6 @@
     .guest-chip-dragging {
       opacity: 0.45;
       transform: scale(0.96);
-    }
-
-    .tab-header-gap {
-      margin-top: 24px;
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -229,32 +228,34 @@
     </div>
   </div>
 
-  <!-- 頂部導覽列 -->
+  <!-- 頂部導覽列（手機版單列橫向滑動，桌機版自動展開） -->
   <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-[#EAE1D0]/80 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 text-[#2E3A46] font-bold text-base sm:text-lg">
-        <button
+    <div class="max-w-6xl mx-auto px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center justify-between sm:justify-start gap-2 text-[#2E3A46] font-bold text-base sm:text-lg shrink-0">
+        <div class="flex items-center gap-2">
+          <button
             id="adminToggleStarBtn"
             type="button"
             onclick="toggleAdminMode(event)"
             title="切換管理員模式"
             aria-label="切換管理員模式"
-            class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shadow-sm cursor-pointer transition hover:scale-105 active:scale-95"
-        >★</button>
-        <a href="#event-info" onclick="navigateToInfoSection('event-info'); return false;" class="hover:text-[#6E8195] transition">
+            class="w-7 h-7 rounded-full bg-gradient-to-br from-[#C8A86B] to-[#A98643] text-white flex items-center justify-center text-xs shadow-sm cursor-pointer transition hover:scale-105 active:scale-95 shrink-0"
+          >★</button>
+          <a href="#event-info" onclick="navigateToInfoSection('event-info'); return false;" class="hover:text-[#6E8195] transition whitespace-nowrap">
             Howie 1st Birthday Party
-        </a>
-        <span id="adminModeBadge" class="hidden px-2 py-0.5 rounded-full bg-[#FDF2F2] border border-[#F3C6C6] text-[#C53030] text-[11px] font-extrabold">管理員模式</span>
+          </a>
         </div>
+        <span id="adminModeBadge" class="hidden px-2 py-0.5 rounded-full bg-[#FDF2F2] border border-[#F3C6C6] text-[#C53030] text-[11px] font-extrabold whitespace-nowrap">管理員模式</span>
+      </div>
 
-      <nav class="flex flex-wrap items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-semibold">
-        <button id="navBtn-event-info" type="button" onclick="navigateToInfoSection('event-info')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#6E8195] text-white shadow-sm transition cursor-pointer">活動資訊</button>
-        <button id="navBtn-traffic-guide" type="button" onclick="navigateToInfoSection('traffic-guide')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">交通指引</button>
-        <button id="navBtn-prediction" type="button" onclick="switchMainPageTab('prediction')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">抓週預測</button>
-        <button id="navBtn-seating" type="button" onclick="switchMainPageTab('seating')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">宴會桌位</button>
-        <button id="navBtn-ranking" type="button" onclick="navigateToWishesSection('ranking-section')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer">抓週榜單</button>
-        <button id="navBtn-wishes" type="button" onclick="navigateToWishesSection('wishes-section')" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer">親友祝福</button>
-        <button type="button" onclick="replayEnvelope()" class="px-2 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B] text-[#9F7B38] hover:bg-[#C8A86B] hover:text-[#FBF8F1] transition cursor-pointer flex items-center gap-1.5">
+      <nav class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 text-xs sm:text-sm font-semibold overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 -mx-1 px-1">
+        <button id="navBtn-event-info" type="button" onclick="navigateToInfoSection('event-info')" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-[#6E8195] text-white shadow-sm transition cursor-pointer">活動資訊</button>
+        <button id="navBtn-traffic-guide" type="button" onclick="navigateToInfoSection('traffic-guide')" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">交通指引</button>
+        <button id="navBtn-prediction" type="button" onclick="switchMainPageTab('prediction')" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">抓週預測</button>
+        <button id="navBtn-seating" type="button" onclick="switchMainPageTab('seating')" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer">宴會桌位</button>
+        <button id="navBtn-ranking" type="button" onclick="navigateToWishesSection('ranking-section')" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer">抓週榜單</button>
+        <button id="navBtn-wishes" type="button" onclick="navigateToWishesSection('wishes-section')" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer">親友祝福</button>
+        <button type="button" onclick="replayEnvelope()" class="shrink-0 whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B] text-[#9F7B38] hover:bg-[#C8A86B] hover:text-[#FBF8F1] transition cursor-pointer flex items-center gap-1.5">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3 7 9 6 9-6" /></svg>
           <span class="hidden md:inline">重播信封</span>
         </button>
@@ -262,110 +263,118 @@
     </div>
   </header>
 
-  <main class="relative z-10 max-w-6xl mx-auto px-4 pb-20">
+  <main class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-4 pt-5 sm:pt-6 pb-20 space-y-6 sm:space-y-8">
+
+    <!-- 共用 Hero 橫幅（四個分頁共用，切換分頁不重複閃爍） -->
+    <section class="rounded-3xl bg-gradient-to-r from-[#5B6E82] via-[#6E8195] to-[#5B6E82] px-6 py-9 sm:py-12 text-center text-white overflow-hidden relative shadow-soft">
+      <svg class="absolute top-5 left-6 w-6 h-6 text-[#F5DC9B] star-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
+      <svg class="absolute bottom-5 right-8 w-7 h-7 text-[#F5DC9B] star-twinkle-delay" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm tracking-widest text-[#FBF8F1] mb-4">
+        <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
+
+      <p class="mt-3 text-sm sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
+        親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
+        誠摯邀請您共襄盛舉，一起見證 Howie 抓週的重要時刻！
+      </p>
+
+      <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-5 py-2.5 rounded-2xl bg-[#2E3A46]/35 border border-white/20 text-sm sm:text-base">
+        <span class="px-3.5 py-1 rounded-full bg-[#C8A86B] text-white font-bold shadow-sm">Howie</span>
+        <span class="text-white/50">・</span>
+        <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Ray</span>
+        <span class="text-white/50">・</span>
+        <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Joyce</span>
+        <span class="text-xs sm:text-sm text-[#EEF2F6] ml-0.5">誠摯敬邀</span>
+      </div>
+    </section>
 
     <!-- 分頁一：活動資訊與交通指引 -->
-    <div id="pageView-info" class="tab-header-gap space-y-10 sm:space-y-12">
-      <section id="event-info" class="scroll-mt-20">
-        <div class="relative rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft overflow-hidden">
-          <div class="relative bg-gradient-to-r from-[#5B6E82] via-[#6E8195] to-[#5B6E82] px-6 py-10 sm:py-12 text-center text-white overflow-hidden">
-            <svg class="absolute top-5 left-6 w-6 h-6 text-[#F5DC9B] star-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
-            <svg class="absolute bottom-5 right-8 w-7 h-7 text-[#F5DC9B] star-twinkle-delay" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
-
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm tracking-widest text-[#FBF8F1] mb-4">
-              <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
-
-            <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
-              親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
-              誠摯邀請您共襄盛舉，一起見證 Howie 抓週的重要時刻！
+    <div id="pageView-info" class="space-y-6 sm:space-y-8">
+      <section id="event-info" class="scroll-mt-24">
+        <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8 space-y-6">
+          <div class="flex flex-col items-center justify-center gap-1 border-b border-[#F0E8D8] pb-4 text-center">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#6E8195] text-xs font-bold tracking-wider mb-1">
+              ✦ EVENT INFORMATION ✦
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">活動資訊</h2>
+            <p class="text-xs sm:text-sm text-[#6E8195] mt-0.5">活動日期、時間與地點</strong>！
             </p>
+          </div>
 
-            <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-5 py-2.5 rounded-2xl bg-[#2E3A46]/35 border border-white/20 text-sm sm:text-base">
-              <span class="px-3.5 py-1 rounded-full bg-[#C8A86B] text-white font-bold shadow-sm">Howie</span>
-              <span class="text-white/50">・</span>
-              <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Ray</span>
-              <span class="text-white/50">・</span>
-              <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Joyce</span>
-              <span class="text-xs sm:text-sm text-[#EEF2F6] ml-0.5">誠摯敬邀</span>
+          <div class="rounded-2xl bg-gradient-to-r from-[#FBF8F1] via-[#F7F1E3] to-[#FBF8F1] border border-[#EAE1D0] p-4 sm:p-5 text-center">
+            <div class="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-[#9F7B38] tracking-wider mb-3">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14M5 21h14M7 3v4.5a5 5 0 0 0 2.2 4.1L12 13.5l2.8-1.9A5 5 0 0 0 17 7.5V3M7 21v-4.5a5 5 0 0 1 2.2-4.1L12 10.5l2.8 1.9a5 5 0 0 1 2.2 4.1V21" /></svg>
+              <span>距離 2027/02/21（週日）12:00 抓週儀式開始還有</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+              <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-1.5 shadow-sm">
+                <div id="cdDays" class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">000</div>
+                <div class="text-[11px] sm:text-xs text-[#6E8195] mt-0.5">Days 天</div>
+              </div>
+              <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-1.5 shadow-sm">
+                <div id="cdHours" class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">00</div>
+                <div class="text-[11px] sm:text-xs text-[#6E8195] mt-0.5">Hours 時</div>
+              </div>
+              <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-1.5 shadow-sm">
+                <div id="cdMinutes" class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">00</div>
+                <div class="text-[11px] sm:text-xs text-[#6E8195] mt-0.5">Mins 分</div>
+              </div>
+              <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-1.5 shadow-sm">
+                <div id="cdSeconds" class="text-2xl sm:text-3xl font-extrabold text-[#C8A86B]">00</div>
+                <div class="text-[11px] sm:text-xs text-[#6E8195] mt-0.5">Secs 秒</div>
+              </div>
             </div>
           </div>
 
-          <div class="p-6 sm:p-8 space-y-6">
-            <div class="rounded-2xl bg-gradient-to-r from-[#FBF8F1] via-[#F7F1E3] to-[#FBF8F1] border border-[#EAE1D0] p-4 sm:p-5 text-center">
-              <div class="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-[#9F7B38] tracking-wider mb-3">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14M5 21h14M7 3v4.5a5 5 0 0 0 2.2 4.1L12 13.5l2.8-1.9A5 5 0 0 0 17 7.5V3M7 21v-4.5a5 5 0 0 1 2.2-4.1L12 10.5l2.8 1.9a5 5 0 0 1 2.2 4.1V21" /></svg>
-                <span>距離 2027/02/21（週日）12:00 抓週儀式開始還有</span>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <div class="rounded-2xl bg-[#F2F4F6]/80 border border-[#E2E7ED] p-5 flex flex-col justify-between">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-[#6E8195] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M8 2v4M16 2v4M3 10h18" /><circle cx="12" cy="15" r="1.5" fill="currentColor" /></svg>
+                </div>
+                <div>
+                  <span class="text-xs font-bold tracking-wider text-[#6E8195] uppercase">DATE & TIME</span>
+                  <h3 class="text-lg sm:text-xl font-bold text-[#2E3A46] mt-0.5">2027年02月21日（週日）</h3>
+                  <div class="mt-2 space-y-1 text-sm sm:text-base text-[#465564]">
+                    <p><span class="font-semibold">可入場時間：</span><span class="font-semibold">11：30</span></p>
+                    <p><span class="font-semibold">抓週儀式：</span><span class="text-[#9F7B38] font-semibold">預計 12：00 準時開始</span></p>
+                  </div>
+                </div>
               </div>
-              <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
-                <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-2 shadow-sm">
-                  <div id="cdDays" class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">000</div>
-                  <div class="text-xs text-[#6E8195] mt-0.5">Days 天</div>
-                </div>
-                <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-2 shadow-sm">
-                  <div id="cdHours" class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">00</div>
-                  <div class="text-xs text-[#6E8195] mt-0.5">Hours 時</div>
-                </div>
-                <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-2 shadow-sm">
-                  <div id="cdMinutes" class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">00</div>
-                  <div class="text-xs text-[#6E8195] mt-0.5">Mins 分</div>
-                </div>
-                <div class="rounded-2xl bg-white border border-[#EAE1D0] py-2.5 px-2 shadow-sm">
-                  <div id="cdSeconds" class="text-2xl sm:text-3xl font-extrabold text-[#C8A86B]">00</div>
-                  <div class="text-xs text-[#6E8195] mt-0.5">Secs 秒</div>
-                </div>
+
+              <div class="mt-4 pt-3.5 border-t border-[#E2E7ED]">
+                <button type="button" onclick="downloadICS()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#6E8195] text-[#55677A] hover:text-white border border-[#CFD7E0] font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-2 shadow-sm">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2.5" /><path d="M8 2v4M16 2v4M3 10h18M12 13v5M9.5 15.5h5" /></svg>
+                  <span>一鍵加入行事曆 (.ics)</span>
+                </button>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-              <div class="rounded-2xl bg-[#F2F4F6]/80 border border-[#E2E7ED] p-5 flex flex-col justify-between">
-                <div class="flex items-start gap-3.5">
-                  <div class="w-11 h-11 rounded-2xl bg-[#6E8195] text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M8 2v4M16 2v4M3 10h18" /><circle cx="12" cy="15" r="1.5" fill="currentColor" /></svg>
-                  </div>
-                  <div>
-                    <span class="text-xs font-bold tracking-wider text-[#6E8195] uppercase">DATE & TIME</span>
-                    <h3 class="text-lg sm:text-xl font-bold text-[#2E3A46] mt-0.5">2027年02月21日（週日）</h3>
-                    <div class="mt-2 space-y-1 text-sm sm:text-base text-[#465564]">
-                      <p><span class="font-semibold">可入場時間：</span><span class="font-semibold">11：30</span></p>
-                      <p><span class="font-semibold">抓週儀式：</span><span class="text-[#9F7B38] font-semibold">預計 12：00 準時開始</span></p>
-                    </div>
-                  </div>
+            <div class="rounded-2xl bg-[#F2F4F6]/80 border border-[#E2E7ED] p-5 flex flex-col justify-between">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-[#C8A86B] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg>
                 </div>
-
-                <div class="mt-4 pt-3.5 border-t border-[#E2E7ED]">
-                  <button type="button" onclick="downloadICS()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#6E8195] text-[#55677A] hover:text-white border border-[#CFD7E0] font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-2 shadow-sm">
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2.5" /><path d="M8 2v4M16 2v4M3 10h18M12 13v5M9.5 15.5h5" /></svg>
-                    <span>一鍵加入行事曆 (.ics)</span>
-                  </button>
+                <div>
+                  <span class="text-xs font-bold tracking-wider text-[#6E8195] uppercase">VENUE & LOCATION</span>
+                  <h3 class="text-lg sm:text-xl font-bold text-[#2E3A46] mt-0.5">台北六福萬怡酒店</h3>
+                  <p class="text-xs text-[#6E8195] font-medium">Courtyard by Marriott Taipei</p>
+                  <p class="font-semibold mt-2 text-sm sm:text-base text-[#465564] leading-snug">11561臺北市南港區中南里忠孝東路七段359號</p>
                 </div>
               </div>
 
-              <div class="rounded-2xl bg-[#F2F4F6]/80 border border-[#E2E7ED] p-5 flex flex-col justify-between">
-                <div class="flex items-start gap-3.5">
-                  <div class="w-11 h-11 rounded-2xl bg-[#C8A86B] text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg>
-                  </div>
-                  <div>
-                    <span class="text-xs font-bold tracking-wider text-[#6E8195] uppercase">VENUE & LOCATION</span>
-                    <h3 class="text-lg sm:text-xl font-bold text-[#2E3A46] mt-0.5">台北六福萬怡酒店</h3>
-                    <p class="text-xs text-[#6E8195] font-medium">Courtyard by Marriott Taipei</p>
-                    <p class="font-semibold mt-2 text-sm sm:text-base text-[#465564] leading-snug">11561臺北市南港區中南里忠孝東路七段359號</p>
-                  </div>
-                </div>
-
-                <div class="mt-4 pt-3.5 border-t border-[#E2E7ED] grid grid-cols-2 gap-2.5">
-                  <button type="button" onclick="copyAddress()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-[#FBF8F1] text-[#2E3A46] border border-[#CFD7E0] font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm">
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
-                    <span>複製地址</span>
-                  </button>
-                  <a href="https://www.google.com/maps/search/?api=1&query=台北六福萬怡酒店+11561臺北市南港區忠孝東路七段359號" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#6E8195] hover:bg-[#55677A] text-white font-semibold text-sm transition flex items-center justify-center gap-1.5 shadow-sm">
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" /></svg>
-                    <span>Google 地圖</span>
-                  </a>
-                </div>
+              <div class="mt-4 pt-3.5 border-t border-[#E2E7ED] grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="copyAddress()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-[#FBF8F1] text-[#2E3A46] border border-[#CFD7E0] font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                  <span>複製地址</span>
+                </button>
+                <a href="https://www.google.com/maps/search/?api=1&query=台北六福萬怡酒店+11561臺北市南港區忠孝東路七段359號" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#6E8195] hover:bg-[#55677A] text-white font-semibold text-sm transition flex items-center justify-center gap-1.5 shadow-sm">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" /></svg>
+                  <span>Google 地圖</span>
+                </a>
               </div>
             </div>
           </div>
@@ -373,16 +382,14 @@
       </section>
 
       <!-- 區塊二：交通與停車指引 -->
-      <section id="traffic-guide" class="scroll-mt-20">
+      <section id="traffic-guide" class="scroll-mt-24">
         <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8">
-          <div class="relative flex flex-col items-center justify-center gap-2 border-b border-[#F0E8D8] pb-4 mb-6 text-center">
-            <div class="text-center">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#6E8195] text-xs font-bold tracking-wider mb-2">
-                ✦ TRANSPORTATION & PARKING GUIDE ✦
-              </span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">台北六福萬怡酒店・交通與停車指引</h2>
-              <p class="text-xs sm:text-sm text-[#6E8195] mt-1">請選擇您的前往方式查看詳細步行與停車動線</p>
-            </div>
+          <div class="flex flex-col items-center justify-center gap-1 border-b border-[#F0E8D8] pb-4 mb-6 text-center">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#6E8195] text-xs font-bold tracking-wider mb-1">
+              ✦ TRANSPORTATION & PARKING GUIDE ✦
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">交通與停車指引</h2>
+            <p class="text-xs sm:text-sm text-[#6E8195] mt-0.5">請選擇您的前往方式查看詳細步行與停車動線</p>
           </div>
 
           <div class="rounded-full bg-[#E5E7EB] p-1.5 grid grid-cols-3 gap-1.5 mb-6">
@@ -513,189 +520,145 @@
     </div>
 
     <!-- 分頁二：抓週預測 -->
-    <div id="pageView-prediction" class="tab-header-gap hidden">
-      <section id="prediction-section" class="scroll-mt-20">
-        <div class="relative rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft overflow-hidden">
-          <div class="relative bg-gradient-to-r from-[#5B6E82] via-[#6E8195] to-[#5B6E82] px-6 py-10 sm:py-12 text-center text-white overflow-hidden">
-            <svg class="absolute top-5 left-6 w-6 h-6 text-[#F5DC9B] star-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
-            <svg class="absolute bottom-5 right-8 w-7 h-7 text-[#F5DC9B] star-twinkle-delay" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
-
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm tracking-widest text-[#FBF8F1] mb-4">
-              <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
-
-            <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
-              親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
-              誠摯邀請您共襄盛舉，一起見證 Howie 抓週的重要時刻！
+    <div id="pageView-prediction" class="hidden">
+      <section id="prediction-section" class="scroll-mt-24">
+        <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8 space-y-6">
+          <div class="flex flex-col items-center justify-center gap-1 border-b border-[#F0E8D8] pb-4 text-center">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#6E8195] text-xs font-bold tracking-wider mb-1">
+              ✦ PREDICTION FORM ✦
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">Howie 抓週預測</h2>
+            <p class="text-xs sm:text-sm text-[#6E8195] mt-0.5">
+              請從下方 18 項抓週道具中，選出您預測 Howie 最有可能抓起的 <strong class="text-[#9F7B38]">最多 3 項道具</strong>！
             </p>
-
-            <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-5 py-2.5 rounded-2xl bg-[#2E3A46]/35 border border-white/20 text-sm sm:text-base">
-              <span class="px-3.5 py-1 rounded-full bg-[#C8A86B] text-white font-bold shadow-sm">Howie</span>
-              <span class="text-white/50">・</span>
-              <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Ray</span>
-              <span class="text-white/50">・</span>
-              <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Joyce</span>
-              <span class="text-xs sm:text-sm text-[#EEF2F6] ml-0.5">誠摯敬邀</span>
-            </div>
           </div>
 
-          <div class="p-6 sm:p-8 space-y-6">
-            <div class="relative flex flex-col items-center justify-center gap-2 border-b border-[#F0E8D8] pb-4 text-center">
-              <div class="text-center">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-2">
-                  ✦ PREDICTION FORM ✦
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">Howie 抓週預測</h2>
-                <p class="text-xs sm:text-sm text-[#6E8195] mt-1">
-                  請從下方 18 項抓週道具中，選出您預測 Howie 最有可能抓起的 <strong class="text-[#9F7B38]">最多 3 項道具</strong>！
-                </p>
+          <div class="rounded-2xl bg-[#FBF8F1] border border-[#EAE1D0] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 text-sm">
+              <span class="font-bold text-[#9F7B38]">已選道具（<span id="selectedCount">0</span>/3）：</span>
+              <div id="selectedBadges" class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs text-[#8A7D68]">尚未選擇任何道具，請點擊下方卡片選取</span>
               </div>
             </div>
+            <button type="button" onclick="clearSelection()" class="text-xs font-bold text-[#6E8195] hover:text-[#2E3A46] underline cursor-pointer">
+              清除重選
+            </button>
+          </div>
 
-            <div class="rounded-2xl bg-[#FBF8F1] border border-[#EAE1D0] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2 text-sm">
-                <span class="font-bold text-[#9F7B38]">已選道具（<span id="selectedCount">0</span>/3）：</span>
-                <div id="selectedBadges" class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-xs text-[#8A7D68]">尚未選擇任何道具，請點擊下方卡片選取</span>
-                </div>
-              </div>
-              <button type="button" onclick="clearSelection()" class="text-xs font-bold text-[#6E8195] hover:text-[#2E3A46] underline cursor-pointer">
-                清除重選
-              </button>
+          <div id="itemsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+
+          <form id="predictionForm" onsubmit="handlePredictionSubmit(event)" class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+              <h3 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">送出我的預測與祝福</h3>
+              <span class="text-xs text-[#6E8195] hidden sm:inline">填寫暱稱與祝福</span>
             </div>
 
-            <div id="itemsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
-
-            <form id="predictionForm" onsubmit="handlePredictionSubmit(event)" class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 space-y-5">
-              <div class="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
-                <h3 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">送出我的預測與祝福</h3>
-                <span class="text-xs text-[#6E8195] hidden sm:inline">填寫暱稱與祝福</span>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="guestName" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
-                    賓客暱稱 <span class="text-[#C53030]">*</span>
-                  </label>
-                  <input id="guestName" type="text" maxlength="24" required placeholder="例如：小美、Kevin..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46]" />
-                </div>
-                <div>
-                  <label for="guestTitle" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
-                    Howie對您的稱謂 <span class="text-[#C53030]">*</span>
-                  </label>
-                  <div class="relative">
-                    <select id="guestTitle" required class="w-full appearance-none px-4 py-2.5 pr-10 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46] cursor-pointer">
-                      <option value="" disabled selected>請選擇 Howie 對您的稱謂...</option>
-                      <option value="爺爺">爺爺</option>
-                      <option value="奶奶">奶奶</option>
-                      <option value="外公">外公</option>
-                      <option value="外婆">外婆</option>
-                      <option value="舅公">舅公</option>
-                      <option value="舅婆">舅婆</option>
-                      <option value="姨丈公">姨丈公</option>
-                      <option value="姨婆">姨婆</option>
-                      <option value="舅舅">舅舅</option>
-                      <option value="舅媽">舅媽</option>
-                      <option value="阿姨">阿姨</option>
-                      <option value="姨丈">姨丈</option>
-                      <option value="姑姑">姑姑</option>
-                      <option value="姑丈">姑丈</option>
-                    </select>
-                    <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[#6E8195]">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="guestWish" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
-                  給 Howie 的週歲祝福語 <span class="text-[#C53030]">*</span>
+                <label for="guestName" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
+                  賓客暱稱 <span class="text-[#C53030]">*</span>
                 </label>
-                <textarea id="guestWish" rows="4" maxlength="160" required placeholder="寫下對 Howie 滿一歲的祝福與期許..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46] resize-none"></textarea>
-                <p class="text-xs sm:text-sm text-[#6E8195] mt-2">
-                  送出後將立即累計票數並顯示於下方區塊，也可下載專屬 PNG 預測紀念卡！
-                </p>
+                <input id="guestName" type="text" maxlength="24" required placeholder="例如：小美、Kevin..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46]" />
               </div>
+              <div>
+                <label for="guestTitle" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
+                  Howie對您的稱謂 <span class="text-[#C53030]">*</span>
+                </label>
+                <div class="relative">
+                  <select id="guestTitle" required class="w-full appearance-none px-4 py-2.5 pr-10 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46] cursor-pointer">
+                    <option value="" disabled selected>請選擇 Howie 對您的稱謂...</option>
+                    <option value="爺爺">爺爺</option>
+                    <option value="奶奶">奶奶</option>
+                    <option value="外公">外公</option>
+                    <option value="外婆">外婆</option>
+                    <option value="舅公">舅公</option>
+                    <option value="舅婆">舅婆</option>
+                    <option value="姨丈公">姨丈公</option>
+                    <option value="姨婆">姨婆</option>
+                    <option value="舅舅">舅舅</option>
+                    <option value="舅媽">舅媽</option>
+                    <option value="阿姨">阿姨</option>
+                    <option value="姨丈">姨丈</option>
+                    <option value="姑姑">姑姑</option>
+                    <option value="姑丈">姑丈</option>
+                  </select>
+                  <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[#6E8195]">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                  </span>
+                </div>
+              </div>
+            </div>
 
-              <button type="submit" class="w-full sm:w-auto py-3 px-6 rounded-2xl bg-gradient-to-r from-[#C8A86B] to-[#B3904D] hover:from-[#B99758] hover:to-[#9F7B38] text-white font-extrabold text-base shadow-gold transition transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2">
-                <span>✦ 送出預測並生成紀念卡</span>
-              </button>
-            </form>
-          </div>
+            <div>
+              <label for="guestWish" class="block text-sm font-bold text-[#2E3A46] mb-1.5">
+                給 Howie 的週歲祝福語 <span class="text-[#C53030]">*</span>
+              </label>
+              <textarea id="guestWish" rows="4" maxlength="160" required placeholder="寫下對 Howie 滿一歲的祝福與期許..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#C8A86B]/20 text-sm sm:text-base text-[#2E3A46] resize-none"></textarea>
+              <p class="text-xs sm:text-sm text-[#6E8195] mt-2">
+                送出後將立即累計票數並顯示於下方區塊，也可下載專屬 PNG 預測紀念卡！
+              </p>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto py-3 px-6 rounded-2xl bg-gradient-to-r from-[#C8A86B] to-[#B3904D] hover:from-[#B99758] hover:to-[#9F7B38] text-white font-extrabold text-base shadow-gold transition transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2">
+              <span>✦ 送出預測並生成紀念卡</span>
+            </button>
+          </form>
         </div>
       </section>
     </div>
 
     <!-- 分頁三：抓週預測結果排名 ＆ 親友祝福牆 -->
-    <div id="pageView-wishes" class="tab-header-gap hidden space-y-8">
-      <section id="ranking-section" class="scroll-mt-20">
-        <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft overflow-hidden">
-          <div class="relative bg-gradient-to-r from-[#5B6E82] via-[#6E8195] to-[#5B6E82] px-6 py-10 sm:py-12 text-center text-white overflow-hidden">
-            <svg class="absolute top-5 left-6 w-6 h-6 text-[#F5DC9B] star-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
-            <svg class="absolute bottom-5 right-8 w-7 h-7 text-[#F5DC9B] star-twinkle-delay" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
-
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm tracking-widest text-[#FBF8F1] mb-4">
-              <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
-
-            <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
-              親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
-              誠摯邀請您共襄盛舉，一起見證 Howie 抓週的重要時刻！
-            </p>
-
-            <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-5 py-2.5 rounded-2xl bg-[#2E3A46]/35 border border-white/20 text-sm sm:text-base">
-              <span class="px-3.5 py-1 rounded-full bg-[#C8A86B] text-white font-bold shadow-sm">Howie</span>
-              <span class="text-white/50">・</span>
-              <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Ray</span>
-              <span class="text-white/50">・</span>
-              <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Joyce</span>
-              <span class="text-xs sm:text-sm text-[#EEF2F6] ml-0.5">誠摯敬邀</span>
-            </div>
-          </div>
-
-          <div class="p-5 sm:p-8 space-y-6">
-            <div class="relative flex flex-col items-center justify-center gap-2 border-b border-[#F0E8D8] pb-4 text-center">
-              <div class="text-center">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-2">
-                  ✦ ITEMS RANKING ✦
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">抓週預測結果總排名</h2>
-              </div>
-              <span id="totalVotesBadge" class="sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2 px-4 py-1.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs sm:text-sm font-extrabold">
+    <div id="pageView-wishes" class="hidden space-y-6 sm:space-y-8">
+      <section id="ranking-section" class="scroll-mt-24">
+        <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8 space-y-6">
+          <!-- 改用三欄 Grid 對齊，避免平板視窗標題與按鈕重疊 -->
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-[#F0E8D8] pb-4">
+            <div class="flex justify-center md:justify-start order-2 md:order-1">
+              
+<span id="totalVotesBadge" class="px-4 py-1.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs sm:text-sm font-extrabold whitespace-nowrap">
                 總預測數：0 票
               </span>
-              <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2">
-                <span id="lastUpdatedText" class="hidden xl:inline text-xs text-[#6E8195] font-medium">資料載入中...</span>
-                <button type="button" onclick="refreshWishPageData()" class="px-3.5 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/70 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap">
-                  <svg id="refreshIcon" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><polyline points="21 3 21 9 15 9" /></svg>
-                  <span>同步最新票數</span>
-                </button>
-              </div>
+
             </div>
 
-            <div id="rankingGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5"></div>
+            <div class="text-center order-1 md:order-2">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-1.5">
+                ✦ ITEMS RANKING ✦
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">抓週預測結果總排名</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-end gap-2 order-3">
+              <span id="lastUpdatedText" class="hidden lg:inline text-xs text-[#6E8195] font-medium whitespace-nowrap">資料載入中...</span>
+              <button type="button" onclick="refreshWishPageData()" class="px-3.5 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/70 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap">
+                <svg id="refreshIcon" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><polyline points="21 3 21 9 15 9" /></svg>
+                <span>同步最新票數</span>
+              </button>
+            </div>
           </div>
+
+          <div id="rankingGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5"></div>
         </div>
       </section>
 
-      <section id="wishes-section" class="scroll-mt-20">
+      <section id="wishes-section" class="scroll-mt-24">
         <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-5 sm:p-8 space-y-6">
-          <div class="relative flex flex-col items-center justify-center gap-2 border-b border-[#F0E8D8] pb-4 text-center">
-            <div class="text-center">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#6E8195] text-xs font-bold tracking-wider mb-2">
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-[#F0E8D8] pb-4">
+            <div class="flex justify-center md:justify-start order-2 md:order-1">
+              <span id="wishesCountBadge" class="px-4 py-1.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs sm:text-sm font-extrabold whitespace-nowrap">
+                共 0 則祝福
+              </span>
+            </div>
+
+            <div class="text-center order-1 md:order-2">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-1.5">
                 ✦ FAMILY WISHES WALL ✦
               </span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">親友祝福牆</h2>
               <p class="text-xs sm:text-sm text-[#6E8195] mt-1">來自家人與親友對 Howie 滿一歲的溫暖期許與祝福</p>
             </div>
-            <span id="wishesCountBadge" class="sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2 px-4 py-1.5 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs sm:text-sm font-extrabold">
-              共 0 則祝福
-            </span>
+
+            <div class="hidden md:block order-3"></div>
           </div>
 
           <div id="wishesWallGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -704,155 +667,124 @@
     </div>
 
     <!-- 分頁四：桌位管理 -->
-    <div id="pageView-seating" class="tab-header-gap hidden space-y-6">
-      <section id="seating-section" class="scroll-mt-20">
-        <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft overflow-hidden">
-          <div class="relative bg-gradient-to-r from-[#5B6E82] via-[#6E8195] to-[#5B6E82] px-6 py-10 sm:py-12 text-center text-white overflow-hidden">
-            <svg class="absolute top-5 left-6 w-6 h-6 text-[#F5DC9B] star-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
-            <svg class="absolute bottom-5 right-8 w-7 h-7 text-[#F5DC9B] star-twinkle-delay" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" /></svg>
-
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm tracking-widest text-[#FBF8F1] mb-4">
-              <span>✦</span><span>HOWIE'S FIRST BIRTHDAY CEREMONY</span><span>✦</span>
+    <div id="pageView-seating" class="hidden space-y-6">
+      <section id="seating-section" class="scroll-mt-24">
+        <div class="rounded-3xl bg-white/95 border border-[#EAE1D0] shadow-soft p-4 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-[#F0E8D8] pb-4">
+            <div class="flex justify-center md:justify-start order-2 md:order-1">
+              <button type="button" onclick="reloadSeatingFromSheet()" class="px-3.5 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/70 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap">
+                <svg id="seatingRefreshIcon" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><polyline points="21 3 21 9 15 9" /></svg>
+                <span>重新載入名單</span>
+              </button>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-wide text-white drop-shadow-sm">Howie 抓週活動</h1>
+            <div class="text-center order-1 md:order-2">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#6E8195] text-xs font-bold tracking-wider mb-1.5">
+                ✦ SEATING ARRANGEMENT ✦
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">宴會桌位</h2>
+            </div>
 
-            <p class="mt-3 text-base sm:text-lg text-[#EEF2F6] max-w-xl mx-auto leading-relaxed">
-              親愛的家人，我們家的小寶貝 <span class="text-[#F8E2A8] font-bold">Howie</span> 即將滿一歲囉！<br class="hidden sm:inline" />
-              誠摯邀請您共襄盛舉，一起見證 Howie 抓週的重要時刻！
-            </p>
-
-            <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-5 py-2.5 rounded-2xl bg-[#2E3A46]/35 border border-white/20 text-sm sm:text-base">
-              <span class="px-3.5 py-1 rounded-full bg-[#C8A86B] text-white font-bold shadow-sm">Howie</span>
-              <span class="text-white/50">・</span>
-              <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Ray</span>
-              <span class="text-white/50">・</span>
-              <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-white font-bold">Joyce</span>
-              <span class="text-xs sm:text-sm text-[#EEF2F6] ml-0.5">誠摯敬邀</span>
+            <div id="saveSeatingSlot" class="flex justify-center md:justify-end order-3 min-h-[34px]">
+              <button id="saveSeatingBtn" type="button" onclick="saveSeatingToSheet()" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#C8A86B] to-[#B3904D] hover:from-[#B99758] hover:to-[#9F7B38] text-white text-xs sm:text-sm font-extrabold shadow-gold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
+                <span>✦ 儲存並同步</span>
+              </button>
             </div>
           </div>
 
-          <div class="px-5 sm:px-8 pt-6 pb-5 border-b border-[#F0E8D8]">
-            <div class="relative flex flex-col items-center justify-center gap-2 text-center">
-              <div class="text-center">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBF8F1] border border-[#EAE1D0] text-[#9F7B38] text-xs font-bold tracking-wider mb-2">
-                  ✦ SEATING ARRANGEMENT ✦
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2E3A46]">宴會桌位</h2>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2">
-                <button id="saveSeatingBtn" type="button" onclick="saveSeatingToSheet()" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#C8A86B] to-[#B3904D] hover:from-[#B99758] hover:to-[#9F7B38] text-white text-xs sm:text-sm font-extrabold shadow-gold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
-                  <span>✦ 儲存並同步</span>
-                </button>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-center gap-2 sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2">
-                <button type="button" onclick="reloadSeatingFromSheet()" class="px-3.5 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/70 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap">
-                  <svg id="seatingRefreshIcon" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><polyline points="21 3 21 9 15 9" /></svg>
-                  <span>重新載入名單</span>
-                </button>
-              </div>
+          <div class="rounded-2xl bg-[#FBF8F1] border border-[#EAE1D0] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 font-bold text-[#55677A]">
+              <span>總賓客數：<strong id="seatStatTotal" class="text-[#2E3A46]">0</strong> 人</span>
+              <span>已排座位：<strong id="seatStatSeated" class="text-[#9F7B38]">3</strong> / 22 席</span>
+              <span>未排座位：<strong id="seatStatUnseated" class="text-[#6E8195]">0</strong> 人</span>
             </div>
+            <span id="seatingSyncStatus" class="text-xs text-[#8A7D68]"></span>
           </div>
 
-          <div class="p-5 sm:p-7 space-y-6">
-            <div class="rounded-2xl bg-[#FBF8F1] border border-[#EAE1D0] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <div class="flex flex-wrap items-center gap-3 sm:gap-5 font-bold text-[#55677A]">
-                <span>總賓客數：<strong id="seatStatTotal" class="text-[#2E3A46]">0</strong> 人</span>
-                <span>已排座位：<strong id="seatStatSeated" class="text-[#9F7B38]">3</strong> / 22 席</span>
-                <span>未排座位：<strong id="seatStatUnseated" class="text-[#6E8195]">0</strong> 人</span>
+          <div id="guestPoolDropzone" ondragover="handlePoolDragOver(event)" ondragleave="handlePoolDragLeave(event)" ondrop="handlePoolDrop(event)" class="rounded-2xl bg-[#FBF8F1] border-2 border-[#EAE1D0] p-4 sm:p-6 space-y-4 transition">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3.5">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">賓客列表</h2>
+                  <span id="guestListCountBadge" class="px-2.5 py-0.5 rounded-full bg-[#EEF2F6] text-[#55677A] text-xs font-extrabold">0 位</span>
+                </div>
+                <p class="text-xs sm:text-sm text-[#6E8195] mt-1">
+                  可直接拖曳名牌至下方圓桌座位，或點擊選取名牌後再點擊圓桌座位入座（點擊桌位右上角x或拖回此區可取消入座）。
+                </p>
               </div>
-              <span id="seatingSyncStatus" class="text-xs text-[#8A7D68]"></span>
+
+              <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <input id="guestSearchInput" type="text" oninput="renderGuestList()" placeholder="搜尋賓客暱稱或稱謂..." class="flex-1 sm:w-52 px-3.5 py-1.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] text-sm text-[#2E3A46]" />
+                <div class="inline-flex rounded-xl bg-[#EEF2F6] p-1 text-xs font-bold">
+                  <button type="button" id="filterBtn-all" onclick="setGuestFilter('all')" class="px-3 py-1 rounded-lg bg-[#6E8195] text-white cursor-pointer">全部</button>
+                  <button type="button" id="filterBtn-unseated" onclick="setGuestFilter('unseated')" class="px-3 py-1 rounded-lg text-[#55677A] hover:bg-white/70 cursor-pointer">未入座</button>
+                  <button type="button" id="filterBtn-seated" onclick="setGuestFilter('seated')" class="px-3 py-1 rounded-lg text-[#55677A] hover:bg-white/70 cursor-pointer">已入座</button>
+                </div>
+              </div>
             </div>
 
-            <div id="guestPoolDropzone" ondragover="handlePoolDragOver(event)" ondragleave="handlePoolDragLeave(event)" ondrop="handlePoolDrop(event)" class="rounded-2xl bg-[#FBF8F1] border-2 border-[#EAE1D0] p-4 sm:p-6 space-y-4 transition">
-              <div class="flex flex-wrap items-center justify-between gap-3 bg-[#FBF8F1] border-b border-[#E2E8F0] pb-3.5">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h2 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">賓客列表</h2>
-                    <span id="guestListCountBadge" class="px-2.5 py-0.5 rounded-full bg-[#EEF2F6] text-[#55677A] text-xs font-extrabold">0 位</span>
-                  </div>
-                  <p class="text-xs sm:text-sm text-[#6E8195] mt-1">
-                    可直接拖曳名牌至下方圓桌座位，或點擊選取名牌後再點擊圓桌座位入座（點擊桌位右上角x或拖回此區可取消入座）。
-                  </p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                  <input id="guestSearchInput" type="text" oninput="renderGuestList()" placeholder="搜尋賓客暱稱或稱謂..." class="flex-1 sm:w-52 px-3.5 py-1.5 rounded-xl bg-white border border-[#CFD7E0] focus:outline-none focus:border-[#C8A86B] text-sm text-[#2E3A46]" />
-                  <div class="inline-flex rounded-xl bg-[#EEF2F6] p-1 text-xs font-bold">
-                    <button type="button" id="filterBtn-all" onclick="setGuestFilter('all')" class="px-3 py-1 rounded-lg bg-[#6E8195] text-white cursor-pointer">全部</button>
-                    <button type="button" id="filterBtn-unseated" onclick="setGuestFilter('unseated')" class="px-3 py-1 rounded-lg text-[#55677A] hover:bg-white/70 cursor-pointer">未入座</button>
-                    <button type="button" id="filterBtn-seated" onclick="setGuestFilter('seated')" class="px-3 py-1 rounded-lg text-[#55677A] hover:bg-white/70 cursor-pointer">已入座</button>
-                  </div>
-                </div>
-              </div>
-
-              <div id="selectionBanner" class="hidden rounded-2xl bg-[#6E8195] text-white px-4 py-2.5 flex items-center justify-between gap-3 shadow-sm">
-                <span id="selectionBannerText" class="text-xs sm:text-sm font-bold leading-snug"></span>
-                <button id="cancelSelectionBtn" type="button" onclick="clearSeatSelection()" class="shrink-0 px-3.5 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition cursor-pointer">
-                  取消選取
-                </button>
-              </div>              
-
-              <div id="seatingGuestList" class="flex flex-wrap gap-2.5 max-h-[260px] overflow-y-auto pr-1 p-1.5"></div>
+            <div id="selectionBanner" class="hidden rounded-2xl bg-[#6E8195] text-white px-4 py-2.5 flex items-center justify-between gap-3 shadow-sm">
+              <span id="selectionBannerText" class="text-xs sm:text-sm font-bold leading-snug text-left"></span>
+              <button id="cancelSelectionBtn" type="button" onclick="clearSeatSelection()" class="shrink-0 px-3.5 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition cursor-pointer">
+                取消選取
+              </button>
             </div>
 
-            <div class="rounded-2xl bg-[#FBF8F1] border-2 border-[#EAE1D0] p-4 sm:p-6 space-y-6">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
-                <div>
-                  <h2 class="text-lg sm:text-xl font-extrabold text-[#2E3A46]">現場桌位配置（上方舞台・下方左右各一圓桌）</h2>
+            <div id="seatingGuestList" class="flex flex-wrap gap-2.5 max-h-[260px] overflow-y-auto pr-1 p-1.5"></div>
+          </div>
+
+          <div class="rounded-2xl bg-[#FBF8F1] border-2 border-[#EAE1D0] p-3 sm:p-6 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3 px-1 sm:px-0">
+              <h2 class="text-base sm:text-xl font-extrabold text-[#2E3A46]">現場桌位配置（上方舞台・下方左右各一圓桌）</h2>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#C8A86B]/20 text-[#8A6623] border border-[#C8A86B]/50">● 固定主桌席</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#6E8195]/15 text-[#4E6378] border border-[#6E8195]/40">● 已排賓客</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#8A99A8] border border-dashed border-[#CBD5E1]">○ 空位</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center">
+              <div class="w-full max-w-md h-20 rounded-2xl bg-gradient-to-b from-[#4A5B6D] to-[#364452] border-2 border-[#C8A86B] shadow-md flex flex-col items-center justify-center text-white relative">
+                <span class="text-[11px] tracking-[0.28em] text-[#F5DC9B] font-bold uppercase">MAIN STAGE</span>
+                <span class="text-lg sm:text-xl font-extrabold tracking-widest mt-0.5">方形主舞台區</span>
+                <div class="absolute -bottom-3 px-3 py-0.5 rounded-full bg-[#C8A86B] text-white text-[11px] font-bold shadow-sm">
+                  ▼ 面向賓客席 ▼
                 </div>
-                <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#C8A86B]/20 text-[#8A6623] border border-[#C8A86B]/50">● 固定主桌席</span>
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#6E8195]/15 text-[#4E6378] border border-[#6E8195]/40">● 已排賓客</span>
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#8A99A8] border border-dashed border-[#CBD5E1]">○ 空位</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 pt-2">
+              <div class="rounded-2xl bg-white border-2 border-[#C8A86B] p-3 sm:p-4 shadow-sm flex flex-col items-center overflow-hidden">
+                <div class="w-full flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-1 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] text-xs font-extrabold">
+                    第一桌（主桌・11 席）
+                  </span>
+                  <span id="table1CountBadge" class="text-xs font-bold text-[#6E8195]">已坐 3 / 11 人</span>
+                </div>
+
+                <div id="roundTable1" class="relative w-[280px] h-[280px] sm:w-[330px] sm:h-[330px] my-1.5 select-none">
+                  <div class="absolute inset-[68px] sm:inset-[74px] rounded-full bg-gradient-to-br from-[#FBF8F1] to-[#F3E9D2] border-4 border-[#C8A86B] shadow-inner flex flex-col items-center justify-center text-center p-2">
+                    <span class="text-sm sm:text-base font-extrabold text-[#2E3A46] mt-0.5">第一桌</span>
+                    <span class="text-[10px] text-[#7A5C24] mt-0.5 leading-tight">共 11 席</span>
+                  </div>
+                  <div id="table1SeatsLayer" class="absolute inset-0"></div>
                 </div>
               </div>
 
-              <div class="flex flex-col items-center">
-                <div class="w-full max-w-md h-20 rounded-2xl bg-gradient-to-b from-[#4A5B6D] to-[#364452] border-2 border-[#C8A86B] shadow-md flex flex-col items-center justify-center text-white relative">
-                  <span class="text-[11px] tracking-[0.28em] text-[#F5DC9B] font-bold uppercase">MAIN STAGE</span>
-                  <span class="text-lg sm:text-xl font-extrabold tracking-widest mt-0.5">方形主舞台區</span>
-                  <div class="absolute -bottom-3 px-3 py-0.5 rounded-full bg-[#C8A86B] text-white text-[11px] font-bold shadow-sm">
-                    ▼ 面向賓客席 ▼
-                  </div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-                <div class="rounded-2xl bg-white border-2 border-[#C8A86B] p-4 shadow-sm flex flex-col items-center overflow-hidden">
-                  <div class="w-full flex items-center justify-between gap-2 mb-2">
-                    <span class="px-2.5 py-1 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] text-xs font-extrabold">
-                      第一桌（主桌・11 席）
-                    </span>
-                    <span id="table1CountBadge" class="text-xs font-bold text-[#6E8195]">已坐 3 / 11 人</span>
-                  </div>
-
-                  <div id="roundTable1" class="relative w-[300px] h-[300px] sm:w-[330px] sm:h-[330px] my-1.5 select-none">
-                    <div class="absolute inset-[74px] rounded-full bg-gradient-to-br from-[#FBF8F1] to-[#F3E9D2] border-4 border-[#C8A86B] shadow-inner flex flex-col items-center justify-center text-center p-2">
-                      <span class="text-sm sm:text-base font-extrabold text-[#2E3A46] mt-0.5">第一桌</span>
-                      <span class="text-[10px] text-[#7A5C24] mt-0.5 leading-tight">共 11 席</span>
-                    </div>
-                    <div id="table1SeatsLayer" class="absolute inset-0"></div>
-                  </div>
+              <div class="rounded-2xl bg-white border-2 border-[#6E8195] p-3 sm:p-4 shadow-sm flex flex-col items-center overflow-hidden">
+                <div class="w-full flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#4E6378] text-xs font-extrabold">
+                    第二桌（親友桌・11 席）
+                  </span>
+                  <span id="table2CountBadge" class="text-xs font-bold text-[#6E8195]">已坐 0 / 11 人</span>
                 </div>
 
-                <div class="rounded-2xl bg-white border-2 border-[#6E8195] p-4 shadow-sm flex flex-col items-center overflow-hidden">
-                  <div class="w-full flex items-center justify-between gap-2 mb-2">
-                    <span class="px-2.5 py-1 rounded-full bg-[#EEF2F6] border border-[#D8E1EB] text-[#4E6378] text-xs font-extrabold">
-                      第二桌（親友桌・11 席）
-                    </span>
-                    <span id="table2CountBadge" class="text-xs font-bold text-[#6E8195]">已坐 0 / 11 人</span>
+                <div id="roundTable2" class="relative w-[280px] h-[280px] sm:w-[330px] sm:h-[330px] my-1.5 select-none">
+                  <div class="absolute inset-[68px] sm:inset-[74px] rounded-full bg-gradient-to-br from-[#F8FAFC] to-[#E8EEF5] border-4 border-[#6E8195] shadow-inner flex flex-col items-center justify-center text-center p-2">
+                    <span class="text-sm sm:text-base font-extrabold text-[#2E3A46] mt-0.5">第二桌</span>
+                    <span class="text-[10px] text-[#6E8195] mt-0.5 leading-tight">共 11 席</span>
                   </div>
-
-                  <div id="roundTable2" class="relative w-[300px] h-[300px] sm:w-[330px] sm:h-[330px] my-1.5 select-none">
-                    <div class="absolute inset-[74px] rounded-full bg-gradient-to-br from-[#F8FAFC] to-[#E8EEF5] border-4 border-[#6E8195] shadow-inner flex flex-col items-center justify-center text-center p-2">
-                      <span class="text-sm sm:text-base font-extrabold text-[#2E3A46] mt-0.5">第二桌</span>
-                      <span class="text-[10px] text-[#6E8195] mt-0.5 leading-tight">共 11 席</span>
-                    </div>
-                    <div id="table2SeatsLayer" class="absolute inset-0"></div>
-                  </div>
+                  <div id="table2SeatsLayer" class="absolute inset-0"></div>
                 </div>
               </div>
             </div>
@@ -863,20 +795,20 @@
 
   </main>
 
-  <footer class="text-center text-xs sm:text-sm text-[#6E8195] pt-2 pb-6 space-y-1">
+  <footer class="relative z-10 text-center text-xs sm:text-sm text-[#6E8195] pt-2 pb-6 space-y-1">
     <p class="font-bold text-[#55677A]">✦ Howie's 1st Birthday Celebration ✦</p>
     <p>2027.02.21 (SUN) ・ 台北六福萬怡酒店 ・ Howie ・ Ray ・ Joyce 敬邀</p>
   </footer>
 
   <!-- 樓層動線圖全螢幕放大檢視 Modal -->
   <div id="floorplanModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex flex-col">
-    <div class="flex items-center justify-between px-4 py-3 bg-[#11161D] border-b border-white/10 text-white">
-      <span class="text-sm sm:text-base font-bold">南港車站 A / B / C / P 棟立體剖面動線圖</span>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="adjustModalZoom(-0.25)" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold cursor-pointer">－ 縮小</button>
-        <button type="button" onclick="resetModalZoom()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold cursor-pointer">100%</button>
-        <button type="button" onclick="adjustModalZoom(0.25)" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold cursor-pointer">＋ 放大</button>
-        <button type="button" onclick="closeFloorplanModal()" class="ml-1 px-3.5 py-1.5 rounded-full bg-[#C8A86B] hover:bg-[#B3904D] text-white text-xs sm:text-sm font-bold cursor-pointer">✕ 關閉</button>
+    <div class="flex items-center justify-between px-4 py-3 bg-[#11161D] border-b border-white/10 text-white gap-2">
+      <span class="text-xs sm:text-base font-bold truncate">南港車站 A / B / C / P 棟立體剖面動線圖</span>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" onclick="adjustModalZoom(-0.25)" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold cursor-pointer">－</button>
+        <button type="button" onclick="resetModalZoom()" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold cursor-pointer">100%</button>
+        <button type="button" onclick="adjustModalZoom(0.25)" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold cursor-pointer">＋</button>
+        <button type="button" onclick="closeFloorplanModal()" class="ml-1 px-3 py-1.5 rounded-full bg-[#C8A86B] hover:bg-[#B3904D] text-white text-xs sm:text-sm font-bold cursor-pointer">✕ 關閉</button>
       </div>
     </div>
 
@@ -992,10 +924,12 @@
       const starBtn = document.getElementById('adminToggleStarBtn');
       const guestPool = document.getElementById('guestPoolDropzone');
       const saveSeatingBtn = document.getElementById('saveSeatingBtn');
+      const saveSeatingSlot = document.getElementById('saveSeatingSlot');
 
       if (badge) badge.classList.toggle('hidden', !isAdminMode);
       if (guestPool) guestPool.classList.toggle('hidden', !isAdminMode);
       if (saveSeatingBtn) saveSeatingBtn.classList.toggle('hidden', !isAdminMode);
+      if (saveSeatingSlot) saveSeatingSlot.classList.toggle('max-md:hidden', !isAdminMode);
 
       if (!isAdminMode) {
         selectedSeatGuestId = null;
@@ -1062,93 +996,438 @@
     };
 
     const FLOORPLAN_SVG = `
-      <svg viewBox="0 0 860 440" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#38BDF8" /></marker>
-          <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F87171" /></marker>
-        </defs>
-        <rect width="860" height="440" fill="#131921" />
-        <text x="95" y="34" fill="#F8FAFC" font-size="16" font-weight="bold" text-anchor="middle">P 棟</text>
-        <text x="235" y="34" fill="#F8FAFC" font-size="16" font-weight="bold" text-anchor="middle">C 棟</text>
-        <text x="455" y="34" fill="#F3D08A" font-size="16" font-weight="bold" text-anchor="middle">B 棟 (萬怡酒店)</text>
-        <text x="710" y="34" fill="#F8FAFC" font-size="16" font-weight="bold" text-anchor="middle">A 棟</text>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="100%" height="100%" style="background-color:#000000; 
+        font-family: &#39;Patrick Hand&#39;, &#39;Chiron GoRound TC&#39;, sans-serif;">
+          <defs>
+            
+            <marker id="arrowBlue" viewBox="0 0 14 8" refX="10.5" refY="4"
+                markerWidth="6.5" markerHeight="4" orient="auto-start-reverse"
+                markerUnits="strokeWidth">
+            <path d="M 1 1.2 L 12.8 4 L 1 6.8"
+                fill="none" stroke="context-stroke"
+                stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+            </marker>
 
-        <rect x="44" y="48" width="248" height="54" rx="8" fill="#1E2733" stroke="#334155" stroke-width="1.2" />
-        <rect x="58" y="60" width="12" height="8" rx="1.5" fill="#E2E8F0" />
-        <text x="76" y="68" fill="#CBD5E1" font-size="10">電梯 ELEVATOR</text>
-        <line x1="175" y1="68" x2="189" y2="58" stroke="#F59E0B" stroke-width="2" />
-        <text x="195" y="68" fill="#CBD5E1" font-size="10">手扶梯 ESCALATOR</text>
-        <line x1="56" y1="86" x2="76" y2="86" stroke="#38BDF8" stroke-width="3" />
-        <text x="82" y="90" fill="#7DD3FC" font-size="10">路線一 (2F連通)</text>
-        <line x1="172" y1="86" x2="192" y2="86" stroke="#F87171" stroke-width="3" />
-        <text x="198" y="90" fill="#FCA5A5" font-size="10">路線二 (1F)</text>
+            <marker id="arrowRed" viewBox="0 0 14 8" refX="10.5" refY="4"
+                markerWidth="6.5" markerHeight="4" orient="auto-start-reverse"
+                markerUnits="strokeWidth">
+            <path d="M 1 1.2 L 12.8 4 L 1 6.8"
+                fill="none" stroke="context-stroke"
+                stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+            </marker>
+            
+            <g id="dot-w">
+              <rect x="-2.2" y="-2.2" width="4.4" height="4.4" fill="#ffffff" />
+            </g>
+            
+            <g id="esc-right">
+              <line x1="-9" y1="-9" x2="9" y2="9" stroke="#ffffff" stroke-width="1.8" />
+              <line x1="-9" y1="-9" x2="-14" y2="-9" stroke="#ffffff" stroke-width="1.8" />
+              <line x1="9" y1="9" x2="14" y2="9" stroke="#ffffff" stroke-width="1.8" />
+            </g>
+            <g id="esc-left">
+              <line x1="9" y1="-9" x2="-9" y2="9" stroke="#ffffff" stroke-width="1.8" />
+              <line x1="9" y1="-9" x2="14" y2="-9" stroke="#ffffff" stroke-width="1.8" />
+              <line x1="-9" y1="9" x2="-14" y2="9" stroke="#ffffff" stroke-width="1.8" />
+            </g>
+          </defs>
 
-        <rect x="44" y="165" width="102" height="175" rx="6" fill="#232D3B" stroke="#3B4859" stroke-width="1.2" />
-        <rect x="52" y="175" width="86" height="44" rx="5" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1" />
-        <rect x="62" y="183" width="16" height="16" rx="3" fill="#0284C7" />
-        <text x="70" y="195" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">P</text>
-        <text x="108" y="195" fill="#E0F2FE" font-size="11" font-weight="bold" text-anchor="middle">立體停車場</text>
-        <text x="95" y="211" fill="#93C5FD" font-size="9.5" text-anchor="middle">7F - 12F 停車層</text>
-        <rect x="52" y="226" width="86" height="46" rx="4" fill="#18202A" />
-        <text x="95" y="253" fill="#94A3B8" font-size="10" text-anchor="middle">設備樓層 4F-6F</text>
-        <rect x="52" y="278" width="86" height="26" rx="4" fill="#1E293B" />
-        <text x="90" y="295" fill="#38BDF8" font-size="12" font-weight="bold">★</text>
-        <text x="115" y="295" fill="#E2E8F0" font-size="10.5" font-weight="bold">2F</text>
-        <rect x="52" y="309" width="86" height="26" rx="4" fill="#1E293B" />
-        <text x="90" y="326" fill="#F87171" font-size="12" font-weight="bold">★</text>
-        <text x="115" y="326" fill="#E2E8F0" font-size="10.5" font-weight="bold">1F</text>
+          
+          <g fill="#ffffff" font-size="38" font-weight="300" text-anchor="middle">
+            <text x="128" y="120">P<tspan font-size="18" dx="4">棟</tspan></text>
+            <text x="328" y="120">C<tspan font-size="18" dx="4">棟</tspan></text>
+            <text x="615" y="120">B<tspan font-size="18" dx="4">棟</tspan></text>
+            <text x="975" y="120">A<tspan font-size="18" dx="4">棟</tspan></text>
+          </g>
 
-        <rect x="166" y="122" width="138" height="218" rx="6" fill="#232D3B" stroke="#3B4859" stroke-width="1.2" />
-        <rect x="172" y="128" width="126" height="42" rx="4" fill="#D97706" />
-        <text x="235" y="153" fill="#FFFFFF" font-size="11.5" font-weight="bold" text-anchor="middle">喜樂時代影城 11F-14F</text>
-        <rect x="172" y="174" width="126" height="44" rx="4" fill="#9A4E1C" />
-        <text x="235" y="200" fill="#FFEDD5" font-size="11.5" font-weight="bold" text-anchor="middle">食尚餐飲 7F-10F</text>
-        <rect x="172" y="222" width="126" height="52" rx="4" fill="#2E3A49" />
-        <text x="235" y="252" fill="#CBD5E1" font-size="11" font-weight="bold" text-anchor="middle">CITYLINK C棟商場</text>
-        <rect x="172" y="278" width="126" height="26" rx="4" fill="#1E293B" />
-        <text x="195" y="295" fill="#94A3B8" font-size="10.5" font-weight="bold">2F</text>
-        <rect x="172" y="309" width="126" height="26" rx="4" fill="#1E293B" />
-        <text x="195" y="326" fill="#94A3B8" font-size="10.5" font-weight="bold">1F</text>
-        <rect x="146" y="283" width="20" height="14" fill="#334155" />
-        <line x1="308" y1="316" x2="328" y2="316" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3" />
-        <line x1="308" y1="322" x2="328" y2="322" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3" />
-        <line x1="308" y1="328" x2="328" y2="328" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3" />
+          
+          <g transform="translate(62, 166)">
+            
+            <rect x="0" y="0" width="370" height="58" fill="#1a1a1a" stroke="#777777" stroke-width="1" />
+            <rect x="0" y="0" width="18" height="58" fill="#8c8c8c" />
+            <text x="9" y="24" fill="#1a1a1a" font-size="11" font-weight="bold" text-anchor="middle">圖</text>
+            <text x="9" y="42" fill="#1a1a1a" font-size="11" font-weight="bold" text-anchor="middle">示</text>
+            
+            <rect x="32" y="13" width="32" height="10" fill="#525252" />
+            <rect x="45" y="15" width="6" height="6" fill="#ffffff" />
+            <text x="72" y="22" fill="#ffffff" font-size="11">電梯位置 <tspan font-size="10" fill="#dddddd">ELEVATOR</tspan></text>
+            
+            <g transform="translate(230, 18)">
+              <path d="M -18,-8 L -10,-8 L 8,10 L 18,10" fill="none" stroke="#ffffff" stroke-width="2" />
+              <path d="M -12,-5 L -6,1" fill="none" stroke="#d5a365" stroke-width="2" />
+              <text x="26" y="4" fill="#ffffff" font-size="11">手扶梯 <tspan font-size="10" fill="#dddddd">ESCALATOR</tspan></text>
+            </g>
+            
+            <rect x="32" y="34" width="32" height="10" fill="#7ec9b8" />
+            <text x="72" y="43" fill="#ffffff" font-size="11">藝術空間/廣場 <tspan font-size="10" fill="#dddddd">ART SPACE</tspan></text>
+          </g>
 
-        <rect x="332" y="48" width="246" height="292" rx="8" fill="#26303D" stroke="#C8A86B" stroke-width="1.6" />
-        <text x="455" y="76" fill="#F3D08A" font-size="15" font-weight="bold" text-anchor="middle">台北六福萬怡酒店</text>
-        <text x="455" y="93" fill="#CBD5E1" font-size="10" letter-spacing="1.5" text-anchor="middle">COURTYARD BY MARRIOTT</text>
-        <text x="455" y="135" fill="#94A3B8" font-size="10.5" text-anchor="middle">客房樓層 11F - 30F</text>
-        <line x1="348" y1="168" x2="562" y2="168" stroke="#3B4859" stroke-width="1" />
-        <text x="360" y="187" fill="#E2E8F0" font-size="11" font-weight="bold">9F 宴會廳 BANQUET HALL</text>
-        <text x="360" y="206" fill="#E2E8F0" font-size="11" font-weight="bold">8F 中餐廳 CHINESE RESTAURANT</text>
-        <rect x="348" y="214" width="214" height="30" rx="6" fill="#594A2E" stroke="#E5C57B" stroke-width="1.5" />
-        <text x="455" y="233" fill="#FFF7DC" font-size="12" font-weight="bold" text-anchor="middle">★ 7F 台北六福萬怡酒店大廳 ★</text>
-        <rect x="348" y="250" width="214" height="24" rx="4" fill="#18202A" />
-        <text x="455" y="266" fill="#94A3B8" font-size="10" text-anchor="middle">設備樓層 5F - 6F</text>
-        <rect x="348" y="309" width="214" height="26" rx="4" fill="#1E293B" />
-        <text x="455" y="326" fill="#F8FAFC" font-size="11.5" font-weight="bold" text-anchor="middle">1F 台北六福萬怡迎賓大廳</text>
+          
 
-        <rect x="602" y="48" width="214" height="292" rx="8" fill="#232D3B" stroke="#3B4859" stroke-width="1.2" />
-        <text x="709" y="80" fill="#E2E8F0" font-size="14" font-weight="bold" text-anchor="middle">辦公大樓</text>
-        <text x="709" y="96" fill="#94A3B8" font-size="10" text-anchor="middle">OFFICE TOWER</text>
-        <text x="709" y="233" fill="#CBD5E1" font-size="11" font-weight="bold" text-anchor="middle">7F 辦公大廳</text>
-        <rect x="614" y="278" width="190" height="26" rx="4" fill="#1E293B" />
-        <text x="709" y="295" fill="#E2E8F0" font-size="10.5" font-weight="bold" text-anchor="middle">2F TSUTAYA BOOKSTORE</text>
-        <rect x="614" y="309" width="190" height="26" rx="4" fill="#1E293B" />
-        <text x="709" y="326" fill="#CBD5E1" font-size="10.5" font-weight="bold" text-anchor="middle">1F CITYLINK A棟</text>
+          
+          <g id="building-P">
+            <rect x="62" y="380" width="134" height="168" fill="#8d8f92" /> 
+            <rect x="62" y="548" width="134" height="98" fill="#3b3d40" />  
+            <rect x="62" y="646" width="134" height="26" fill="#b3b5b8" />  
+            
+            <rect x="74" y="394" width="18" height="18" fill="#3292d4" rx="2" />
+            <text x="83" y="408" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">P</text>
+            <text x="74" y="425" fill="#ffffff" font-size="11" font-weight="bold">立體停車場</text>
+            <text x="74" y="436" fill="#e6e6e6" font-size="8.5">PARKING GARAGE</text>
+            
+            <circle cx="79" cy="563" r="4.5" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="2,1" />
+            <text x="74" y="582" fill="#ffffff" font-size="10.5" font-weight="bold">設備樓層</text>
+            <text x="74" y="592" fill="#dddddd" font-size="8">EQUIPMENT FLOOR</text>
+          
+            <text x="85" y="658" fill="#1a1a1a" font-size="10" font-weight="bold">出入口</text>
+            <text x="85" y="667" fill="#333333" font-size="7.5">DOORWAY</text>
+            <path d="M 68,653 L 78,653 M 75,650 L 78,653 L 75,656 M 78,661 L 68,661 M 71,658 L 68,661 L 71,664" stroke="#1a1a1a" stroke-width="1.2" fill="none" />
+          </g>
 
-        <rect x="44" y="348" width="772" height="34" rx="5" fill="#17326B" stroke="#254E9B" stroke-width="1" />
-        <text x="62" y="369" fill="#93C5FD" font-size="11.5" font-weight="bold">B1F</text>
-        <text x="455" y="369" fill="#EFF6FF" font-size="11.5" font-weight="bold" text-anchor="middle">捷運南港站 MRT | 環球購物中心 | 計程車乘車處</text>
+          
+          <g id="building-C">
+            <rect x="220" y="332" width="212" height="96" fill="#efb843" /> 
+            <text x="236" y="360" fill="#ffffff" font-size="14" font-weight="bold">喜樂時代影城</text>
+            <text x="236" y="375" fill="#ffffff" font-size="12" letter-spacing="0.5">CENTURY ASIA</text>
 
-        <rect x="44" y="388" width="772" height="34" rx="5" fill="#102554" stroke="#1E408A" stroke-width="1" />
-        <text x="62" y="409" fill="#93C5FD" font-size="11.5" font-weight="bold">B2F</text>
-        <text x="455" y="409" fill="#EFF6FF" font-size="11.5" font-weight="bold" text-anchor="middle">台鐵 TRA | 高鐵 THSR | 車站大廳 STATION HALL</text>
+            <rect x="220" y="428" width="212" height="96" fill="#df7a42" /> 
+            <text x="275" y="454" fill="#ffffff" font-size="13" font-weight="bold">食尚餐飲</text>
+            <text x="275" y="468" fill="#ffffff" font-size="11">GOURMET</text>
 
-        <path d="M105 291 L536 291 L536 244" fill="none" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)" />
-        <path d="M105 322 L366 322" fill="none" stroke="#F87171" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowRed)" />
-      </svg>
-    `;
+            <rect x="220" y="524" width="212" height="96" fill="#8d8f92" /> 
+            <rect x="175" y="620" width="257" height="26" fill="#b3b5b8" /> 
+            <rect x="220" y="646" width="212" height="26" fill="#d9dadb" /> 
+          </g>
+
+          
+          <g id="connected-AB-1F-3F">
+            <rect x="432" y="596" width="662" height="24" fill="#8d8f92" /> 
+            <rect x="432" y="620" width="662" height="26" fill="#b3b5b8" /> 
+            <rect x="432" y="646" width="662" height="26" fill="#d9dadb" /> 
+          </g>
+
+          
+          <g id="building-B">
+            <rect x="481" y="166" width="268" height="358" fill="#595a5c" /> 
+            <rect x="481" y="524" width="268" height="72" fill="#3b3d40" />  
+
+            
+            <text x="638" y="196" fill="#c78d4e" font-size="16" font-weight="bold" text-anchor="end">萬怡酒店</text>
+            <text x="638" y="214" fill="#c78d4e" font-size="17" letter-spacing="2" text-anchor="end">COURTYARD</text>
+            <text x="638" y="224" fill="#c78d4e" font-size="7" letter-spacing="1" text-anchor="end">BY MARRIOTT</text>
+            <text x="638" y="246" fill="#ffffff" font-size="10" text-anchor="end">台北六福</text>
+            <text x="638" y="257" fill="#ffffff" font-size="10" text-anchor="end">Taipei</text>
+            <text x="667" y="308" fill="#ffffff" font-size="11" font-weight="bold">客房樓層</text>
+            <text x="667" y="319" fill="#dddddd" font-size="8.5">GUEST ROOMS</text>
+            <text x="667" y="420" fill="#ffffff" font-size="11" font-weight="bold">健身中心</text>
+            <text x="667" y="431" fill="#dddddd" font-size="8.5">FITNESS CENTER</text>
+
+            
+            <text x="492" y="468" fill="#ffffff" font-size="9.5">9F 宴會廳 <tspan fill="#cccccc" font-size="8">BANQUET HALL</tspan></text>
+            <text x="492" y="492" fill="#ffffff" font-size="9.5">8F 中餐廳 <tspan fill="#cccccc" font-size="8">CHINESE RESTAURANT</tspan></text>
+            <text x="492" y="516" fill="#ffffff" font-size="9.5">7F 全日餐廳 <tspan fill="#cccccc" font-size="8">ALL DAY DINING</tspan></text>
+            <text x="668" y="510" fill="#ffffff" font-size="10" font-weight="bold">台北六福萬怡</text>
+            <text x="668" y="521" fill="#ffffff" font-size="10" font-weight="bold">酒店大廳</text>
+
+            
+            <circle cx="552" cy="566" r="4" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2,1" />
+            <text x="562" y="570" fill="#ffffff" font-size="10">設備樓層 <tspan fill="#cccccc" font-size="8">EQUIPMENT FLOOR</tspan></text>
+
+            
+            <text x="650" y="663" fill="#1a1a1a" font-size="10.5" font-weight="bold" text-anchor="middle">台北六福萬怡迎賓大廳</text>
+
+            
+            <rect x="749" y="646.5" width="105" height="26" fill="#7ec9b8" />
+            <text x="802" y="663" fill="#1a1a1a" font-size="10" font-weight="bold" text-anchor="middle">AB棟廣場</text>
+          </g>
+
+          
+          <g id="building-A">
+            <rect x="854" y="166" width="240" height="65" fill="#8d8f92" />
+            <rect x="854" y="230" width="240" height="106" fill="#a7a9ac" /> 
+            <rect x="854" y="272" width="240" height="252" fill="#8d8f92" /> 
+            <text x="1084" y="206" fill="#ffffff" font-size="20" font-weight="bold" text-anchor="end">辦公大樓</text>
+            <text x="1084" y="220" fill="#e6e6e6" font-size="10.5" letter-spacing="1" text-anchor="end">OFFICE TOWER</text>
+            
+            <text x="938" y="258" fill="#0071c5" font-size="20" font-weight="bold">intel.</text>
+            <g transform="translate(998, 240)">
+              <polygon points="0,9 9,0 18,9 9,18" fill="#db0011" />
+              <polygon points="9,0 18,9 27,0" fill="#ffffff" />
+              <polygon points="9,18 18,9 27,18" fill="#ffffff" />
+              <polygon points="18,9 27,0 36,9 27,18" fill="#db0011" />
+              <text x="18" y="28" fill="#1a1a1a" font-size="9" font-weight="bold" text-anchor="middle">HSBC</text>
+            </g>
+            <text x="1048" y="255" fill="#1f4e3d" font-size="18" font-weight="bold">OBI</text>
+            <text x="1048" y="264" fill="#1f4e3d" font-size="7" font-weight="bold">PHARMA</text>
+
+            
+            <rect x="749" y="500" width="105" height="24" fill="#3b3d40" />
+            <text x="802" y="510" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">轉接層</text>
+            <text x="802" y="520" fill="#cccccc" font-size="7" text-anchor="middle">TRANSFER FLOOR</text>
+
+            
+            
+            <text x="890" y="516" fill="#ffffff" font-size="9.5">7F 辦公大廳 <tspan fill="#dddddd" font-size="8">OFFICE COUNTER</tspan></text>
+
+            
+            <rect x="854" y="524" width="240" height="72" fill="#3b3d40" />
+            <circle cx="928" cy="566" r="4" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2,1" />
+            <text x="938" y="570" fill="#ffffff" font-size="10">設備樓層 <tspan fill="#cccccc" font-size="8">EQUIPMENT FLOOR</tspan></text>
+
+            
+            <text x="944" y="638" fill="#1a1a1a" font-size="9.5" font-weight="bold" text-anchor="middle">TSUTAYA BOOKSTORE</text>
+          </g>
+
+          
+          <g id="basement-levels">
+            <rect x="477" y="672" width="617" height="24" fill="#3a92ce" /> 
+            <rect x="477" y="696" width="617" height="24" fill="#2981bf" /> 
+            <rect x="477" y="720" width="617" height="24" fill="#1c6da8" /> 
+            
+            <g fill="#ffffff" font-size="10" font-weight="bold">
+              <text x="488" y="688">B1夾F</text><text x="492" y="712">B1F</text><text x="492" y="736">B2F</text>
+              <text x="1056" y="688">B1夾F</text><text x="1062" y="712">B1F</text><text x="1062" y="736">B2F</text>
+            </g>
+            
+            <g transform="translate(705, 677)">
+              <rect x="0" y="0" width="14" height="14" fill="#ffffff" rx="2" />
+              <text x="7" y="10.5" fill="#1a1a1a" font-size="9" font-weight="bold" text-anchor="middle">T</text>
+              <text x="20" y="11" fill="#ffffff" font-size="10">計程車 <tspan font-size="8">TAXI</tspan></text>
+            </g>
+            
+            <g transform="translate(705, 701)">
+              <rect x="0" y="0" width="14" height="14" fill="#ffffff" rx="2" />
+              <path d="M 3,10 L 3,4 Q 7,2 11,4 L 11,10 M 5,10 L 4,12 M 9,10 L 10,12" stroke="#1c6da8" stroke-width="1.2" fill="none" />
+              <text x="20" y="11" fill="#ffffff" font-size="10">捷運 <tspan font-size="8">MRT</tspan></text>
+            </g>
+            
+            <g transform="translate(705, 725)">
+              <circle cx="7" cy="7" r="6" fill="none" stroke="#ffffff" stroke-width="1.2" />
+              <line x1="7" y1="1" x2="7" y2="13" stroke="#ffffff" stroke-width="1" />
+              <line x1="1" y1="7" x2="13" y2="7" stroke="#ffffff" stroke-width="1" />
+              <text x="20" y="11" fill="#ffffff" font-size="10">台鐵 <tspan font-size="8">TRA</tspan></text>
+              <path d="M 76,10 L 90,4 L 94,4 L 84,10 Z" fill="#e54d38" />
+              <text x="100" y="11" fill="#ffffff" font-size="10">高鐵 <tspan font-size="8">THSR</tspan></text>
+              <text x="155" y="11" fill="#ffffff" font-size="10">車站大廳 <tspan font-size="8">STATION HALL</tspan></text>
+            </g>
+          </g>
+
+          
+          <g stroke="#ffffff" stroke-opacity="1" stroke-width="0.4">
+            <line x1="221" y1="548" x2="432" y2="548" />
+            <line x1="221" y1="572" x2="432" y2="572" />
+            <line x1="221" y1="596" x2="1094" y2="596" />
+            <line x1="178" y1="620" x2="1094" y2="620" />
+            <line x1="62" y1="646" x2="1094" y2="646" />
+          </g>
+
+          
+          
+          <line x1="178" y1="380" x2="178" y2="620" stroke="#202020" stroke-width="10" stroke-opacity="0.8"/>
+          <line x1="178" y1="392" x2="178" y2="620" stroke="#ffffff" stroke-width="1" />
+          <use href="#dot-w" x="178" y="392" />
+          <use href="#dot-w" x="178" y="416" />
+          <use href="#dot-w" x="178" y="440" />
+          <use href="#dot-w" x="178" y="464" />
+          <use href="#dot-w" x="178" y="488" />
+          <use href="#dot-w" x="178" y="512" />
+          <use href="#dot-w" x="178" y="536" />
+          
+          <line x1="178" y1="620" x2="178" y2="700" stroke="#3b3d40" stroke-width="10" />
+          <line x1="178" y1="620" x2="178" y2="658" stroke="#ffffff" stroke-width="1" />
+          <use href="#dot-w" x="178" y="632" />
+          <use href="#dot-w" x="178" y="658" />
+
+          
+          <line x1="238" y1="400" x2="238" y2="680" stroke="#202020" stroke-width="10" stroke-opacity="0.8"/>
+          <line x1="238" y1="416" x2="238" y2="658" stroke="#ffffff" stroke-width="1" />
+          <use href="#dot-w" x="238" y="416" />
+          <use href="#dot-w" x="238" y="440" />
+          <use href="#dot-w" x="238" y="464" />
+          <use href="#dot-w" x="238" y="488" />
+          <use href="#dot-w" x="238" y="512" />
+          <use href="#dot-w" x="238" y="536" />
+          <use href="#dot-w" x="238" y="560" />
+          <use href="#dot-w" x="238" y="584" />
+          <use href="#dot-w" x="238" y="608" />
+          <use href="#dot-w" x="238" y="632" />
+          <use href="#dot-w" x="238" y="658" />
+
+          
+          <line x1="262" y1="428" x2="262" y2="645" stroke="#202020" stroke-width="10" stroke-opacity="0.8"/>
+          <line x1="262" y1="440" x2="262" y2="632" stroke="#ffffff" stroke-width="1" />
+          <use href="#dot-w" x="262" y="440" />
+          <use href="#dot-w" x="262" y="464" />
+          <use href="#dot-w" x="262" y="488" />
+          <use href="#dot-w" x="262" y="512" />
+          <use href="#dot-w" x="262" y="536" />
+          <use href="#dot-w" x="262" y="560" />
+          <use href="#dot-w" x="262" y="584" />
+          <use href="#dot-w" x="262" y="608" />
+          <use href="#dot-w" x="262" y="632" />
+
+          
+          <line x1="416" y1="332" x2="416" y2="672" stroke="#202020" stroke-width="10" stroke-opacity="0.8"/>
+          <line x1="416" y1="344" x2="416" y2="658" stroke="#ffffff" stroke-width="1" />
+          <use href="#dot-w" x="416" y="344" />
+          <use href="#dot-w" x="416" y="368" />
+          <use href="#dot-w" x="416" y="392" />
+          <use href="#dot-w" x="416" y="416" />
+          <use href="#dot-w" x="416" y="440" />
+          <use href="#dot-w" x="416" y="464" />
+          <use href="#dot-w" x="416" y="488" />
+          <use href="#dot-w" x="416" y="512" />
+          <use href="#dot-w" x="416" y="536" />
+          <use href="#dot-w" x="416" y="560" />
+          <use href="#dot-w" x="416" y="584" />
+          <use href="#dot-w" x="416" y="608" />
+          <use href="#dot-w" x="416" y="632" />
+          <use href="#dot-w" x="416" y="658" />
+
+          
+          <line x1="538" y1="595" x2="538" y2="672" stroke="#202020" stroke-width="10" stroke-opacity="0.8"/>
+          <line x1="538" y1="608" x2="538" y2="658" stroke="#ffffff" stroke-width="1" />
+          <use href="#dot-w" x="538" y="608" />
+          <use href="#dot-w" x="538" y="632" />
+          <use href="#dot-w" x="538" y="658" />
+
+          
+          <line x1="554" y1="595" x2="554" y2="744" stroke="#202020" stroke-width="10" stroke-opacity="0.8"/>
+          <line x1="554" y1="608" x2="554" y2="732" stroke="#ffffff" stroke-width="1" />
+          <use href="#dot-w" x="554" y="608" />
+          <use href="#dot-w" x="554" y="632" />
+          <use href="#dot-w" x="554" y="658" />
+          <use href="#dot-w" x="554" y="684" />
+          <use href="#dot-w" x="554" y="708" />
+          <use href="#dot-w" x="554" y="732" />
+
+          
+          <line x1="656" y1="166" x2="656" y2="524" stroke="#1a1a1a" stroke-width="10" stroke-opacity="0.8"/>
+          <line x1="656" y1="182" x2="656" y2="512" stroke="#ffffff" stroke-width="1" />
+          <use href="#dot-w" x="656" y="182" />
+          <use href="#dot-w" x="656" y="210" />
+          <use href="#dot-w" x="656" y="240" />
+          <use href="#dot-w" x="656" y="270" />
+          <use href="#dot-w" x="656" y="300" />
+          <use href="#dot-w" x="656" y="330" />
+          <use href="#dot-w" x="656" y="360" />
+          <use href="#dot-w" x="656" y="390" />
+          <use href="#dot-w" x="656" y="416" />
+          <use href="#dot-w" x="656" y="440" />
+          <use href="#dot-w" x="656" y="464" />
+          <use href="#dot-w" x="656" y="488" />
+          <use href="#dot-w" x="656" y="512" />
+
+          
+          <line x1="738" y1="500" x2="738" y2="672" stroke="#1a1a1a" stroke-width="10" stroke-opacity="0.8"/>
+          <path d="M 178,634 L 738,634 L 738,518" fill="none" stroke="#3292d4" stroke-width="5" marker-end="url(#arrowBlue)" />
+          <line x1="738" y1="512" x2="738" y2="658" stroke="#ffffff" stroke-width="1" />
+          <use href="#dot-w" x="738" y="512" /> 
+          <use href="#dot-w" x="738" y="608" /> 
+          <use href="#dot-w" x="738" y="632" /> 
+          <use href="#dot-w" x="738" y="658" /> 
+
+          
+          <line x1="872" y1="500" x2="872" y2="645" stroke="#1a1a1a" stroke-width="8" stroke-opacity="0.8"/>
+          <line x1="872" y1="512" x2="872" y2="632" stroke="#ffffff" stroke-width="1" />
+          <use href="#dot-w" x="872" y="512" />
+          <use href="#dot-w" x="872" y="608" />
+          <use href="#dot-w" x="872" y="632" />
+            
+          
+          <g transform="translate(362, 0)">
+            <use href="#esc-right" x="0" y="416" />
+            <use href="#esc-right" x="0" y="440" />
+            <use href="#esc-right" x="0" y="464" />
+            <use href="#esc-right" x="0" y="488" />
+            <use href="#esc-right" x="0" y="512" />
+            <use href="#esc-right" x="0" y="536" />
+            <use href="#esc-right" x="0" y="560" />
+            <use href="#esc-right" x="0" y="584" />
+            <use href="#esc-right" x="0" y="608" />
+            <use href="#esc-right" x="0" y="632" />
+          </g>
+          
+
+          
+          <use href="#esc-right" x="765" y="632" /> 
+          <use href="#esc-right" x="765" y="659" /> 
+          <use href="#esc-right" x="595" y="684" /> 
+          <use href="#esc-right" x="625" y="708" /> 
+          <use href="#esc-right" x="655" y="732" /> 
+
+          
+          <use href="#esc-right" x="1028" y="632" /> 
+          <use href="#esc-left" x="950" y="659" /> 
+          <use href="#esc-right" x="1028" y="684" /> 
+          <use href="#esc-left" x="1028" y="708" /> 
+          <use href="#esc-right" x="1028" y="732" /> 
+          <use href="#esc-left" x="990" y="732" /> 
+          
+          <path d="M 1004,719 L 999,719 L 960,673 L 955,673" fill="none" stroke="#ffffff" stroke-width="1.8" />
+
+            
+          <g fill="#ffffff" font-size="9" font-weight="bold">
+            <text x="290" y="637">» » »</text>
+            <text x="456" y="637">» » »</text>
+            <text x="615" y="637">» » »</text>
+          </g>
+
+          
+          <path d="M 178,660 L 585,660" fill="none" stroke="#e54d38" stroke-width="5" marker-end="url(#arrowRed)" />
+          
+          <g fill="#ffffff" font-size="9" font-weight="bold">
+            <text x="305" y="663">» » »</text>
+            <text x="456" y="663">» » »</text>
+          </g>
+
+          
+          <g fill="#ffffff" font-size="10" font-weight="bold" text-anchor="end">
+            
+            <text x="168" y="396">12F</text><text x="168" y="420">11F</text><text x="168" y="444">10F</text>
+            <text x="168" y="468">9F</text><text x="168" y="492">8F</text><text x="168" y="516">7F</text>
+            <text x="168" y="540">6F</text><text x="168" y="564">5F</text><text x="168" y="588">4F</text>
+            <text x="168" y="612">3F</text><text x="168" y="636" >★ 2F</text><text x="168" y="662" fill="#1a1a1a">★ 1F</text>
+            
+            <text x="398" y="348">14F</text><text x="398" y="372">13F</text><text x="398" y="396">12F</text>
+            <text x="398" y="420">11F</text><text x="398" y="444">10F</text><text x="398" y="468">9F</text>
+            <text x="398" y="492">8F</text><text x="398" y="516">7F</text><text x="398" y="540" fill="#1a1a1a">6F</text>
+            <text x="398" y="564" fill="#1a1a1a">5F</text><text x="398" y="588" fill="#1a1a1a">4F</text><text x="398" y="612" fill="#1a1a1a">3F</text>
+            <text x="398" y="636" fill="#1a1a1a">2F</text><text x="398" y="662" fill="#1a1a1a">1F</text>
+            
+            <text x="692" y="182">30F</text><text x="506" y="540">6F</text><text x="506" y="564">5F</text>
+            <text x="506" y="612">3F</text><text x="506" y="636" fill="#1a1a1a">2F</text><text x="506" y="662" fill="#1a1a1a">1F</text>
+            
+            <text x="1080" y="516">7F</text><text x="1080" y="540">6F</text><text x="1080" y="564">5F</text>
+            <text x="1080" y="612">3F</text><text x="1080" y="636" fill="#1a1a1a">2F</text><text x="1080" y="662" fill="#1a1a1a">1F</text>
+          </g>
+
+          
+          <g transform="translate(62, 672)">
+            
+            <rect x="0" y="0" width="415" height="72" fill="#2c75a8" />
+            
+            <rect x="8" y="29" width="45" height="16" fill="#164b75" />
+
+            <rect x="8" y="7" width="45" height="16" fill="#164b75" />
+            
+            <text x="30" y="19" font-size="10" font-weight="bold" text-anchor="middle">
+              <tspan fill="#3292d4">★</tspan><tspan fill="#ffffff" dx="2">路線一</tspan>
+            </text>
+            <text x="65" y="16" fill="#ffcf40" font-size="8.5">CityLink南港店營業時間：週日至週四 11:00AM~21:30PM 週五至週六 11:00AM~22:00PM</text>
+            <text x="65" y="27" fill="#ffffff" font-size="8.5">上車處由1F前往2F連通道轉乘前往CityLink B棟</text>
+
+            
+            <text x="30" y="41" font-size="10" font-weight="bold" text-anchor="middle">
+              <tspan fill="#e54d38">★</tspan><tspan fill="#ffffff" dx="2">路線二</tspan>
+            </text>
+            <text x="65" y="41" fill="#ffcf40" font-size="8.5">全時段24小時</text>
+            <text x="65" y="54" fill="#ffffff" font-size="8.5">由停車場(P棟)1F經過CityLink C棟，抵達東側七街825巷廣場，</text>
+            <text x="65" y="66" fill="#ffffff" font-size="8.5">即可抵達台北六福萬怡酒店位於之CityLink B棟。</text>
+          </g>
+
+        </svg>
+     `;
 
     const pad2 = n => String(n).padStart(2, '0');
 
@@ -1430,7 +1709,6 @@
       return votersMap;
     }
 
-    // 需求 6：直接讀取 votesState（最低為 0），避免刪除後被舊名單人數撐回原值
     function getComputedVotesMap() {
       const result = {};
       PREDICTION_ITEMS.forEach(item => {
@@ -1549,7 +1827,7 @@
       }
     }
 
-    // 管理員刪除流程（需求 2、3、4、5、6）
+    // 管理員刪除流程
     function promptDeleteWish(index) {
       if (!isAdminMode) return;
       const target = wishesList[index];
@@ -1617,7 +1895,6 @@
     }
 
     async function executeDeleteWishRecord(index, recordSnapshot, adminPassword) {
-      // 1. 先扣減該筆紀錄所選道具在 votesState 中的票數（最低為 0）
       (recordSnapshot.items || []).forEach(chosen => {
         const matchedItem = PREDICTION_ITEMS.find(it => it.name === chosen || it.id === chosen);
         if (matchedItem) {
@@ -1626,20 +1903,17 @@
         }
       });
 
-      // 2. 移除 wishesList[index] 並儲存狀態
       if (index >= 0 && index < wishesList.length) {
         wishesList.splice(index, 1);
       }
       saveAppState();
 
-      // 3. 立即重新渲染道具票數、榜單、祝福牆與桌位名單
       renderItemsGrid();
       renderLeaderboard();
       renderWishesWall();
       syncGuestsFromWishesAndRenderSeating();
       showToast(`已刪除「${guestLabel(recordSnapshot)}」並扣減對應道具票數`);
 
-      // 4. 傳送刪除請求至 GAS_WEBAPP_URL，並在 1.2 秒後與試算表對齊
       await postToGoogleSheet({
         action: 'deletePrediction',
         adminPassword,
@@ -1904,7 +2178,6 @@
 
     const makeGuestKey = (name, title) => `${String(name || '').trim()}||${String(title || '').trim()}`;
 
-    // 正規化座位內部 ID（將 T1-01 / 第一桌 #1 / #1 統一轉成 T1-1 格式）
     function normalizeSeatId(rawSeatId, rawTableName = '') {
       const s = String(rawSeatId || '').trim();
       const t = String(rawTableName || '').trim();
@@ -1928,7 +2201,6 @@
       return '';
     }
 
-    // 需求 2 & 4：格式化顯示文字（例：T1-1 -> 第一桌 #1）
     function formatSeatDisplay(seatId) {
       const norm = normalizeSeatId(seatId);
       const m = norm.match(/^T([12])-(\d+)$/);
@@ -1936,8 +2208,7 @@
       const tableLabel = m[1] === '1' ? '第一桌' : '第二桌';
       return `${tableLabel} #${m[2]}`;
     }
-    
-    // 需求 4：拆分為「桌號」與「座位」（例：T1-1 -> { tableName: '第一桌', seatLabel: '#1' }）
+
     function splitSeatIdToColumns(seatId) {
       const norm = normalizeSeatId(seatId);
       const m = norm.match(/^T([12])-(\d+)$/);
@@ -2052,7 +2323,7 @@
         const seatText = selectedGuest.seatId ? `（目前於 ${formatSeatDisplay(selectedGuest.seatId)}）` : '（待入座）';
         bannerText.innerHTML = `已選取「<span class="text-[#F6E2A6] underline">${escapeHTML(selectedGuest.name)}</span>」${escapeHTML(seatText)}，請點擊下方圓桌任一空位或欲互換的座位`;
         banner.classList.remove('hidden');
-        cancelBtn.classList.remove('hidden');        
+        cancelBtn.classList.remove('hidden');
       } else {
         bannerText.textContent = '';
         banner.classList.add('hidden');
@@ -2124,7 +2395,6 @@
       }).join('');
     }
 
-    // 需求 1（11點鐘方向 #1 起）、需求 2（#1, #2）、需求 5（桌位右上角【X】按鈕）
     function buildRoundTableSeatsHTML(tableNum) {
       const seatCount = 11;
       const radiusPercent = 38;
@@ -2150,11 +2420,11 @@
               data-seat-id="${seatId}"
               style="left: ${leftPct}%; top: ${topPct}%;"
               title="${escapeHTML(fullSeatLabel)} ${escapeHTML(fixedInfo.name)}（${escapeHTML(fixedInfo.title)}・固定席位）"
-              class="seat-node seat-fixed absolute -translate-x-1/2 -translate-y-1/2 w-[54px] h-[54px] sm:w-[58px] sm:h-[58px] rounded-full ${isMainHost ? 'bg-gradient-to-br from-[#C8A86B] to-[#9F7B38] text-white border-2 border-[#FFF8E6] shadow-gold' : 'bg-[#55677A] text-white border-2 border-[#C8A86B] shadow-md'} flex flex-col items-center justify-center text-center p-0.5 z-10"
+              class="seat-node seat-fixed absolute -translate-x-1/2 -translate-y-1/2 w-[50px] h-[50px] sm:w-[58px] sm:h-[58px] rounded-full ${isMainHost ? 'bg-gradient-to-br from-[#C8A86B] to-[#9F7B38] text-white border-2 border-[#FFF8E6] shadow-gold' : 'bg-[#55677A] text-white border-2 border-[#C8A86B] shadow-md'} flex flex-col items-center justify-center text-center p-0.5 z-10"
             >
               <span class="text-[9px] font-extrabold opacity-95 leading-none">${shortSeatNum}</span>
-              <span class="text-[11px] sm:text-xs font-extrabold leading-tight mt-0.5 truncate max-w-[50px]">${escapeHTML(fixedInfo.name)}</span>
-              <span class="text-[8px] px-1 rounded-full bg-black/20 leading-tight mt-0.5 truncate max-w-[48px]">${escapeHTML(fixedInfo.title)}</span>
+              <span class="text-[10px] sm:text-xs font-extrabold leading-tight mt-0.5 truncate max-w-[44px] sm:max-w-[50px]">${escapeHTML(fixedInfo.name)}</span>
+              <span class="text-[8px] px-1 rounded-full bg-black/20 leading-tight mt-0.5 truncate max-w-[42px] sm:max-w-[48px]">${escapeHTML(fixedInfo.title)}</span>
             </div>
           `;
         } else if (assignedGuest) {
@@ -2174,12 +2444,12 @@
               data-guest-id="${escapeHTML(assignedGuest.id)}"
               title="${escapeHTML(fullSeatLabel)}：${escapeHTML(assignedGuest.name)}（${escapeHTML(assignedGuest.title)}）${isSelectedOccupant ? '（已選取）' : ''}"
               style="left: ${leftPct}%; top: ${topPct}%;"
-              class="seat-node seat-occupied ${isAdminMode ? 'cursor-grab active:cursor-grabbing' : 'seat-fixed cursor-default'} absolute -translate-x-1/2 -translate-y-1/2 w-[52px] h-[52px] sm:w-[56px] sm:h-[56px] rounded-full ${isSelectedOccupant ? 'bg-[#FBF8F1] border-2 border-[#C8A86B] ring-4 ring-[#C8A86B]/30 text-[#2E3A46]' : 'bg-gradient-to-br from-[#EEF2F6] to-white border-2 border-[#6E8195] text-[#2E3A46]'} shadow-md flex flex-col items-center justify-center text-center p-0.5 z-10"
+              class="seat-node seat-occupied ${isAdminMode ? 'cursor-grab active:cursor-grabbing' : 'seat-fixed cursor-default'} absolute -translate-x-1/2 -translate-y-1/2 w-[48px] h-[48px] sm:w-[56px] sm:h-[56px] rounded-full ${isSelectedOccupant ? 'bg-[#FBF8F1] border-2 border-[#C8A86B] ring-4 ring-[#C8A86B]/30 text-[#2E3A46]' : 'bg-gradient-to-br from-[#EEF2F6] to-white border-2 border-[#6E8195] text-[#2E3A46]'} shadow-md flex flex-col items-center justify-center text-center p-0.5 z-10"
             >
               ${removeBtnHTML}
               <span class="text-[9px] font-extrabold text-[#6E8195] leading-none">${shortSeatNum}</span>
-              <span class="text-[10px] sm:text-[11px] font-extrabold leading-tight mt-0.5 truncate max-w-[46px]">${escapeHTML(assignedGuest.name)}</span>
-              <span class="text-[8px] text-[#55677A] truncate max-w-[44px] leading-tight">${escapeHTML(assignedGuest.title)}</span>
+              <span class="text-[10px] sm:text-[11px] font-extrabold leading-tight mt-0.5 truncate max-w-[42px] sm:max-w-[46px]">${escapeHTML(assignedGuest.name)}</span>
+              <span class="text-[8px] text-[#55677A] truncate max-w-[40px] sm:max-w-[44px] leading-tight">${escapeHTML(assignedGuest.title)}</span>
             </div>
           `;
         } else {
@@ -2188,10 +2458,10 @@
               data-seat-id="${seatId}"
               title="${escapeHTML(fullSeatLabel)} ${isAdminMode ? '空位（可拖曳名牌或點擊入座）' : '空位'}"
               style="left: ${leftPct}%; top: ${topPct}%;"
-              class="seat-node seat-empty ${isAdminMode ? 'hover:bg-[#FBF8F1] hover:border-[#C8A86B] cursor-pointer' : 'seat-fixed cursor-default'} absolute -translate-x-1/2 -translate-y-1/2 w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-full bg-white/95 border-2 border-dashed border-[#CBD5E1] text-[#8A99A8] flex flex-col items-center justify-center text-center p-0.5"
+              class="seat-node seat-empty ${isAdminMode ? 'hover:bg-[#FBF8F1] hover:border-[#C8A86B] cursor-pointer' : 'seat-fixed cursor-default'} absolute -translate-x-1/2 -translate-y-1/2 w-[44px] h-[44px] sm:w-[52px] sm:h-[52px] rounded-full bg-white/95 border-2 border-dashed border-[#CBD5E1] text-[#8A99A8] flex flex-col items-center justify-center text-center p-0.5"
             >
-              <span class="text-[9.5px] font-extrabold text-[#6E8195]">${shortSeatNum}</span>
-              <span class="text-[9px] leading-tight mt-0.5">空位</span>
+              <span class="text-[9px] sm:text-[9.5px] font-extrabold text-[#6E8195]">${shortSeatNum}</span>
+              <span class="text-[8.5px] sm:text-[9px] leading-tight mt-0.5">空位</span>
             </div>
           `;
         }
@@ -2240,7 +2510,6 @@
         if (!layer) return;
 
         layer.addEventListener('click', e => {
-          // 需求 5：點擊桌位右上角【X】按鈕移回待入座名單
           if (!isAdminMode) return;
           const removeBtn = e.target.closest('.seat-remove-btn');
           if (removeBtn) {
@@ -2421,16 +2690,15 @@
       icon?.classList.add('animate-spin');
       const synced = await loadFromGoogleSheet();
       syncGuestsFromWishesAndRenderSeating();
-      showToast(synced ? '已從重新載入最新賓客名單！' : '已重新整理本地賓客名單');
+      showToast(synced ? '已重新載入最新賓客名單！' : '已重新整理本地賓客名單');
       setTimeout(() => icon?.classList.remove('animate-spin'), 500);
     }
 
-    // 需求 3 & 4：拆分為「桌號」、「座位」並傳送統計數據至桌位管理工作表
     async function saveSeatingToSheet() {
       if (!isAdminMode) {
         showToast('請先切換至管理員模式再儲存桌位');
         return;
-      } 
+      }
       const btn = document.getElementById('saveSeatingBtn');
       const statusEl = document.getElementById('seatingSyncStatus');
       if (btn) btn.disabled = true;
@@ -2700,10 +2968,10 @@
       const btnWishes = document.getElementById('navBtn-wishes');
       const btnSeating = document.getElementById('navBtn-seating');
 
-      const activeClass = 'px-2.5 sm:px-3 py-1.5 rounded-full bg-[#6E8195] text-white shadow-sm transition cursor-pointer';
-      const activeGoldClass = 'px-2.5 sm:px-3 py-1.5 rounded-full bg-[#C8A86B] text-white shadow-sm transition cursor-pointer';
-      const inactiveInfoClass = 'px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer';
-      const inactiveGoldClass = 'px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer';
+      const activeClass = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-[#6E8195] text-white shadow-sm transition cursor-pointer';
+      const activeGoldClass = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-[#C8A86B] text-white shadow-sm transition cursor-pointer';
+      const inactiveInfoClass = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#55677A] hover:bg-[#6E8195] hover:text-white transition cursor-pointer';
+      const inactiveGoldClass = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#C8A86B]/60 text-[#9F7B38] hover:bg-[#C8A86B] hover:text-white transition cursor-pointer';
 
       if (btnEvent) btnEvent.className = (isInfo && activeInfoSection === 'event-info') ? activeClass : inactiveInfoClass;
       if (btnTraffic) btnTraffic.className = (isInfo && activeInfoSection === 'traffic-guide') ? activeClass : inactiveInfoClass;
@@ -2755,11 +3023,15 @@
       switchMainPageTab('info', { skipScroll: true });
 
       requestAnimationFrame(() => {
-        const target = document.getElementById(activeInfoSection);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
+        if (activeInfoSection === 'event-info') {
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const target = document.getElementById(activeInfoSection);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         }
       });
     }
@@ -2769,11 +3041,15 @@
       switchMainPageTab('wishes', { skipScroll: true });
 
       requestAnimationFrame(() => {
-        const target = document.getElementById(activeWishesSection);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
+        if (activeWishesSection === 'ranking-section') {
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const target = document.getElementById(activeWishesSection);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         }
       });
     }
